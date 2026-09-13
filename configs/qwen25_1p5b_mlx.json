@@ -1,0 +1,7 @@
+{
+  "backend": "mlx_local",
+  "model_repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "quantization": "MLX 4-bit",
+  "notes": "Local edge reader used in Oracle Gate 1 and Context Baseline Pilot 1."
+}

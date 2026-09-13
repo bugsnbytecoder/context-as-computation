@@ -1,0 +1,246 @@
+{
+  "chronology_verified": false,
+  "label_allowed": "repository_order_not_recent",
+  "note": "Header dates exist but are not a validated clinical timeline. Do not call this recent or chronological.",
+  "by_patient": {
+    "patient_02": [
+      {
+        "text_id": "text_0",
+        "header_date_strings": [
+          "02/18/2018",
+          "03/01/2018"
+        ]
+      },
+      {
+        "text_id": "text_1",
+        "header_date_strings": [
+          "10/23/2020",
+          "11/01/2020",
+          "02-03/20"
+        ]
+      },
+      {
+        "text_id": "text_2",
+        "header_date_strings": [
+          "11/23/2020",
+          "12/01/2020",
+          "02-03/20"
+        ]
+      },
+      {
+        "text_id": "text_3",
+        "header_date_strings": [
+          "01/01/2021",
+          "01/28/2021"
+        ]
+      },
+      {
+        "text_id": "text_4",
+        "header_date_strings": [
+          "02/14/2022",
+          "03/01/2022",
+          "02-03/20"
+        ]
+      }
+    ],
+    "patient_04": [
+      {
+        "text_id": "text_0",
+        "header_date_strings": [
+          "09/01/2010"
+        ]
+      },
+      {
+        "text_id": "text_1",
+        "header_date_strings": [
+          "06/07/1975",
+          "07/08/2014"
+        ]
+      },
+      {
+        "text_id": "text_2",
+        "header_date_strings": [
+          "02/01/2015"
+        ]
+      },
+      {
+        "text_id": "text_3",
+        "header_date_strings": [
+          "06/07/1975",
+          "09/28/2021",
+          "10/03/2021"
+        ]
+      },
+      {
+        "text_id": "text_4",
+        "header_date_strings": [
+          "06/07/1975",
+          "10/09/2021",
+          "10/30/2021"
+        ]
+      },
+      {
+        "text_id": "text_5",
+        "header_date_strings": [
+          "September 28, 2021"
+        ]
+      },
+      {
+        "text_id": "text_6",
+        "header_date_strings": [
+          "December 22, 2021"
+        ]
+      },
+      {
+        "text_id": "text_7",
+        "header_date_strings": [
+          "December 25, 2021"
+        ]
+      },
+      {
+        "text_id": "text_8",
+        "header_date_strings": [
+          "11/05/2022",
+          "01/17/22"
+        ]
+      },
+      {
+        "text_id": "text_9",
+        "header_date_strings": [
+          "06/07/1975",
+          "12/02/2022"
+        ]
+      },
+      {
+        "text_id": "text_10",
+        "header_date_strings": [
+          "06/07/1975",
+          "3/05/2023",
+          "03/05/2023"
+        ]
+      },
+      {
+        "text_id": "text_11",
+        "header_date_strings": [
+          "04/01/2023",
+          "04/02/2023"
+        ]
+      },
+      {
+        "text_id": "text_12",
+        "header_date_strings": [
+          "07/20/2023",
+          "09/12/2023",
+          "23-3/23"
+        ]
+      }
+    ],
+    "patient_07": [
+      {
+        "text_id": "text_0",
+        "header_date_strings": [
+          "01/12/1948",
+          "07/13/19"
+        ]
+      },
+      {
+        "text_id": "text_1",
+        "header_date_strings": [
+          "01/12/1948",
+          "08/02/2019"
+        ]
+      },
+      {
+        "text_id": "text_2",
+        "header_date_strings": [
+          "01/12/1948",
+          "08/29/2019"
+        ]
+      },
+      {
+        "text_id": "text_3",
+        "header_date_strings": [
+          "01/12/1948",
+          "08/30/2019",
+          "09/12/2019"
+        ]
+      },
+      {
+        "text_id": "text_4",
+        "header_date_strings": [
+          "01/12/1948",
+          "27/09/2019"
+        ]
+      },
+      {
+        "text_id": "text_5",
+        "header_date_strings": [
+          "01/12/1948",
+          "01/01/2021",
+          "01/14/2021"
+        ]
+      },
+      {
+        "text_id": "text_6",
+        "header_date_strings": [
+          "01/12/1948",
+          "09/22/2021"
+        ]
+      }
+    ],
+    "patient_14": [
+      {
+        "text_id": "text_0",
+        "header_date_strings": [
+          "05/29/1953",
+          "02/19/2017"
+        ]
+      },
+      {
+        "text_id": "text_1",
+        "header_date_strings": [
+          "05/29/1953",
+          "03/10/2017",
+          "03/12/2017"
+        ]
+      },
+      {
+        "text_id": "text_2",
+        "header_date_strings": [
+          "05/29/1953",
+          "03/29/2017",
+          "04/05/2017"
+        ]
+      },
+      {
+        "text_id": "text_3",
+        "header_date_strings": [
+          "05/29/1953",
+          "04/23/2017"
+        ]
+      },
+      {
+        "text_id": "text_4",
+        "header_date_strings": [
+          "05/29/1953",
+          "02/10/2018"
+        ]
+      },
+      {
+        "text_id": "text_5",
+        "header_date_strings": [
+          "05/29/1953",
+          "08/01/2018"
+        ]
+      },
+      {
+        "text_id": "text_6",
+        "header_date_strings": [
+          "05/29/1953",
+          "08/14/2023",
+          "09/02/2023"
+        ]
+      }
+    ]
+  }
+}

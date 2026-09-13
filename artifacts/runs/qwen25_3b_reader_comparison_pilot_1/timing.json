@@ -1,0 +1,23 @@
+{
+  "model_load_s": 1.1612892500124872,
+  "warmup": [
+    {
+      "i": 0,
+      "latency_s": 1.0375994578935206,
+      "technical_error": null
+    },
+    {
+      "i": 1,
+      "latency_s": 0.869295165874064,
+      "technical_error": null
+    },
+    {
+      "i": 2,
+      "latency_s": 0.7857167499605566,
+      "technical_error": null
+    }
+  ],
+  "warmup_excluded_from_formal_latency": true,
+  "peak_process_max_rss": 1119617024,
+  "peak_metal_memory_gb_max": 2.424915344
+}

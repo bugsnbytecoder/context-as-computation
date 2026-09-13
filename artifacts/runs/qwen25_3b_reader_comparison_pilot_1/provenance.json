@@ -1,0 +1,20 @@
+{
+  "run_id": "qwen25_3b_reader_comparison_pilot_1",
+  "created_utc": "2026-09-13T05:08:16.113954+00:00",
+  "dry_run": false,
+  "git": {
+    "git": true,
+    "commit": "6f163860f519bb8e737080b7f2364c725f8eac33",
+    "dirty": true
+  },
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "config_hash": "db94fca1f5c2d98377163b405bd22c7fee4a5d38bd599cc0e63d7f0a21ac3a48",
+  "parent_run_id": "context_baseline_pilot_1",
+  "parent_run_ids": [
+    "context_baseline_pilot_1",
+    "failure_attribution_1_qwen25_1p5b",
+    "bm25_neighborhood_pilot_1_qwen25_1p5b"
+  ]
+}

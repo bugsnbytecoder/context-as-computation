@@ -1,0 +1,890 @@
+{
+  "csv": {
+    "n": 40,
+    "n_misses": 19,
+    "n_already_full": 21,
+    "miss_buckets": {
+      "distance_0": 0,
+      "distance_1": 13,
+      "distance_2": 2,
+      "distance_3_plus": 2,
+      "no_same_document_anchor": 2
+    },
+    "n_distance1_full_coverage_gains": 10,
+    "gain_item_ids": [
+      "patient_02_q04",
+      "patient_02_q09",
+      "patient_04_q03",
+      "patient_04_q04",
+      "patient_07_q04",
+      "patient_07_q05",
+      "patient_07_q09",
+      "patient_14_q00",
+      "patient_14_q06",
+      "patient_14_q08"
+    ],
+    "precondition_min_gains": 4,
+    "precondition_passed": true,
+    "items": [
+      {
+        "item_id": "patient_02_q00",
+        "patient_id": "patient_02",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_02_q01",
+        "patient_id": "patient_02",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_02_q02",
+        "patient_id": "patient_02",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 3,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_02:text_1:3",
+            "text_id": "text_1",
+            "distance": 11,
+            "status": "ok"
+          },
+          {
+            "chunk_id": "patient_02:text_4:2",
+            "text_id": "text_4",
+            "distance": 1,
+            "status": "ok"
+          },
+          {
+            "chunk_id": "patient_02:text_4:3",
+            "text_id": "text_4",
+            "distance": 2,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_02_q03",
+        "patient_id": "patient_02",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 11,
+        "question_bucket": "distance_3_plus",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_02:text_1:11",
+            "text_id": "text_1",
+            "distance": 11,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_02_q04",
+        "patient_id": "patient_02",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_02:text_3:10",
+            "text_id": "text_3",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_02_q05",
+        "patient_id": "patient_02",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_02_q06",
+        "patient_id": "patient_02",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 10,
+        "question_bucket": "distance_3_plus",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_02:text_1:0",
+            "text_id": "text_1",
+            "distance": 10,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_02_q07",
+        "patient_id": "patient_02",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_02_q08",
+        "patient_id": "patient_02",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_02_q09",
+        "patient_id": "patient_02",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_02:text_4:6",
+            "text_id": "text_4",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q00",
+        "patient_id": "patient_04",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q01",
+        "patient_id": "patient_04",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": null,
+        "question_bucket": "no_same_document_anchor",
+        "any_no_same_document_anchor": true,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_04:text_3:2",
+            "text_id": "text_3",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_04_q02",
+        "patient_id": "patient_04",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q03",
+        "patient_id": "patient_04",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_04:text_4:4",
+            "text_id": "text_4",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q04",
+        "patient_id": "patient_04",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_04:text_4:7",
+            "text_id": "text_4",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q05",
+        "patient_id": "patient_04",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q06",
+        "patient_id": "patient_04",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q07",
+        "patient_id": "patient_04",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": true,
+        "n_uncovered_evidence_chunks": 10,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_04:text_0:0",
+            "text_id": "text_0",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_1:0",
+            "text_id": "text_1",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_2:0",
+            "text_id": "text_2",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_4:0",
+            "text_id": "text_4",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_4:7",
+            "text_id": "text_4",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_5:2",
+            "text_id": "text_5",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_6:0",
+            "text_id": "text_6",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_7:0",
+            "text_id": "text_7",
+            "distance": 2,
+            "status": "ok"
+          },
+          {
+            "chunk_id": "patient_04:text_8:1",
+            "text_id": "text_8",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          },
+          {
+            "chunk_id": "patient_04:text_12:3",
+            "text_id": "text_12",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_04_q08",
+        "patient_id": "patient_04",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_04_q09",
+        "patient_id": "patient_04",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q00",
+        "patient_id": "patient_07",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q01",
+        "patient_id": "patient_07",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q02",
+        "patient_id": "patient_07",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q03",
+        "patient_id": "patient_07",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q04",
+        "patient_id": "patient_07",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_07:text_4:9",
+            "text_id": "text_4",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q05",
+        "patient_id": "patient_07",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_07:text_4:15",
+            "text_id": "text_4",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q06",
+        "patient_id": "patient_07",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q07",
+        "patient_id": "patient_07",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_07_q08",
+        "patient_id": "patient_07",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 2,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_07:text_3:2",
+            "text_id": "text_3",
+            "distance": 1,
+            "status": "ok"
+          },
+          {
+            "chunk_id": "patient_07:text_3:6",
+            "text_id": "text_3",
+            "distance": 5,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_07_q09",
+        "patient_id": "patient_07",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_07:text_4:16",
+            "text_id": "text_4",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_14_q00",
+        "patient_id": "patient_14",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_14:text_0:1",
+            "text_id": "text_0",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_14_q01",
+        "patient_id": "patient_14",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_14_q02",
+        "patient_id": "patient_14",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_14_q03",
+        "patient_id": "patient_14",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": false,
+        "is_miss": true,
+        "min_distance_uncovered": null,
+        "question_bucket": "no_same_document_anchor",
+        "any_no_same_document_anchor": true,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_14:text_1:8",
+            "text_id": "text_1",
+            "distance": null,
+            "status": "no_same_document_anchor"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_14_q04",
+        "patient_id": "patient_14",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 2,
+        "question_bucket": "distance_2",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_14:text_1:3",
+            "text_id": "text_1",
+            "distance": 2,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_14_q05",
+        "patient_id": "patient_14",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_14_q06",
+        "patient_id": "patient_14",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 2,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_14:text_6:2",
+            "text_id": "text_6",
+            "distance": 1,
+            "status": "ok"
+          },
+          {
+            "chunk_id": "patient_14:text_6:3",
+            "text_id": "text_6",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_14_q07",
+        "patient_id": "patient_14",
+        "full_intervals_covered": false,
+        "any_interval_overlap": false,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 2,
+        "question_bucket": "distance_2",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_14:text_1:6",
+            "text_id": "text_1",
+            "distance": 2,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": false
+      },
+      {
+        "item_id": "patient_14_q08",
+        "patient_id": "patient_14",
+        "full_intervals_covered": false,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": true,
+        "min_distance_uncovered": 1,
+        "question_bucket": "distance_1",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 1,
+        "uncovered_chunk_distances": [
+          {
+            "chunk_id": "patient_14:text_2:4",
+            "text_id": "text_2",
+            "distance": 1,
+            "status": "ok"
+          }
+        ],
+        "would_gain_full_coverage_with_distance_1": true,
+        "expanded_full_intervals_covered": true
+      },
+      {
+        "item_id": "patient_14_q09",
+        "patient_id": "patient_14",
+        "full_intervals_covered": true,
+        "any_interval_overlap": true,
+        "gold_document_included": true,
+        "is_miss": false,
+        "min_distance_uncovered": 0,
+        "question_bucket": "already_full",
+        "any_no_same_document_anchor": false,
+        "n_uncovered_evidence_chunks": 0,
+        "uncovered_chunk_distances": [],
+        "would_gain_full_coverage_with_distance_1": false,
+        "expanded_full_intervals_covered": true
+      }
+    ]
+  },
+  "json": {
+    "n": 40,
+    "n_misses": 17,
+    "n_already_full": 23,
+    "miss_buckets": {
+      "distance_0": 0,
+      "distance_1": 9,
+      "distance_2": 3,
+      "distance_3_plus": 3,
+      "no_same_document_anchor": 2
+    },
+    "n_distance1_full_coverage_gains": 6,
+    "gain_item_ids": [
+      "patient_04_q03",
+      "patient_04_q04",
+      "patient_07_q09",
+      "patient_14_q00",
+      "patient_14_q06",
+      "patient_14_q08"
+    ],
+    "precondition_min_gains": 4,
+    "precondition_passed": true
+  },
+  "agreement_subset_csv": {
+    "n": 26,
+    "n_misses": 10,
+    "n_already_full": 16,
+    "miss_buckets": {
+      "distance_0": 0,
+      "distance_1": 5,
+      "distance_2": 2,
+      "distance_3_plus": 2,
+      "no_same_document_anchor": 1
+    },
+    "n_distance1_full_coverage_gains": 4,
+    "gain_item_ids": [
+      "patient_07_q09",
+      "patient_14_q00",
+      "patient_14_q06",
+      "patient_14_q08"
+    ],
+    "precondition_min_gains": 4,
+    "precondition_passed": true
+  },
+  "n_agreement_subset": 26,
+  "precondition_passed": true,
+  "precondition_source": "csv_distance_1_full_coverage_gains",
+  "n_distance1_full_coverage_gains_csv": 10
+}

@@ -1,0 +1,6 @@
+{
+  "secret_availability": {
+    "GROQ_API_KEY": false
+  },
+  "note": "Groq was not used. Values are never stored."
+}

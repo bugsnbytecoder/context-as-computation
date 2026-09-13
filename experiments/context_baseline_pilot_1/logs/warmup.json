@@ -1,0 +1,17 @@
+[
+  {
+    "i": 0,
+    "latency_s": 1.3806429589167237,
+    "technical_error": null
+  },
+  {
+    "i": 1,
+    "latency_s": 1.154561541043222,
+    "technical_error": null
+  },
+  {
+    "i": 2,
+    "latency_s": 1.1995723329018801,
+    "technical_error": null
+  }
+]

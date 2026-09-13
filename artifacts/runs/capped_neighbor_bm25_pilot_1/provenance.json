@@ -1,0 +1,21 @@
+{
+  "run_id": "capped_neighbor_bm25_pilot_1",
+  "created_utc": "2026-09-13T05:51:39.634717+00:00",
+  "dry_run": false,
+  "git": {
+    "git": true,
+    "commit": "c905e3afcbb1971f3f164e8503c39b4c19a39303",
+    "dirty": true
+  },
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "config_hash": "fd807e15efb0d431cf30d2549e32409b07705385c58fad27623b483203f227a6",
+  "parent_run_id": "context_baseline_pilot_1",
+  "parent_run_ids": [
+    "context_baseline_pilot_1",
+    "bm25_neighborhood_pilot_1_qwen25_1p5b",
+    "failure_attribution_1_qwen25_1p5b",
+    "qwen25_3b_reader_comparison_pilot_1"
+  ]
+}

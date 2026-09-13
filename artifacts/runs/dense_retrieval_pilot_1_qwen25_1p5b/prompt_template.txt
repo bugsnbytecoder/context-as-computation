@@ -1,0 +1,19 @@
+You are answering a multiple-choice question using only the documents provided. Choose exactly one option among A, B, C, D, or E. Do not use information that is not in the documents.
+
+--------------BEGIN DOCUMENTS--------------
+{documents}
+--------------END DOCUMENTS--------------
+
+Question:
+{question}
+
+Options:
+A: {answer_a}
+B: {answer_b}
+C: {answer_c}
+D: {answer_d}
+E: {answer_e}
+
+Reply with one sentence in this exact form:
+The correct answer is X: <option text>
+where X is A, B, C, D, or E.

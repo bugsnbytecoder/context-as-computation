@@ -1,0 +1,7 @@
+{
+  "run_id": "capped_neighbor_bm25_pilot_1",
+  "status": "completed",
+  "inference_performed": true,
+  "groq_called": false,
+  "reserved_patients_accessed": false
+}

@@ -1,0 +1,20 @@
+{
+  "run_id": "bm25_anchor_preserving_neighbor_pilot_1_qwen25_3b",
+  "created_utc": "2026-09-13T05:36:53.352029+00:00",
+  "dry_run": false,
+  "git": {
+    "git": true,
+    "commit": "c905e3afcbb1971f3f164e8503c39b4c19a39303",
+    "dirty": true
+  },
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "config_hash": "3a5e2a141ae0ad026de0e7c6a34433401c3ce40549b9dc733212738e039dd38d",
+  "parent_run_id": "context_baseline_pilot_1",
+  "parent_run_ids": [
+    "context_baseline_pilot_1",
+    "bm25_neighborhood_pilot_1_qwen25_1p5b",
+    "qwen25_3b_reader_comparison_pilot_1"
+  ]
+}

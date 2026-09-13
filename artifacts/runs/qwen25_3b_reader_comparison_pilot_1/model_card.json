@@ -1,0 +1,23 @@
+{
+  "repository": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+  "base_instruct": "Qwen/Qwen2.5-3B-Instruct",
+  "base_card_field": "Qwen/Qwen2.5-3B",
+  "conversion": "mlx-lm 0.18.1 according to the MLX model card",
+  "parameters": "3.09B (official Qwen2.5-3B-Instruct model card)",
+  "context_length": 32768,
+  "quantization": {
+    "bits": 4,
+    "group_size": 64
+  },
+  "license_name": "qwen-research",
+  "gated": false,
+  "disk_bytes_huggingface_usedStorage": 1736293090,
+  "tokenizer_vocab_size_match_1p5b": true,
+  "loaded": true,
+  "load_s": 1.1612892500124872,
+  "mlx_versions": {
+    "mlx": null,
+    "mlx_lm": "0.31.3"
+  }
+}

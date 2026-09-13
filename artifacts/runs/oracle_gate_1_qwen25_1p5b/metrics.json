@@ -1,0 +1,91 @@
+{
+  "experiment_id": "oracle_gate_1_qwen25_1p5b",
+  "mode": "oracle_gate",
+  "timestamp_utc": "2026-09-13T02:08:03.323954+00:00",
+  "seed": 20260912,
+  "prompt_id": "oracle_gate1_fixed_v1",
+  "system_prompt": "You are answering a multiple-choice question using only the documents provided. Choose exactly one option among A, B, C, D, or E. Do not use information that is not in the documents.",
+  "user_template": "--------------BEGIN DOCUMENTS--------------\n{documents}\n--------------END DOCUMENTS--------------\n\nQuestion:\n{question}\n\nOptions:\nA: {answer_a}\nB: {answer_b}\nC: {answer_c}\nD: {answer_d}\nE: {answer_e}\n\nReply with one sentence in this exact form:\nThe correct answer is X: <option text>\nwhere X is A, B, C, D, or E.\n",
+  "model_repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "quantization": "MLX 4-bit",
+  "license_base": "Apache-2.0",
+  "dataset_json": "./inspection/LongHealth/data/benchmark_v5.json",
+  "dataset_commit": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "dev_patients": [
+    "patient_02",
+    "patient_04",
+    "patient_07",
+    "patient_14"
+  ],
+  "n_dev_patients": 4,
+  "reserved_patients": [
+    "patient_01",
+    "patient_03",
+    "patient_05",
+    "patient_06",
+    "patient_08",
+    "patient_09",
+    "patient_10",
+    "patient_11",
+    "patient_12",
+    "patient_13",
+    "patient_15",
+    "patient_16",
+    "patient_17",
+    "patient_18",
+    "patient_19",
+    "patient_20"
+  ],
+  "n_reserved_patients": 16,
+  "n_items": 40,
+  "n_correct": 23,
+  "n_valid": 40,
+  "n_invalid": 0,
+  "n_technical_errors": 0,
+  "accuracy": 0.575,
+  "valid_output_rate": 1.0,
+  "wilson_95_ci": {
+    "low": 0.4219480043605999,
+    "high": 0.7149083147518411
+  },
+  "wilson_lower_above_chance_20pct": true,
+  "decision": "pass",
+  "input_tokens": {
+    "n": 40,
+    "min": 643.0,
+    "median": 2412.0,
+    "mean": 3045.175,
+    "max": 10180.0
+  },
+  "generation_tokens": {
+    "n": 40,
+    "min": 9.0,
+    "median": 16.0,
+    "mean": 18.925,
+    "max": 49.0
+  },
+  "latency_s": {
+    "n": 40,
+    "min": 1.2067597501445562,
+    "median": 4.351345645962283,
+    "mean": 5.664892328158021,
+    "max": 23.611753541976213
+  },
+  "peak_metal_memory_gb": {
+    "n": 40,
+    "min": 1.493154,
+    "median": 1.612912662,
+    "mean": 1.6310274888999998,
+    "max": 1.89919548
+  },
+  "process_max_rss_bytes": 1154498560,
+  "hardware": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.12.11 (main, Jun  3 2025, 15:41:47) [Clang 17.0.0 (clang-1700.0.13.3)]"
+  },
+  "gate_rule": "pass iff accuracy >= 0.50 and valid-output rate >= 0.95",
+  "context": "Best-available document-level evidence only. No retrieval baselines. No reserved patients."
+}

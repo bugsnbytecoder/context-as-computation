@@ -1,0 +1,7 @@
+{
+  "python": "3.12.11",
+  "cwd": ".",
+  "secret_availability": {
+    "GROQ_API_KEY": false
+  }
+}

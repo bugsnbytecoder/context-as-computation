@@ -1,0 +1,48 @@
+{
+  "qwen25_1p5b": {
+    "model_load_s": 0.7645627919118851,
+    "warmup": [
+      {
+        "i": 0,
+        "latency_s": 0.5334776660893112,
+        "technical_error": null
+      },
+      {
+        "i": 1,
+        "latency_s": 0.4363367499317974,
+        "technical_error": null
+      },
+      {
+        "i": 2,
+        "latency_s": 0.4332031668163836,
+        "technical_error": null
+      }
+    ],
+    "warmup_excluded_from_formal_latency": true,
+    "peak_process_max_rss": 923353088,
+    "peak_metal_memory_gb_max": 1.617318304
+  },
+  "qwen25_3b": {
+    "model_load_s": 1.7364141249563545,
+    "warmup": [
+      {
+        "i": 0,
+        "latency_s": 1.7174532499630004,
+        "technical_error": null
+      },
+      {
+        "i": 1,
+        "latency_s": 1.7283752080984414,
+        "technical_error": null
+      },
+      {
+        "i": 2,
+        "latency_s": 2.2403483339585364,
+        "technical_error": null
+      }
+    ],
+    "warmup_excluded_from_formal_latency": true,
+    "peak_process_max_rss": 1561427968,
+    "peak_metal_memory_gb_max": 2.420327828
+  }
+}

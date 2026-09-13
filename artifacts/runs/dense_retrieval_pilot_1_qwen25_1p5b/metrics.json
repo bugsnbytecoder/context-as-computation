@@ -1,0 +1,232 @@
+{
+  "experiment_id": "dense_retrieval_pilot_1_qwen25_1p5b",
+  "timestamp_utc": "2026-09-13T04:19:14.936359+00:00",
+  "dev_patients": [
+    "patient_02",
+    "patient_04",
+    "patient_07",
+    "patient_14"
+  ],
+  "reserved_patients_accessed": false,
+  "git_before_run": {
+    "git": true,
+    "commit": "175a3e5af4b6823d160a0ca07d003f2aadf94461",
+    "dirty": true
+  },
+  "reader": {
+    "repository": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "prompt_unchanged": true,
+    "parser_unchanged": true
+  },
+  "dense_model": {
+    "repository": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "license": "MIT",
+    "parameters": "33.4M (model-card family listing)",
+    "max_sequence_length": 512,
+    "embedding_dimension": 384,
+    "query_instruction": "Represent this sentence for searching relevant passages: ",
+    "similarity": "cosine (normalized embeddings, dot product)",
+    "normalize_embeddings": true,
+    "device": "mps",
+    "sentence_transformers": "6.0.1",
+    "torch": "2.14.0"
+  },
+  "reader_accuracy": {
+    "n": 40,
+    "n_correct": 20,
+    "accuracy": 0.5,
+    "n_valid": 40,
+    "n_invalid": 0,
+    "valid_output_rate": 1.0,
+    "n_technical_errors": 0,
+    "wilson_95_ci": {
+      "low": 0.3519927879709976,
+      "high": 0.6480072120290024
+    },
+    "per_patient": {
+      "patient_02": {
+        "correct": 5,
+        "n": 10,
+        "accuracy": 0.5
+      },
+      "patient_04": {
+        "correct": 5,
+        "n": 10,
+        "accuracy": 0.5
+      },
+      "patient_07": {
+        "correct": 5,
+        "n": 10,
+        "accuracy": 0.5
+      },
+      "patient_14": {
+        "correct": 5,
+        "n": 10,
+        "accuracy": 0.5
+      }
+    }
+  },
+  "document_context_tokens": {
+    "n": 40,
+    "min": 1828.0,
+    "median": 1845.0,
+    "mean": 1896.175,
+    "max": 2028.0
+  },
+  "total_prompt_tokens": {
+    "n": 40,
+    "min": 1977.0,
+    "median": 2035.5,
+    "mean": 2079.45,
+    "max": 2331.0
+  },
+  "coverage_sensitivity": {
+    "n": 40,
+    "n_agreement_subset": 26,
+    "csv": {
+      "n": 40,
+      "gold_document_included_rate": 0.95,
+      "any_interval_overlap_rate": 0.45,
+      "full_intervals_covered_rate": 0.325,
+      "mean_character_coverage": 0.39801381904411465,
+      "evidence_truncated_rate": 0.625,
+      "evidence_absent_rate": 0.05,
+      "exact_evidence_coverage": 0.325
+    },
+    "json": {
+      "n": 40,
+      "gold_document_included_rate": 0.95,
+      "any_interval_overlap_rate": 0.475,
+      "full_intervals_covered_rate": 0.375,
+      "mean_character_coverage": 0.42197088791848614,
+      "evidence_truncated_rate": 0.575,
+      "evidence_absent_rate": 0.05,
+      "exact_evidence_coverage": 0.375
+    },
+    "agreement_subset_csv": {
+      "n": 26,
+      "gold_document_included_rate": 0.9615384615384616,
+      "any_interval_overlap_rate": 0.5,
+      "full_intervals_covered_rate": 0.4230769230769231,
+      "mean_character_coverage": 0.4794871794871795,
+      "evidence_truncated_rate": 0.5384615384615384,
+      "evidence_absent_rate": 0.038461538461538464,
+      "exact_evidence_coverage": 0.4230769230769231
+    }
+  },
+  "bm25_coverage_sensitivity_reanalysis": {
+    "n": 40,
+    "n_agreement_subset": 26,
+    "csv": {
+      "n": 40,
+      "gold_document_included_rate": 0.975,
+      "any_interval_overlap_rate": 0.775,
+      "full_intervals_covered_rate": 0.525,
+      "mean_character_coverage": 0.6739834814350457,
+      "evidence_truncated_rate": 0.45,
+      "evidence_absent_rate": 0.025,
+      "exact_evidence_coverage": 0.525
+    },
+    "json": {
+      "n": 40,
+      "gold_document_included_rate": 0.975,
+      "any_interval_overlap_rate": 0.775,
+      "full_intervals_covered_rate": 0.575,
+      "mean_character_coverage": 0.6947105464900785,
+      "evidence_truncated_rate": 0.4,
+      "evidence_absent_rate": 0.025,
+      "exact_evidence_coverage": 0.575
+    },
+    "agreement_subset_csv": {
+      "n": 26,
+      "gold_document_included_rate": 0.9615384615384616,
+      "any_interval_overlap_rate": 0.7692307692307693,
+      "full_intervals_covered_rate": 0.6153846153846154,
+      "mean_character_coverage": 0.7262820512820513,
+      "evidence_truncated_rate": 0.34615384615384615,
+      "evidence_absent_rate": 0.038461538461538464,
+      "exact_evidence_coverage": 0.6153846153846154
+    }
+  },
+  "failure_categories_csv": {
+    "exact_evidence_present_and_correct": 9,
+    "exact_evidence_present_and_incorrect": 4,
+    "partial_evidence_present_and_correct": 2,
+    "partial_evidence_present_and_incorrect": 3,
+    "document_only_present_and_correct": 9,
+    "document_only_present_and_incorrect": 11,
+    "no_supporting_evidence_and_correct": 0,
+    "no_supporting_evidence_and_incorrect": 2,
+    "annotation_unavailable_or_unreliable": 0,
+    "technical_or_parsing_failure": 0
+  },
+  "paired_dense_vs_bm25": {
+    "n": 40,
+    "both_correct": 19,
+    "a_correct_b_incorrect": 1,
+    "a_incorrect_b_correct": 6,
+    "both_incorrect": 14,
+    "acc_a": 0.5,
+    "acc_b": 0.625
+  },
+  "timing": {
+    "embedding_model_load_s": 4.149354000110179,
+    "reader_model_load_s": 21.23662200011313,
+    "document_indexing_s": 2.8711480000056326,
+    "document_encode_s": 2.870594457956031,
+    "mean_query_embed_s": 0.055227295868098734,
+    "mean_rank_s": 0.0009409510297700763,
+    "mean_reader_generation_s": 3.4681799292040525,
+    "mean_end_to_end_s": 3.524525005253963,
+    "peak_process_max_rss": 837861376,
+    "peak_metal_memory_gb_max": 1.622806712,
+    "warmup": [
+      {
+        "i": 0,
+        "latency_s": 0.8904371669050306,
+        "technical_error": null
+      },
+      {
+        "i": 1,
+        "latency_s": 0.5997127080336213,
+        "technical_error": null
+      },
+      {
+        "i": 2,
+        "latency_s": 0.6046060000080615,
+        "technical_error": null
+      }
+    ]
+  },
+  "decision": {
+    "accuracy_improvement_ge_10pp": false,
+    "coverage_improvement_ge_10pp": false,
+    "accuracy_above_random": true,
+    "valid_outputs_ge_95": true,
+    "budget_respected": true,
+    "acc_gain_pp": -12.5,
+    "csv_exact_gain_pp": -20.0,
+    "overall": "Fail",
+    "promising": false
+  },
+  "interpretation": {
+    "primary": "dense_does_not_improve_coverage",
+    "next": "Keep BM25 as the stronger simple baseline. Evaluate a hybrid, entity-aware, or query-conditioned selector later. Do not implement it now."
+  },
+  "groq_called": false,
+  "different_reader": false,
+  "parent_runs": [
+    "oracle_gate_1_qwen25_1p5b",
+    "context_baseline_pilot_1",
+    "failure_attribution_1_qwen25_1p5b"
+  ],
+  "config_hash": "c655e41c3f8667ed5d499b90f5fd739da8591fc79fe560546d9fef4825d0d175",
+  "limitations": [
+    "Development n=40 fictional patients only.",
+    "Not a final hardware benchmark.",
+    "JSON/CSV span disagreement is reported; no span representation is treated as unquestionably correct.",
+    "Dense vs BM25 uses saved BM25 predictions; BM25 was not rerun."
+  ]
+}

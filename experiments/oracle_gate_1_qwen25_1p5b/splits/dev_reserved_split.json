@@ -1,0 +1,44 @@
+{
+  "seed": 20260912,
+  "method": "random.Random(seed).sample(sorted_patient_ids, 4); then sort",
+  "dev_patients": [
+    "patient_02",
+    "patient_04",
+    "patient_07",
+    "patient_14"
+  ],
+  "reserved_patients": [
+    "patient_01",
+    "patient_03",
+    "patient_05",
+    "patient_06",
+    "patient_08",
+    "patient_09",
+    "patient_10",
+    "patient_11",
+    "patient_12",
+    "patient_13",
+    "patient_15",
+    "patient_16",
+    "patient_17",
+    "patient_18",
+    "patient_19",
+    "patient_20"
+  ],
+  "n_dev_patients": 4,
+  "n_reserved_patients": 16,
+  "questions_per_dev_patient": 10,
+  "question_numbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "note": "Reserved patients must never be read into oracle items."
+}

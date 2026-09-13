@@ -1,0 +1,236 @@
+{
+  "experiment_id": "bm25_neighborhood_pilot_1_qwen25_1p5b",
+  "timestamp_utc": "2026-09-13T04:35:52.535569+00:00",
+  "dev_patients": [
+    "patient_02",
+    "patient_04",
+    "patient_07",
+    "patient_14"
+  ],
+  "reserved_patients_accessed": false,
+  "git_before_run": {
+    "git": true,
+    "commit": "ad4f189ce514751a9a5ba45741d2aa8def309c8f",
+    "dirty": true
+  },
+  "parent_bm25_run": "context_baseline_pilot_1",
+  "reader": {
+    "repository": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "prompt_unchanged": true,
+    "parser_unchanged": true
+  },
+  "chunking": {
+    "chunk_size_tokens": 256,
+    "chunk_overlap_tokens": 32
+  },
+  "context_budget_tokens": 2048,
+  "proximity_diagnostic": {
+    "csv_misses": 19,
+    "csv_miss_buckets": {
+      "distance_0": 0,
+      "distance_1": 13,
+      "distance_2": 2,
+      "distance_3_plus": 2,
+      "no_same_document_anchor": 2
+    },
+    "json_miss_buckets": {
+      "distance_0": 0,
+      "distance_1": 9,
+      "distance_2": 3,
+      "distance_3_plus": 3,
+      "no_same_document_anchor": 2
+    },
+    "agreement_subset": {
+      "n": 26,
+      "n_misses": 10,
+      "n_already_full": 16,
+      "miss_buckets": {
+        "distance_0": 0,
+        "distance_1": 5,
+        "distance_2": 2,
+        "distance_3_plus": 2,
+        "no_same_document_anchor": 1
+      },
+      "n_distance1_full_coverage_gains": 4,
+      "gain_item_ids": [
+        "patient_07_q09",
+        "patient_14_q00",
+        "patient_14_q06",
+        "patient_14_q08"
+      ],
+      "precondition_min_gains": 4,
+      "precondition_passed": true
+    },
+    "n_distance1_full_coverage_gains_csv": 10,
+    "precondition_passed": true
+  },
+  "reader_accuracy": {
+    "n": 40,
+    "n_correct": 27,
+    "accuracy": 0.675,
+    "n_valid": 40,
+    "n_invalid": 0,
+    "valid_output_rate": 1.0,
+    "n_technical_errors": 0,
+    "wilson_95_ci": {
+      "low": 0.52017458088898,
+      "high": 0.7991568303733828
+    },
+    "per_patient": {
+      "patient_02": {
+        "correct": 5,
+        "n": 10,
+        "accuracy": 0.5
+      },
+      "patient_04": {
+        "correct": 6,
+        "n": 10,
+        "accuracy": 0.6
+      },
+      "patient_07": {
+        "correct": 7,
+        "n": 10,
+        "accuracy": 0.7
+      },
+      "patient_14": {
+        "correct": 9,
+        "n": 10,
+        "accuracy": 0.9
+      }
+    }
+  },
+  "wilson_95": {
+    "low": 0.52017458088898,
+    "high": 0.7991568303733828
+  },
+  "document_context_tokens": {
+    "n": 40,
+    "min": 1936.0,
+    "median": 2024.0,
+    "mean": 2019.475,
+    "max": 2046.0
+  },
+  "total_prompt_tokens": {
+    "n": 40,
+    "min": 2116.0,
+    "median": 2195.5,
+    "mean": 2201.9,
+    "max": 2389.0
+  },
+  "coverage_sensitivity": {
+    "n": 40,
+    "n_agreement_subset": 26,
+    "csv": {
+      "n": 40,
+      "gold_document_included_rate": 0.85,
+      "any_interval_overlap_rate": 0.8,
+      "full_intervals_covered_rate": 0.675,
+      "mean_character_coverage": 0.7318969089889065,
+      "evidence_truncated_rate": 0.175,
+      "evidence_absent_rate": 0.15,
+      "exact_evidence_coverage": 0.675
+    },
+    "json": {
+      "n": 40,
+      "gold_document_included_rate": 0.85,
+      "any_interval_overlap_rate": 0.775,
+      "full_intervals_covered_rate": 0.625,
+      "mean_character_coverage": 0.69119055333998,
+      "evidence_truncated_rate": 0.225,
+      "evidence_absent_rate": 0.15,
+      "exact_evidence_coverage": 0.625
+    },
+    "agreement_subset_csv": {
+      "n": 26,
+      "gold_document_included_rate": 0.8076923076923077,
+      "any_interval_overlap_rate": 0.8076923076923077,
+      "full_intervals_covered_rate": 0.6923076923076923,
+      "mean_character_coverage": 0.7455128205128205,
+      "evidence_truncated_rate": 0.11538461538461539,
+      "evidence_absent_rate": 0.19230769230769232,
+      "exact_evidence_coverage": 0.6923076923076923
+    }
+  },
+  "failure_categories_csv": {
+    "exact_evidence_present_and_correct": 21,
+    "exact_evidence_present_and_incorrect": 6,
+    "partial_evidence_present_and_correct": 2,
+    "partial_evidence_present_and_incorrect": 3,
+    "document_only_present_and_correct": 0,
+    "document_only_present_and_incorrect": 2,
+    "no_supporting_evidence_and_correct": 4,
+    "no_supporting_evidence_and_incorrect": 2,
+    "annotation_unavailable_or_unreliable": 0,
+    "technical_or_parsing_failure": 0
+  },
+  "paired_neighborhood_vs_bm25": {
+    "n": 40,
+    "both_correct": 22,
+    "a_correct_b_incorrect": 5,
+    "a_incorrect_b_correct": 3,
+    "both_incorrect": 10,
+    "acc_a": 0.675,
+    "acc_b": 0.625
+  },
+  "timing": {
+    "reader_model_load_s": 4.411715249996632,
+    "mean_selection_s": 0.003918938495917246,
+    "mean_reader_generation_s": 4.04815374269383,
+    "mean_end_to_end_s": 4.052415903093061,
+    "peak_process_max_rss": 740589568,
+    "peak_metal_memory_gb_max": 1.612910984,
+    "warmup": [
+      {
+        "i": 0,
+        "latency_s": 0.7440337920561433,
+        "technical_error": null
+      },
+      {
+        "i": 1,
+        "latency_s": 0.5884404589887708,
+        "technical_error": null
+      },
+      {
+        "i": 2,
+        "latency_s": 0.6017582090571523,
+        "technical_error": null
+      }
+    ],
+    "warmup_excluded_from_formal_latency": true
+  },
+  "decision": {
+    "accuracy_improvement_ge_10pp": false,
+    "coverage_improvement_ge_10pp": true,
+    "accuracy_above_random": true,
+    "valid_outputs_ge_95": true,
+    "budget_respected": true,
+    "acc_gain_pp": 5.000000000000004,
+    "csv_exact_gain_pp": 15.000000000000002,
+    "accuracy_threshold": 0.725,
+    "csv_exact_threshold": 0.625,
+    "overall": "Pass",
+    "promising": true
+  },
+  "interpretation": {
+    "primary": "neighborhood_improves_coverage_not_accuracy",
+    "next": "Increased evidence availability without corresponding reader improvement. Recommend a separately approved Qwen2.5-3B comparison."
+  },
+  "inference_performed": true,
+  "groq_called": false,
+  "different_reader": false,
+  "parent_runs": [
+    "oracle_gate_1_qwen25_1p5b",
+    "context_baseline_pilot_1",
+    "failure_attribution_1_qwen25_1p5b",
+    "dense_retrieval_pilot_1_qwen25_1p5b"
+  ],
+  "config_hash": "d5aa74918e4ddeff23e90248397c0cd03c89869a9080eb36158e7caae4ad2d5b",
+  "tokenizer_note": "Chunk pool rebuilt with the Qwen reader tokenizer; BM25 rankings reconstructed deterministically; saved BM25 manifests used only for the proximity diagnostic.",
+  "limitations": [
+    "Development n=40 fictional patients only.",
+    "Not a final hardware benchmark.",
+    "Neighborhood width is fixed at 1; other widths were not tested.",
+    "JSON/CSV span disagreement is reported; no span representation is treated as unquestionably correct."
+  ]
+}

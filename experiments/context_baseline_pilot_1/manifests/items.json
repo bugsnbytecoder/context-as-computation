@@ -1,0 +1,339 @@
+[
+  {
+    "item_id": "patient_02_q00",
+    "patient_id": "patient_02",
+    "question_no": 0,
+    "evidence_text_ids": [
+      "text_0"
+    ]
+  },
+  {
+    "item_id": "patient_02_q01",
+    "patient_id": "patient_02",
+    "question_no": 1,
+    "evidence_text_ids": [
+      "text_0"
+    ]
+  },
+  {
+    "item_id": "patient_02_q02",
+    "patient_id": "patient_02",
+    "question_no": 2,
+    "evidence_text_ids": [
+      "text_1",
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_02_q03",
+    "patient_id": "patient_02",
+    "question_no": 3,
+    "evidence_text_ids": [
+      "text_1",
+      "text_2",
+      "text_3",
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_02_q04",
+    "patient_id": "patient_02",
+    "question_no": 4,
+    "evidence_text_ids": [
+      "text_3"
+    ]
+  },
+  {
+    "item_id": "patient_02_q05",
+    "patient_id": "patient_02",
+    "question_no": 5,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_02_q06",
+    "patient_id": "patient_02",
+    "question_no": 6,
+    "evidence_text_ids": [
+      "text_1",
+      "text_2",
+      "text_3",
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_02_q07",
+    "patient_id": "patient_02",
+    "question_no": 7,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_02_q08",
+    "patient_id": "patient_02",
+    "question_no": 8,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_02_q09",
+    "patient_id": "patient_02",
+    "question_no": 9,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_04_q00",
+    "patient_id": "patient_04",
+    "question_no": 0,
+    "evidence_text_ids": [
+      "text_3"
+    ]
+  },
+  {
+    "item_id": "patient_04_q01",
+    "patient_id": "patient_04",
+    "question_no": 1,
+    "evidence_text_ids": [
+      "text_1",
+      "text_2",
+      "text_3"
+    ]
+  },
+  {
+    "item_id": "patient_04_q02",
+    "patient_id": "patient_04",
+    "question_no": 2,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_04_q03",
+    "patient_id": "patient_04",
+    "question_no": 3,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_04_q04",
+    "patient_id": "patient_04",
+    "question_no": 4,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_04_q05",
+    "patient_id": "patient_04",
+    "question_no": 5,
+    "evidence_text_ids": [
+      "text_7"
+    ]
+  },
+  {
+    "item_id": "patient_04_q06",
+    "patient_id": "patient_04",
+    "question_no": 6,
+    "evidence_text_ids": [
+      "text_5"
+    ]
+  },
+  {
+    "item_id": "patient_04_q07",
+    "patient_id": "patient_04",
+    "question_no": 7,
+    "evidence_text_ids": [
+      "text_0",
+      "text_1",
+      "text_2",
+      "text_4",
+      "text_5",
+      "text_6",
+      "text_7",
+      "text_8",
+      "text_12"
+    ]
+  },
+  {
+    "item_id": "patient_04_q08",
+    "patient_id": "patient_04",
+    "question_no": 8,
+    "evidence_text_ids": [
+      "text_7"
+    ]
+  },
+  {
+    "item_id": "patient_04_q09",
+    "patient_id": "patient_04",
+    "question_no": 9,
+    "evidence_text_ids": [
+      "text_7"
+    ]
+  },
+  {
+    "item_id": "patient_07_q00",
+    "patient_id": "patient_07",
+    "question_no": 0,
+    "evidence_text_ids": [
+      "text_0"
+    ]
+  },
+  {
+    "item_id": "patient_07_q01",
+    "patient_id": "patient_07",
+    "question_no": 1,
+    "evidence_text_ids": [
+      "text_0"
+    ]
+  },
+  {
+    "item_id": "patient_07_q02",
+    "patient_id": "patient_07",
+    "question_no": 2,
+    "evidence_text_ids": [
+      "text_0"
+    ]
+  },
+  {
+    "item_id": "patient_07_q03",
+    "patient_id": "patient_07",
+    "question_no": 3,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_07_q04",
+    "patient_id": "patient_07",
+    "question_no": 4,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_07_q05",
+    "patient_id": "patient_07",
+    "question_no": 5,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_07_q06",
+    "patient_id": "patient_07",
+    "question_no": 6,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_07_q07",
+    "patient_id": "patient_07",
+    "question_no": 7,
+    "evidence_text_ids": [
+      "text_5"
+    ]
+  },
+  {
+    "item_id": "patient_07_q08",
+    "patient_id": "patient_07",
+    "question_no": 8,
+    "evidence_text_ids": [
+      "text_3"
+    ]
+  },
+  {
+    "item_id": "patient_07_q09",
+    "patient_id": "patient_07",
+    "question_no": 9,
+    "evidence_text_ids": [
+      "text_4"
+    ]
+  },
+  {
+    "item_id": "patient_14_q00",
+    "patient_id": "patient_14",
+    "question_no": 0,
+    "evidence_text_ids": [
+      "text_0"
+    ]
+  },
+  {
+    "item_id": "patient_14_q01",
+    "patient_id": "patient_14",
+    "question_no": 1,
+    "evidence_text_ids": [
+      "text_1"
+    ]
+  },
+  {
+    "item_id": "patient_14_q02",
+    "patient_id": "patient_14",
+    "question_no": 2,
+    "evidence_text_ids": [
+      "text_1"
+    ]
+  },
+  {
+    "item_id": "patient_14_q03",
+    "patient_id": "patient_14",
+    "question_no": 3,
+    "evidence_text_ids": [
+      "text_1"
+    ]
+  },
+  {
+    "item_id": "patient_14_q04",
+    "patient_id": "patient_14",
+    "question_no": 4,
+    "evidence_text_ids": [
+      "text_1"
+    ]
+  },
+  {
+    "item_id": "patient_14_q05",
+    "patient_id": "patient_14",
+    "question_no": 5,
+    "evidence_text_ids": [
+      "text_3"
+    ]
+  },
+  {
+    "item_id": "patient_14_q06",
+    "patient_id": "patient_14",
+    "question_no": 6,
+    "evidence_text_ids": [
+      "text_6"
+    ]
+  },
+  {
+    "item_id": "patient_14_q07",
+    "patient_id": "patient_14",
+    "question_no": 7,
+    "evidence_text_ids": [
+      "text_1"
+    ]
+  },
+  {
+    "item_id": "patient_14_q08",
+    "patient_id": "patient_14",
+    "question_no": 8,
+    "evidence_text_ids": [
+      "text_2"
+    ]
+  },
+  {
+    "item_id": "patient_14_q09",
+    "patient_id": "patient_14",
+    "question_no": 9,
+    "evidence_text_ids": [
+      "text_1"
+    ]
+  }
+]

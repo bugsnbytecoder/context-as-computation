@@ -1,0 +1,20 @@
+{
+  "run_id": "dense_retrieval_pilot_1_qwen25_1p5b",
+  "created_utc": "2026-09-13T04:16:06.054659+00:00",
+  "dry_run": false,
+  "git": {
+    "git": true,
+    "commit": "175a3e5af4b6823d160a0ca07d003f2aadf94461",
+    "dirty": true
+  },
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "config_hash": "c655e41c3f8667ed5d499b90f5fd739da8591fc79fe560546d9fef4825d0d175",
+  "parent_run_id": "oracle_gate_1_qwen25_1p5b",
+  "parent_run_ids": [
+    "oracle_gate_1_qwen25_1p5b",
+    "context_baseline_pilot_1",
+    "failure_attribution_1_qwen25_1p5b"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "reader_model_load_s": 4.411715249996632,
+  "mean_selection_s": 0.003918938495917246,
+  "mean_reader_generation_s": 4.04815374269383,
+  "mean_end_to_end_s": 4.052415903093061,
+  "peak_process_max_rss": 740589568,
+  "peak_metal_memory_gb_max": 1.612910984,
+  "warmup": [
+    {
+      "i": 0,
+      "latency_s": 0.7440337920561433,
+      "technical_error": null
+    },
+    {
+      "i": 1,
+      "latency_s": 0.5884404589887708,
+      "technical_error": null
+    },
+    {
+      "i": 2,
+      "latency_s": 0.6017582090571523,
+      "technical_error": null
+    }
+  ],
+  "warmup_excluded_from_formal_latency": true
+}

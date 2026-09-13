@@ -1,0 +1,17 @@
+{
+  "run_id": "oracle_gate_1_qwen25_1p5b",
+  "parent_run_id": null,
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "execution_workspace": "experiments/oracle_gate_1_qwen25_1p5b",
+  "predictions_sha256": "a25d8bb0af55dc0078f34f57dc27024d38162e68a20daf6fc5000cfa12663759",
+  "metrics_sha256": "9601e7fefc08d5285c815391c3716c3fef62d23cba65e47b6b93cd940d2acfdf",
+  "created_utc": "2026-09-13T02:08:03.323954+00:00",
+  "hardware": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.12.11 (main, Jun  3 2025, 15:41:47) [Clang 17.0.0 (clang-1700.0.13.3)]"
+  }
+}

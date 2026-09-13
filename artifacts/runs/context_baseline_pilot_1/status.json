@@ -1,0 +1,8 @@
+{
+  "run_id": "context_baseline_pilot_1",
+  "status": "completed",
+  "inference_performed": true,
+  "groq_called": false,
+  "overwrite_protected": true,
+  "parent_run_id": "oracle_gate_1_qwen25_1p5b"
+}

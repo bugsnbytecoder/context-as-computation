@@ -1,0 +1,18 @@
+{
+  "experiment_id": "oracle_gate_1_qwen25_1p5b",
+  "seed": 20260912,
+  "n_dev_patients": 4,
+  "questions_per_dev_patient": 10,
+  "question_numbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "dataset_json": "inspection/LongHealth/data/benchmark_v5.json",
+  "dataset_repo": "https://github.com/kbressem/LongHealth",
+  "dataset_commit": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "model_base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": "MLX 4-bit",
+  "license_base": "Apache-2.0",
+  "max_tokens": 64,
+  "temperature": 0.0,
+  "sampling": false,
+  "prompt_id": "oracle_gate1_fixed_v1"
+}

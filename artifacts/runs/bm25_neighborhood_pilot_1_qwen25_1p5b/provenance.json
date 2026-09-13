@@ -1,0 +1,21 @@
+{
+  "run_id": "bm25_neighborhood_pilot_1_qwen25_1p5b",
+  "created_utc": "2026-09-13T04:32:46.713968+00:00",
+  "dry_run": false,
+  "git": {
+    "git": true,
+    "commit": "ad4f189ce514751a9a5ba45741d2aa8def309c8f",
+    "dirty": true
+  },
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "config_hash": "d5aa74918e4ddeff23e90248397c0cd03c89869a9080eb36158e7caae4ad2d5b",
+  "parent_run_id": "oracle_gate_1_qwen25_1p5b",
+  "parent_run_ids": [
+    "oracle_gate_1_qwen25_1p5b",
+    "context_baseline_pilot_1",
+    "failure_attribution_1_qwen25_1p5b",
+    "dense_retrieval_pilot_1_qwen25_1p5b"
+  ]
+}

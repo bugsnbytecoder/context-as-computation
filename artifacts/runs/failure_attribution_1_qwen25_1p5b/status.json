@@ -1,0 +1,7 @@
+{
+  "run_id": "failure_attribution_1_qwen25_1p5b",
+  "status": "completed",
+  "inference_performed": true,
+  "groq_called": false,
+  "reserved_patients_accessed": false
+}

@@ -1,0 +1,39 @@
+{
+  "patient_02": {
+    "texts": {
+      "text_0": "alpha beta gamma delta epsilon",
+      "text_1": "zeta eta theta iota kappa"
+    },
+    "questions": [
+      {
+        "No": 0,
+        "question": "Which tokens are in the first document?",
+        "answer_a": "alpha beta",
+        "answer_b": "zeta eta",
+        "answer_c": "omega",
+        "answer_d": "unused-d",
+        "answer_e": "unused-e",
+        "correct": "alpha beta",
+        "answer_location": {"text_0": "synthetic-span"}
+      }
+    ]
+  },
+  "patient_01": {
+    "texts": {
+      "text_0": "reserved only lambda mu"
+    },
+    "questions": [
+      {
+        "No": 0,
+        "question": "Must not be loaded in a development run",
+        "answer_a": "lambda",
+        "answer_b": "mu",
+        "answer_c": "nu",
+        "answer_d": "xi",
+        "answer_e": "omicron",
+        "correct": "lambda",
+        "answer_location": {"text_0": "synthetic-span"}
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "experiment_id": "context_baseline_pilot_1",
+  "seed_split": 20260912,
+  "model_repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "dataset_commit": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "dataset_json": "inspection/LongHealth/data/benchmark_v5.json",
+  "prompt_id": "oracle_gate1_fixed_v1",
+  "prompt_py_sha256": "d5d240daa589b0716310a85570ff5e8e9fd4a7d59731e674972156e922542d3e",
+  "parse_py_sha256": "7c1149f2b2144d1a580f451f7f44b191cf8fcc6d269e72d47f91187db5515850",
+  "max_tokens": 64,
+  "temperature": 0.0,
+  "sampling": false,
+  "chunk_size_tokens": 256,
+  "chunk_overlap_tokens": 32,
+  "budget_2048": 2048,
+  "budget_long": 16000,
+  "random_seeds": [20260913, 20260914, 20260915],
+  "bm25": {
+    "implementation": "local Okapi BM25 (k1=1.5, b=0.75)",
+    "longhealth_has_retrieval": false,
+    "query": "question text only; no answers, labels, or gold IDs",
+    "index_scope": "same-patient chunks only"
+  },
+  "inference_backend": "mlx_local",
+  "groq_used": false,
+  "groq_approved_for_this_experiment": false,
+  "n_warmup": 3,
+  "document_order": "repository text_id order (text_0, text_1, ...); not labeled chronological or recent",
+  "longhealth_shuffle": "not used; LongHealth task1.py shuffles documents at eval time — this pilot uses fixed repository order"
+}

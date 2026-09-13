@@ -1,0 +1,758 @@
+{
+  "experiment_id": "context_baseline_pilot_1",
+  "timestamp_utc": "2026-09-13T03:02:05.738542+00:00",
+  "total_runtime_s": 2606.1193605409935,
+  "model_repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "dataset_commit": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "prompt_id": "oracle_gate1_fixed_v1",
+  "prompt_unchanged": true,
+  "parser_unchanged": true,
+  "dev_patients": [
+    "patient_02",
+    "patient_04",
+    "patient_07",
+    "patient_14"
+  ],
+  "reserved_patients_accessed": false,
+  "chronology": {
+    "chronology_verified": false,
+    "note": "Header dates exist but are not a validated clinical timeline. Do not call this recent or chronological."
+  },
+  "longhealth_bm25": "LongHealth repository has no BM25/retrieval implementation. This pilot uses local Okapi BM25 on same-patient 256-token chunks; query is question text only.",
+  "warmup": [
+    {
+      "i": 0,
+      "latency_s": 1.3806429589167237,
+      "technical_error": null
+    },
+    {
+      "i": 1,
+      "latency_s": 1.154561541043222,
+      "technical_error": null
+    },
+    {
+      "i": 2,
+      "latency_s": 1.1995723329018801,
+      "technical_error": null
+    }
+  ],
+  "oracle_gate_1_reference": {
+    "n_correct": 23,
+    "accuracy": 0.575,
+    "wilson_95_ci": {
+      "low": 0.4219480043605999,
+      "high": 0.7149083147518411
+    },
+    "n_valid": 40,
+    "not_rerun": true,
+    "variable_length": true,
+    "input_tokens": {
+      "n": 40,
+      "min": 643.0,
+      "median": 2412.0,
+      "mean": 3045.175,
+      "max": 10180.0
+    }
+  },
+  "conditions": {
+    "long_same_patient_16k": {
+      "n": 40,
+      "n_correct": 24,
+      "accuracy": 0.6,
+      "wilson_95_ci": {
+        "low": 0.44595619827393507,
+        "high": 0.7365188938759865
+      },
+      "n_valid": 40,
+      "n_invalid": 0,
+      "valid_output_rate": 1.0,
+      "n_technical_errors": 0,
+      "per_patient": {
+        "patient_02": {
+          "correct": 5,
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "patient_04": {
+          "correct": 9,
+          "n": 10,
+          "accuracy": 0.9
+        },
+        "patient_07": {
+          "correct": 4,
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "patient_14": {
+          "correct": 6,
+          "n": 10,
+          "accuracy": 0.6
+        }
+      },
+      "failure_table": {
+        "gold_evidence_present_and_correct": 24,
+        "gold_evidence_present_and_incorrect": 16
+      },
+      "any_gold_rate": 1.0,
+      "all_gold_rate": 1.0,
+      "mean_document_recall": 1.0,
+      "document_context_tokens": {
+        "n": 40,
+        "min": 12633.0,
+        "median": 13184.0,
+        "mean": 13381.75,
+        "max": 14526.0
+      },
+      "total_prompt_tokens": {
+        "n": 40,
+        "min": 12768.0,
+        "median": 13416.0,
+        "mean": 13550.025,
+        "max": 14818.0
+      },
+      "latency_s": {
+        "n": 40,
+        "min": 22.13525354093872,
+        "median": 37.91689037508331,
+        "mean": 37.70812562089414,
+        "max": 56.486576333176345
+      },
+      "peak_metal_memory_gb": {
+        "n": 40,
+        "min": 1.99045436,
+        "median": 1.99045436,
+        "mean": 2.008280152,
+        "max": 2.061757528
+      },
+      "selected_context_ratio": {
+        "n": 40,
+        "min": 1.1429821491074554,
+        "median": 1.1557925602322316,
+        "mean": 1.1530043671937764,
+        "max": 1.1574501992031871
+      }
+    },
+    "repository_head_2048": {
+      "n": 40,
+      "n_correct": 16,
+      "accuracy": 0.4,
+      "wilson_95_ci": {
+        "low": 0.26348110612401365,
+        "high": 0.5540438017260649
+      },
+      "n_valid": 40,
+      "n_invalid": 0,
+      "valid_output_rate": 1.0,
+      "n_technical_errors": 0,
+      "per_patient": {
+        "patient_02": {
+          "correct": 3,
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "patient_04": {
+          "correct": 3,
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "patient_07": {
+          "correct": 5,
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "patient_14": {
+          "correct": 5,
+          "n": 10,
+          "accuracy": 0.5
+        }
+      },
+      "failure_table": {
+        "gold_evidence_present_and_correct": 10,
+        "gold_evidence_present_and_incorrect": 8,
+        "gold_evidence_absent_and_incorrect": 16,
+        "gold_evidence_absent_and_correct": 6
+      },
+      "any_gold_rate": 0.45,
+      "all_gold_rate": 0.425,
+      "mean_document_recall": 0.43611111111111106,
+      "document_context_tokens": {
+        "n": 40,
+        "min": 1828.0,
+        "median": 1947.5,
+        "mean": 1939.75,
+        "max": 2036.0
+      },
+      "total_prompt_tokens": {
+        "n": 40,
+        "min": 1980.0,
+        "median": 2146.0,
+        "mean": 2122.775,
+        "max": 2338.0
+      },
+      "latency_s": {
+        "n": 40,
+        "min": 2.503573291003704,
+        "median": 5.275324707967229,
+        "mean": 5.452565492823487,
+        "max": 8.866985458182171
+      },
+      "peak_metal_memory_gb": {
+        "n": 40,
+        "min": 1.600686908,
+        "median": 1.6129100699999999,
+        "mean": 1.6118646253000002,
+        "max": 1.623002184
+      },
+      "selected_context_ratio": {
+        "n": 40,
+        "min": 0.1456573705179283,
+        "median": 0.17425401218335201,
+        "mean": 0.16772537649893587,
+        "max": 0.17673611111111112
+      }
+    },
+    "bm25_2048": {
+      "n": 40,
+      "n_correct": 25,
+      "accuracy": 0.625,
+      "wilson_95_ci": {
+        "low": 0.4703216005453191,
+        "high": 0.7577722646420829
+      },
+      "n_valid": 40,
+      "n_invalid": 0,
+      "valid_output_rate": 1.0,
+      "n_technical_errors": 0,
+      "per_patient": {
+        "patient_02": {
+          "correct": 5,
+          "n": 10,
+          "accuracy": 0.5
+        },
+        "patient_04": {
+          "correct": 7,
+          "n": 10,
+          "accuracy": 0.7
+        },
+        "patient_07": {
+          "correct": 6,
+          "n": 10,
+          "accuracy": 0.6
+        },
+        "patient_14": {
+          "correct": 7,
+          "n": 10,
+          "accuracy": 0.7
+        }
+      },
+      "failure_table": {
+        "gold_evidence_present_and_correct": 25,
+        "gold_evidence_present_and_incorrect": 14,
+        "gold_evidence_absent_and_incorrect": 1
+      },
+      "any_gold_rate": 0.975,
+      "all_gold_rate": 0.925,
+      "mean_document_recall": 0.9472222222222222,
+      "document_context_tokens": {
+        "n": 40,
+        "min": 1816.0,
+        "median": 1861.5,
+        "mean": 1910.35,
+        "max": 2046.0
+      },
+      "total_prompt_tokens": {
+        "n": 40,
+        "min": 1977.0,
+        "median": 2063.5,
+        "mean": 2093.7,
+        "max": 2388.0
+      },
+      "latency_s": {
+        "n": 40,
+        "min": 2.7306802498642355,
+        "median": 5.319548292085528,
+        "mean": 5.580787747958675,
+        "max": 10.878978374879807
+      },
+      "peak_metal_memory_gb": {
+        "n": 40,
+        "min": 1.5994752,
+        "median": 1.612910074,
+        "mean": 1.6106335382,
+        "max": 1.62241318
+      },
+      "selected_context_ratio": {
+        "n": 40,
+        "min": 0.1456573705179283,
+        "median": 0.16287055488232577,
+        "mean": 0.1648918202594952,
+        "max": 0.18053648265128627
+      }
+    },
+    "random_2048_20260913": {
+      "n": 40,
+      "n_correct": 12,
+      "accuracy": 0.3,
+      "wilson_95_ci": {
+        "low": 0.18074670915695296,
+        "high": 0.454303106543204
+      },
+      "n_valid": 40,
+      "n_invalid": 0,
+      "valid_output_rate": 1.0,
+      "n_technical_errors": 0,
+      "per_patient": {
+        "patient_02": {
+          "correct": 2,
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "patient_04": {
+          "correct": 4,
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "patient_07": {
+          "correct": 3,
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "patient_14": {
+          "correct": 3,
+          "n": 10,
+          "accuracy": 0.3
+        }
+      },
+      "failure_table": {
+        "gold_evidence_absent_and_incorrect": 13,
+        "gold_evidence_present_and_incorrect": 15,
+        "gold_evidence_present_and_correct": 8,
+        "gold_evidence_absent_and_correct": 4
+      },
+      "any_gold_rate": 0.575,
+      "all_gold_rate": 0.525,
+      "mean_document_recall": 0.5472222222222223,
+      "document_context_tokens": {
+        "n": 40,
+        "min": 1828.0,
+        "median": 1828.0,
+        "mean": 1842.5,
+        "max": 1886.0
+      },
+      "total_prompt_tokens": {
+        "n": 40,
+        "min": 1978.0,
+        "median": 2011.0,
+        "mean": 2026.525,
+        "max": 2228.0
+      },
+      "latency_s": {
+        "n": 40,
+        "min": 2.533058458007872,
+        "median": 5.121218417072669,
+        "mean": 5.35754870424862,
+        "max": 8.324993249960244
+      },
+      "peak_metal_memory_gb": {
+        "n": 40,
+        "min": 1.599671368,
+        "median": 1.612910168,
+        "mean": 1.6111680766999998,
+        "max": 1.623002624
+      },
+      "selected_context_ratio": {
+        "n": 40,
+        "min": 0.1456573705179283,
+        "median": 0.16185690360906935,
+        "mean": 0.15918111723910694,
+        "max": 0.16735329122036072
+      }
+    },
+    "random_2048_20260914": {
+      "n": 40,
+      "n_correct": 13,
+      "accuracy": 0.325,
+      "wilson_95_ci": {
+        "low": 0.20084316962661727,
+        "high": 0.4798254191110202
+      },
+      "n_valid": 40,
+      "n_invalid": 0,
+      "valid_output_rate": 1.0,
+      "n_technical_errors": 0,
+      "per_patient": {
+        "patient_02": {
+          "correct": 2,
+          "n": 10,
+          "accuracy": 0.2
+        },
+        "patient_04": {
+          "correct": 4,
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "patient_07": {
+          "correct": 4,
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "patient_14": {
+          "correct": 3,
+          "n": 10,
+          "accuracy": 0.3
+        }
+      },
+      "failure_table": {
+        "gold_evidence_present_and_incorrect": 24,
+        "gold_evidence_present_and_correct": 12,
+        "gold_evidence_absent_and_incorrect": 3,
+        "gold_evidence_absent_and_correct": 1
+      },
+      "any_gold_rate": 0.9,
+      "all_gold_rate": 0.825,
+      "mean_document_recall": 0.8763888888888889,
+      "document_context_tokens": {
+        "n": 40,
+        "min": 1824.0,
+        "median": 1828.0,
+        "mean": 1855.75,
+        "max": 1943.0
+      },
+      "total_prompt_tokens": {
+        "n": 40,
+        "min": 1971.0,
+        "median": 2009.0,
+        "mean": 2039.275,
+        "max": 2250.0
+      },
+      "latency_s": {
+        "n": 40,
+        "min": 2.704349667066708,
+        "median": 5.11657168797683,
+        "mean": 5.2802193176583385,
+        "max": 8.80499816709198
+      },
+      "peak_metal_memory_gb": {
+        "n": 40,
+        "min": 1.597475912,
+        "median": 1.612910088,
+        "mean": 1.6108019131,
+        "max": 1.622609788
+      },
+      "selected_context_ratio": {
+        "n": 40,
+        "min": 0.1548207171314741,
+        "median": 0.15931927672772528,
+        "mean": 0.16011159051132878,
+        "max": 0.16698709145839055
+      }
+    },
+    "random_2048_20260915": {
+      "n": 40,
+      "n_correct": 14,
+      "accuracy": 0.35,
+      "wilson_95_ci": {
+        "low": 0.2213433317104915,
+        "high": 0.5049440300646263
+      },
+      "n_valid": 40,
+      "n_invalid": 0,
+      "valid_output_rate": 1.0,
+      "n_technical_errors": 0,
+      "per_patient": {
+        "patient_02": {
+          "correct": 3,
+          "n": 10,
+          "accuracy": 0.3
+        },
+        "patient_04": {
+          "correct": 4,
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "patient_07": {
+          "correct": 4,
+          "n": 10,
+          "accuracy": 0.4
+        },
+        "patient_14": {
+          "correct": 3,
+          "n": 10,
+          "accuracy": 0.3
+        }
+      },
+      "failure_table": {
+        "gold_evidence_present_and_incorrect": 15,
+        "gold_evidence_present_and_correct": 9,
+        "gold_evidence_absent_and_incorrect": 11,
+        "gold_evidence_absent_and_correct": 5
+      },
+      "any_gold_rate": 0.6,
+      "all_gold_rate": 0.575,
+      "mean_document_recall": 0.586111111111111,
+      "document_context_tokens": {
+        "n": 40,
+        "min": 1827.0,
+        "median": 1876.5,
+        "mean": 1880.5,
+        "max": 1942.0
+      },
+      "total_prompt_tokens": {
+        "n": 40,
+        "min": 1981.0,
+        "median": 2077.0,
+        "mean": 2064.025,
+        "max": 2231.0
+      },
+      "latency_s": {
+        "n": 40,
+        "min": 2.679085582960397,
+        "median": 5.261835166951641,
+        "mean": 5.650819715682883,
+        "max": 13.2229300418403
+      },
+      "peak_metal_memory_gb": {
+        "n": 40,
+        "min": 1.600884352,
+        "median": 1.612909938,
+        "mean": 1.6127323885,
+        "max": 1.62241318
+      },
+      "selected_context_ratio": {
+        "n": 40,
+        "min": 0.15338645418326693,
+        "median": 0.1592755245401159,
+        "mean": 0.16243187192500222,
+        "max": 0.17778998443651012
+      }
+    }
+  },
+  "random_mean_accuracy": 0.325,
+  "paired_differences": {
+    "gold_documents_oracle__vs__long_same_patient_16k": {
+      "n": 40,
+      "a_only": 4,
+      "b_only": 5,
+      "both": 19,
+      "neither": 12,
+      "acc_a": 0.575,
+      "acc_b": 0.6,
+      "acc_diff_a_minus_b": -0.025
+    },
+    "gold_documents_oracle__vs__repository_head_2048": {
+      "n": 40,
+      "a_only": 10,
+      "b_only": 3,
+      "both": 13,
+      "neither": 14,
+      "acc_a": 0.575,
+      "acc_b": 0.4,
+      "acc_diff_a_minus_b": 0.175
+    },
+    "gold_documents_oracle__vs__bm25_2048": {
+      "n": 40,
+      "a_only": 3,
+      "b_only": 5,
+      "both": 20,
+      "neither": 12,
+      "acc_a": 0.575,
+      "acc_b": 0.625,
+      "acc_diff_a_minus_b": -0.05
+    },
+    "gold_documents_oracle__vs__random_2048_20260913": {
+      "n": 40,
+      "a_only": 13,
+      "b_only": 2,
+      "both": 10,
+      "neither": 15,
+      "acc_a": 0.575,
+      "acc_b": 0.3,
+      "acc_diff_a_minus_b": 0.275
+    },
+    "gold_documents_oracle__vs__random_2048_20260914": {
+      "n": 40,
+      "a_only": 13,
+      "b_only": 3,
+      "both": 10,
+      "neither": 14,
+      "acc_a": 0.575,
+      "acc_b": 0.325,
+      "acc_diff_a_minus_b": 0.25
+    },
+    "gold_documents_oracle__vs__random_2048_20260915": {
+      "n": 40,
+      "a_only": 12,
+      "b_only": 3,
+      "both": 11,
+      "neither": 14,
+      "acc_a": 0.575,
+      "acc_b": 0.35,
+      "acc_diff_a_minus_b": 0.225
+    },
+    "long_same_patient_16k__vs__repository_head_2048": {
+      "n": 40,
+      "a_only": 11,
+      "b_only": 3,
+      "both": 13,
+      "neither": 13,
+      "acc_a": 0.6,
+      "acc_b": 0.4,
+      "acc_diff_a_minus_b": 0.2
+    },
+    "long_same_patient_16k__vs__bm25_2048": {
+      "n": 40,
+      "a_only": 3,
+      "b_only": 4,
+      "both": 21,
+      "neither": 12,
+      "acc_a": 0.6,
+      "acc_b": 0.625,
+      "acc_diff_a_minus_b": -0.025
+    },
+    "long_same_patient_16k__vs__random_2048_20260913": {
+      "n": 40,
+      "a_only": 13,
+      "b_only": 1,
+      "both": 11,
+      "neither": 15,
+      "acc_a": 0.6,
+      "acc_b": 0.3,
+      "acc_diff_a_minus_b": 0.3
+    },
+    "long_same_patient_16k__vs__random_2048_20260914": {
+      "n": 40,
+      "a_only": 12,
+      "b_only": 1,
+      "both": 12,
+      "neither": 15,
+      "acc_a": 0.6,
+      "acc_b": 0.325,
+      "acc_diff_a_minus_b": 0.275
+    },
+    "long_same_patient_16k__vs__random_2048_20260915": {
+      "n": 40,
+      "a_only": 13,
+      "b_only": 3,
+      "both": 11,
+      "neither": 13,
+      "acc_a": 0.6,
+      "acc_b": 0.35,
+      "acc_diff_a_minus_b": 0.25
+    },
+    "repository_head_2048__vs__bm25_2048": {
+      "n": 40,
+      "a_only": 2,
+      "b_only": 11,
+      "both": 14,
+      "neither": 13,
+      "acc_a": 0.4,
+      "acc_b": 0.625,
+      "acc_diff_a_minus_b": -0.225
+    },
+    "repository_head_2048__vs__random_2048_20260913": {
+      "n": 40,
+      "a_only": 9,
+      "b_only": 5,
+      "both": 7,
+      "neither": 19,
+      "acc_a": 0.4,
+      "acc_b": 0.3,
+      "acc_diff_a_minus_b": 0.1
+    },
+    "repository_head_2048__vs__random_2048_20260914": {
+      "n": 40,
+      "a_only": 7,
+      "b_only": 4,
+      "both": 9,
+      "neither": 20,
+      "acc_a": 0.4,
+      "acc_b": 0.325,
+      "acc_diff_a_minus_b": 0.075
+    },
+    "repository_head_2048__vs__random_2048_20260915": {
+      "n": 40,
+      "a_only": 7,
+      "b_only": 5,
+      "both": 9,
+      "neither": 19,
+      "acc_a": 0.4,
+      "acc_b": 0.35,
+      "acc_diff_a_minus_b": 0.05
+    },
+    "bm25_2048__vs__random_2048_20260913": {
+      "n": 40,
+      "a_only": 13,
+      "b_only": 0,
+      "both": 12,
+      "neither": 15,
+      "acc_a": 0.625,
+      "acc_b": 0.3,
+      "acc_diff_a_minus_b": 0.325
+    },
+    "bm25_2048__vs__random_2048_20260914": {
+      "n": 40,
+      "a_only": 13,
+      "b_only": 1,
+      "both": 12,
+      "neither": 14,
+      "acc_a": 0.625,
+      "acc_b": 0.325,
+      "acc_diff_a_minus_b": 0.3
+    },
+    "bm25_2048__vs__random_2048_20260915": {
+      "n": 40,
+      "a_only": 12,
+      "b_only": 1,
+      "both": 13,
+      "neither": 14,
+      "acc_a": 0.625,
+      "acc_b": 0.35,
+      "acc_diff_a_minus_b": 0.275
+    },
+    "random_2048_20260913__vs__random_2048_20260914": {
+      "n": 40,
+      "a_only": 3,
+      "b_only": 4,
+      "both": 9,
+      "neither": 24,
+      "acc_a": 0.3,
+      "acc_b": 0.325,
+      "acc_diff_a_minus_b": -0.025
+    },
+    "random_2048_20260913__vs__random_2048_20260915": {
+      "n": 40,
+      "a_only": 2,
+      "b_only": 4,
+      "both": 10,
+      "neither": 24,
+      "acc_a": 0.3,
+      "acc_b": 0.35,
+      "acc_diff_a_minus_b": -0.05
+    },
+    "random_2048_20260914__vs__random_2048_20260915": {
+      "n": 40,
+      "a_only": 4,
+      "b_only": 5,
+      "both": 9,
+      "neither": 22,
+      "acc_a": 0.325,
+      "acc_b": 0.35,
+      "acc_diff_a_minus_b": -0.025
+    }
+  },
+  "bm25_decision_rule": {
+    "accuracy_ge_50": true,
+    "accuracy_ge_random_mean": true,
+    "accuracy_ge_repository_head": true,
+    "any_gold_rate": 0.975,
+    "clear_majority_defined_as": ">= 0.50 of questions with at least one gold supporting document",
+    "any_gold_ge_50": true,
+    "overall": "Pass"
+  },
+  "long_vs_oracle_acc_diff": 0.025000000000000022,
+  "long_vs_bm25_acc_diff": -0.025000000000000022,
+  "system_prompt": "You are answering a multiple-choice question using only the documents provided. Choose exactly one option among A, B, C, D, or E. Do not use information that is not in the documents.",
+  "user_template": "--------------BEGIN DOCUMENTS--------------\n{documents}\n--------------END DOCUMENTS--------------\n\nQuestion:\n{question}\n\nOptions:\nA: {answer_a}\nB: {answer_b}\nC: {answer_c}\nD: {answer_d}\nE: {answer_e}\n\nReply with one sentence in this exact form:\nThe correct answer is X: <option text>\nwhere X is A, B, C, D, or E.\n",
+  "sep_tokens": 6
+}

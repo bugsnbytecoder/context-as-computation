@@ -1,0 +1,20 @@
+{
+  "oracle_vs_bm25": {
+    "n": 40,
+    "both_correct": 20,
+    "a_correct_b_incorrect": 3,
+    "a_incorrect_b_correct": 5,
+    "both_incorrect": 12,
+    "acc_a": 0.575,
+    "acc_b": 0.625
+  },
+  "long_vs_bm25": {
+    "n": 40,
+    "both_correct": 21,
+    "a_correct_b_incorrect": 3,
+    "a_incorrect_b_correct": 4,
+    "both_incorrect": 12,
+    "acc_a": 0.6,
+    "acc_b": 0.625
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "context_baseline_pilot_1",
+  "parent_run_id": "oracle_gate_1_qwen25_1p5b",
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "execution_workspace": "experiments/context_baseline_pilot_1",
+  "predictions_sha256": "9cd397f67f252b42459f514539d635a1af684ad1e6453fdb24526e6262a6773b",
+  "metrics_sha256": "14608e39e2bf55d835f6da76f844ec77c22f9f721dde020c0702a3153df12258"
+}

@@ -1,0 +1,7 @@
+{
+  "run_id": "bm25_anchor_preserving_neighbor_pilot_1_qwen25_3b",
+  "status": "stopped_precondition",
+  "inference_performed": false,
+  "groq_called": false,
+  "reserved_patients_accessed": false
+}

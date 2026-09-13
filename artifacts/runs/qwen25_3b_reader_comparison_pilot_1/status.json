@@ -1,0 +1,8 @@
+{
+  "run_id": "qwen25_3b_reader_comparison_pilot_1",
+  "status": "completed",
+  "inference_performed": true,
+  "groq_called": false,
+  "reserved_patients_accessed": false,
+  "retrieval_rerun": false
+}

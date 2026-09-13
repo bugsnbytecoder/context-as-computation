@@ -1,0 +1,55 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+hf_home/
+
+# OS
+.DS_Store
+
+# Generated / restricted data
+data/external/**
+data/processed/**
+!data/external/.gitkeep
+!data/processed/.gitkeep
+
+artifacts/runs/**
+!artifacts/runs/.gitkeep
+!artifacts/runs/oracle_gate_1_qwen25_1p5b/
+!artifacts/runs/oracle_gate_1_qwen25_1p5b/**
+!artifacts/runs/context_baseline_pilot_1/
+!artifacts/runs/context_baseline_pilot_1/**
+!artifacts/runs/failure_attribution_1_qwen25_1p5b/
+!artifacts/runs/failure_attribution_1_qwen25_1p5b/**
+!artifacts/runs/dense_retrieval_pilot_1_qwen25_1p5b/
+!artifacts/runs/dense_retrieval_pilot_1_qwen25_1p5b/**
+!artifacts/runs/bm25_neighborhood_pilot_1_qwen25_1p5b/
+!artifacts/runs/bm25_neighborhood_pilot_1_qwen25_1p5b/**
+!artifacts/runs/qwen25_3b_reader_comparison_pilot_1/
+!artifacts/runs/qwen25_3b_reader_comparison_pilot_1/**
+!artifacts/runs/bm25_anchor_preserving_neighbor_pilot_1_qwen25_3b/
+!artifacts/runs/bm25_anchor_preserving_neighbor_pilot_1_qwen25_3b/**
+!artifacts/runs/capped_neighbor_bm25_pilot_1/
+!artifacts/runs/capped_neighbor_bm25_pilot_1/**
+artifacts/runs/**/predictions.jsonl
+artifacts/runs/**/selections.jsonl
+artifacts/runs/**/embedding_cache.json
+!artifacts/registry.json
+
+logs/**
+!logs/.gitkeep
+
+artifacts/zotero/live_inventory.json
+
+# Nested inspection clone internals and benchmark payload (do not publish examples)
+inspection/LongHealth/
+experiments/**/*predictions.jsonl
+experiments/**/*selections.jsonl
+.venv/

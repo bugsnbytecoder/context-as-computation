@@ -1,0 +1,5 @@
+patient_id,text_id,question_id,text_start,text_end,answer_start,answer_end
+patient_01,text_0,0,0,23,0,6
+patient_02,text_0,0,0,30,0,10
+patient_02,text_0,0,0,30,0,10
+patient_02,text_0,0,0,30,6,11

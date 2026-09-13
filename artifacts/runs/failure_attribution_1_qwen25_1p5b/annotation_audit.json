@@ -1,0 +1,31 @@
+{
+  "n_items": 40,
+  "json_format": "answer_location[text_id].start/end lists of unit-interval fractions of Python str length",
+  "csv_row_meaning": "One CSV row is one annotated character interval, not one independent semantic span and not one character. text_start/text_end locate the source document inside the concatenated patient string. answer_start/answer_end are concatenated-patient offsets; document-relative offsets are answer_* minus text_start. Ends are exclusive Python slices.",
+  "original_csv_rows_dev": 88,
+  "original_json_spans_dev": 88,
+  "duplicate_csv_rows_dev": 0,
+  "merged_intervals_dev": 88,
+  "invalid_offsets_dev": 0,
+  "missing_mappings": 0,
+  "json_csv_agree_spans": 66,
+  "json_csv_disagree_spans": 22,
+  "items_with_json_csv_disagreement": 14,
+  "items_fully_agreeing": 26,
+  "issue_counts": {
+    "json_csv_span_mismatch": 22
+  },
+  "annotation_reliability": "Partial",
+  "canonical_source": "csv_document_relative_exclusive_end",
+  "span_oracle_permitted": true,
+  "corpus_csv_stats": {
+    "csv_total_rows": 82879,
+    "csv_empty_intervals_start_eq_end": 81885,
+    "csv_question_keys": 400,
+    "max_rows_for_one_question": 43204,
+    "max_row_question_is_reserved": true,
+    "max_row_question_id_only": "19",
+    "dev_patient_csv_rows_all_questions": 156,
+    "note": "The 43,204-row question is reserved (outside the development audit). Those rows are not independent semantic evidence spans; the full file is dominated by empty intervals (answer_start == answer_end)."
+  }
+}

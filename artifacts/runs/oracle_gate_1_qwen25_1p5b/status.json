@@ -1,0 +1,7 @@
+{
+  "run_id": "oracle_gate_1_qwen25_1p5b",
+  "status": "completed",
+  "inference_performed": true,
+  "groq_called": false,
+  "overwrite_protected": true
+}

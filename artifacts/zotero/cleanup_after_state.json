@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-09-12T13:19-05:00",
+  "source_of_truth": "live Zotero Local API",
+  "rdf_export_created": false,
+  "main_records": 10,
+  "unique_papers": 10,
+  "duplicates_remaining": 0,
+  "working_pdf_papers": 9,
+  "missing_pdfs": [
+    "S3C775RB Alkhalaf JBI"
+  ],
+  "alkhalaf_merge_completed": true,
+  "surviving_key": "S3C775RB",
+  "removed_keys": [
+    "PAIPGYR3",
+    "SIAWEIKC"
+  ],
+  "alkhalaf_pdf_status": "not attached; publisher/UNT access required",
+  "clinsumm_v3_key": "ESU3M7AX",
+  "clinsumm_old_key": "KAM4NRU5",
+  "clinsumm_old_version": "v1 posted 2025-12-02",
+  "myers_key": "D3JLNARL",
+  "myers_type": "journalArticle",
+  "myers_arxiv_attachment": "PNDPDBMX",
+  "audit_log_key": "V4MRCETE",
+  "audit_log_version": 182
+}

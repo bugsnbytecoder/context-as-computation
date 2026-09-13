@@ -1,0 +1,78 @@
+{
+  "experiment_id": "bm25_anchor_preserving_neighbor_pilot_1_qwen25_3b",
+  "timestamp_utc": "2026-09-13T05:36:57.930419+00:00",
+  "inference_performed": false,
+  "precondition": {
+    "passed": false,
+    "failed_conditions": [
+      "supporting_document_inclusion"
+    ]
+  },
+  "offline": {
+    "n": 40,
+    "context_tokens": {
+      "n": 40,
+      "min": 1936.0,
+      "median": 2018.0,
+      "mean": 2020.125,
+      "max": 2047.0
+    },
+    "budget_ok": true,
+    "coverage": {
+      "n": 40,
+      "n_agreement_subset": 26,
+      "csv": {
+        "n": 40,
+        "gold_document_included_rate": 0.85,
+        "any_interval_overlap_rate": 0.8,
+        "full_intervals_covered_rate": 0.675,
+        "mean_character_coverage": 0.7318969089889065,
+        "evidence_truncated_rate": 0.175,
+        "evidence_absent_rate": 0.15,
+        "exact_evidence_coverage": 0.675
+      },
+      "json": {
+        "n": 40,
+        "gold_document_included_rate": 0.85,
+        "any_interval_overlap_rate": 0.775,
+        "full_intervals_covered_rate": 0.625,
+        "mean_character_coverage": 0.69119055333998,
+        "evidence_truncated_rate": 0.225,
+        "evidence_absent_rate": 0.15,
+        "exact_evidence_coverage": 0.625
+      },
+      "agreement_subset_csv": {
+        "n": 26,
+        "gold_document_included_rate": 0.8076923076923077,
+        "any_interval_overlap_rate": 0.8076923076923077,
+        "full_intervals_covered_rate": 0.6923076923076923,
+        "mean_character_coverage": 0.7455128205128205,
+        "evidence_truncated_rate": 0.11538461538461539,
+        "evidence_absent_rate": 0.19230769230769232,
+        "exact_evidence_coverage": 0.6923076923076923
+      }
+    },
+    "total_bm25_preserved": 184,
+    "total_bm25_displaced": 118,
+    "total_neighbors_added": 155,
+    "total_anchors": 135,
+    "total_fill": 48,
+    "mean_bm25_preserved": 4.6,
+    "mean_bm25_displaced": 2.95,
+    "mean_neighbors_added": 3.875,
+    "mean_anchors": 3.375,
+    "mean_fill": 1.2,
+    "mean_jaccard_bm25": 0.41209457209457206,
+    "mean_jaccard_neighborhood": 0.9024747474747474,
+    "gold_used_during_selection": false,
+    "mean_selection_s": 0.0017761135415639729
+  },
+  "git_before_run": {
+    "git": true,
+    "commit": "c905e3afcbb1971f3f164e8503c39b4c19a39303",
+    "dirty": true
+  },
+  "groq_called": false,
+  "reserved_patients_accessed": false,
+  "config_hash": "3a5e2a141ae0ad026de0e7c6a34433401c3ce40549b9dc733212738e039dd38d"
+}

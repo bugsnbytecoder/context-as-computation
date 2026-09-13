@@ -1,0 +1,6 @@
+{
+  "seed": 1,
+  "dev_patients": ["patient_02"],
+  "reserved_patients": ["patient_01"],
+  "question_numbers": [0]
+}

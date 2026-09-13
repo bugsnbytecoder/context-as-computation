@@ -1,0 +1,42 @@
+{
+  "annotation_csv": "inspection/LongHealth/data/answer_locations.csv",
+  "chunk_overlap_tokens": 32,
+  "chunk_size_tokens": 256,
+  "context_budget_tokens": 2048,
+  "context_limit_tokens": 32768,
+  "context_method": "dense",
+  "dataset_adapter": "longhealth",
+  "dataset_path": "inspection/LongHealth/data/benchmark_v5.json",
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "description": "Dense Retrieval Pilot 1. One embedding model BAAI/bge-small-en-v1.5. Same 40 development items, Qwen2.5-1.5B reader, 2048 document-token budget.",
+  "execute_inference": true,
+  "experiment_id": "dense_retrieval_pilot_1_qwen25_1p5b",
+  "fixed_run_id": "dense_retrieval_pilot_1_qwen25_1p5b",
+  "gate_or_decision_rule": "Pass if (dense exact-evidence coverage or accuracy exceeds BM25 by >=10pp) AND accuracy > random mean 32.5% AND valid outputs >=95% AND 2048-token budget respected",
+  "groq_approved": false,
+  "hardware_measurement": true,
+  "max_tokens": 64,
+  "metrics": [
+    "accuracy",
+    "wilson",
+    "span_coverage",
+    "timing"
+  ],
+  "model_backend": "mlx_local",
+  "model_repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "output_dir": "artifacts/runs",
+  "parent_run_ids": [
+    "oracle_gate_1_qwen25_1p5b",
+    "context_baseline_pilot_1",
+    "failure_attribution_1_qwen25_1p5b"
+  ],
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "quantization": "MLX 4-bit",
+  "random_seeds": [],
+  "reserved_patients_allowed": false,
+  "sampling": false,
+  "span_pad_tokens": 64,
+  "split_manifest": "data/manifests/dev_reserved_split.json",
+  "temperature": 0.0
+}
