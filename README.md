@@ -15,11 +15,11 @@ Context_as_Computation/
   artifacts/                    # registry + canonical run directories
   data/manifests/               # split files, no clinical note text
   inspection/LongHealth/        # local dataset clone (benchmark JSON gitignored)
-  docs/                         # architecture, governance, planning
+  docs/                         # architecture, governance, planning, frozen protocols
   scripts/validate_environment.py
 ```
 
-Package modules: `data`, `chunking`, `bm25`, `context`, `dense`, `neighborhood`, `anchor_preserving`, `capped_neighbor`, `prompts`, `parse`, `evaluate`, `models`, `measure`, `run`, `cli`, `annotations`, `coverage`, `attribution`, `span_oracle`.
+Package modules: `data`, `chunking`, `bm25`, `context`, `dense`, `neighborhood`, `anchor_preserving`, `capped_neighbor`, `protocol`, `prompts`, `parse`, `evaluate`, `models`, `measure`, `run`, `cli`, `annotations`, `coverage`, `attribution`, `span_oracle`, `authorization`, `reserved_reader`, `csv_span_oracle`, `timing_execute`, `execute_reserved`.
 
 ## Commands
 
@@ -27,8 +27,12 @@ Package modules: `data`, `chunking`, `bm25`, `context`, `dense`, `neighborhood`,
 cd Context_as_Computation
 source .venv/bin/activate
 pytest
+make
+make status
 python -m cac list-runs
 python -m cac validate-config --config configs/dummy_validate.json
+python -m cac reserved-readiness --execution-config configs/stage1_task1_reserved_execution.json
+python -m cac execute-reserved --dry-run --execution-config configs/stage1_task1_reserved_execution.json
 ```
 
 ## Completed runs
@@ -49,7 +53,7 @@ python -m cac list-runs
 python -m cac verify-run --run-id oracle_gate_1_qwen25_1p5b
 ```
 
-Dev patients: `patient_02`, `patient_04`, `patient_07`, `patient_14`. Reserved 16 unused.
+Dev patients: `patient_02`, `patient_04`, `patient_07`, `patient_14`. Reserved 16 unused. Stage-1 Task-1 reserved protocol v1.1 is frozen. The production reserved executor is implemented but unauthorized (`ready_but_unauthorized`); see `docs/protocols/STAGE1_RESERVED_EXECUTION_RUNBOOK.md`. Do not open reserved data until the execution file is explicitly authorized in a separate step.
 
 ## Docs
 
@@ -58,4 +62,7 @@ Dev patients: `patient_02`, `patient_04`, `patient_07`, `patient_14`. Reserved 1
 - `docs/DATA_GOVERNANCE.md`
 - `docs/GROQ_USAGE_POLICY.md`
 - `docs/RESEARCH_DECISIONS.md`
+- `docs/protocols/STAGE1_TASK1_RESERVED_PROTOCOL.md`
+- `docs/protocols/STAGE1_RESERVED_EXECUTION_RUNBOOK.md`
+- `docs/TESTING.md`
 - `docs/planning/` — journey plan, protocol, handoff (moved from the lab root)

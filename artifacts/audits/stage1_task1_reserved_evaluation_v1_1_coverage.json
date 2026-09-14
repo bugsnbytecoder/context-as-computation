@@ -1,0 +1,117 @@
+{
+  "audit_id": "stage1_task1_reserved_evaluation_v1_1_coverage_reconstruction",
+  "run_dir_modified": false,
+  "inference_rerun": false,
+  "restricted_text_emitted": false,
+  "checksum_reconstruction_match": {
+    "long_same_patient_16k": {
+      "n": 160,
+      "equal": 160,
+      "mean_document_tokens": 13261.5
+    },
+    "bm25_2048": {
+      "n": 160,
+      "equal": 160,
+      "mean_document_tokens": 1847.8375
+    },
+    "bm25_neighbor_1_2048": {
+      "n": 160,
+      "equal": 160,
+      "mean_document_tokens": 1998.73125
+    },
+    "span_oracle_padded": {
+      "n": 160,
+      "equal": 160,
+      "mean_document_tokens": 231.925
+    }
+  },
+  "independent_csv_exact_span_coverage": {
+    "long_same_patient_16k": {
+      "n": 160,
+      "full_intervals_covered_rate": 1.0,
+      "any_interval_overlap_rate": 1.0,
+      "gold_document_included_rate": 1.0,
+      "mean_character_coverage": 1.0
+    },
+    "bm25_2048": {
+      "n": 160,
+      "full_intervals_covered_rate": 0.5875,
+      "any_interval_overlap_rate": 0.7125,
+      "gold_document_included_rate": 0.94375,
+      "mean_character_coverage": 0.6530398404798147
+    },
+    "bm25_neighbor_1_2048": {
+      "n": 160,
+      "full_intervals_covered_rate": 0.5625,
+      "any_interval_overlap_rate": 0.69375,
+      "gold_document_included_rate": 0.88125,
+      "mean_character_coverage": 0.6263767398901686
+    },
+    "span_oracle_padded": {
+      "n": 160,
+      "full_intervals_covered_rate": 1.0,
+      "any_interval_overlap_rate": null,
+      "gold_document_included_rate": 1.0,
+      "mean_character_coverage": null,
+      "note": "exact coverage is from canonical padded-oracle construction, not retrieval packing"
+    }
+  },
+  "csv_annotation_row_stats_nonempty_valid_only": {
+    "rows": 312,
+    "empty": 0,
+    "invalid": 0,
+    "valid": 312,
+    "missing_doc": 0,
+    "items": 160,
+    "items_with_valid_span": 160
+  },
+  "oracle_recomputed": {
+    "csv_exact_true": 160,
+    "n": 160,
+    "status_counts": {
+      "valid": 160
+    }
+  },
+  "long_16k_span_presence": {
+    "n_items": 160,
+    "gold_doc_in_selected": 160,
+    "gold_span_full": 160,
+    "gold_span_any": 160,
+    "char_n": 160,
+    "gold_docs_fully_chunk_packed": 160,
+    "gold_span_substring_in_selected_text": 159,
+    "mean_character_coverage": 1.0
+  },
+  "3b_long_vs_oracle_correctness": {
+    "long_only_correct": 24,
+    "oracle_only_correct": 16,
+    "both": 99,
+    "neither": 21
+  },
+  "tokenizer_len_mismatch_docs": 0,
+  "used_fast_offsets": true,
+  "gold_document_chunk_and_substring_checks": {
+    "long_same_patient_16k": {
+      "full_gold_doc_chunks": 160,
+      "substring": 159,
+      "n": 160
+    },
+    "bm25_2048": {
+      "full_gold_doc_chunks": 2,
+      "substring": 110,
+      "n": 160
+    },
+    "bm25_neighbor_1_2048": {
+      "full_gold_doc_chunks": 9,
+      "substring": 110,
+      "n": 160
+    }
+  },
+  "interpretation": {
+    "reported_zero_csv_exact_for_retrieval_and_long": "implementation reporting gap: execute_reserved left csv_exact=False except span_oracle_padded",
+    "independent_long_16k_contains_canonical_csv_spans": true,
+    "independent_bm25_csv_exact": 0.5875,
+    "independent_neighbor_csv_exact": 0.5625,
+    "accuracy_and_primary_NI_unchanged": true
+  }
+}

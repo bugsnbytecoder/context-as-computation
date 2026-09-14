@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Context as Computation",
-  "updated_utc": "2026-09-13T06:00:30.809359+00:00",
+  "updated_utc": "2026-09-14T04:12:18.794242+00:00",
   "runs": [
     {
       "run_id": "oracle_gate_1_qwen25_1p5b",
@@ -112,6 +112,34 @@
       "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
       "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
       "overwrite_protected": true
+    },
+    {
+      "run_id": "stage1_task1_reserved_evaluation_v1_1",
+      "status": "completed",
+      "experiment_id": "stage1_task1_reserved_evaluation_v1_1",
+      "parent_run_id": "capped_neighbor_bm25_pilot_1",
+      "artifact_path": "artifacts/runs/stage1_task1_reserved_evaluation_v1_1",
+      "metrics_path": "artifacts/runs/stage1_task1_reserved_evaluation_v1_1/metrics.json",
+      "aggregates_path": "artifacts/stage1_task1_reserved_evaluation_v1_1_aggregates.json",
+      "predictions_path": "artifacts/runs/stage1_task1_reserved_evaluation_v1_1/checkpoints",
+      "config_path": "configs/stage1_task1_reserved_execution.json",
+      "workbook_sheet": "Stage 1 Reserved Evaluation",
+      "zotero_note_key": "K9QKURDX",
+      "audit_zotero_note_key": "IGPXZGVW",
+      "audit_workbook_sheet": "Stage 1 Reserved Audit",
+      "synthesis_zotero_note_key": "JW68IUUH",
+      "synthesis_workbook_sheet": "Stage 1 Synthesis",
+      "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+      "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+      "n_accuracy_item_conditions": 1120,
+      "primary_neighbor_correct": 114,
+      "primary_long_correct": 123,
+      "n": 160,
+      "strict_minus_5pp": false,
+      "sensitivity_minus_10pp": false,
+      "overwrite_protected": true,
+      "synthetic": false,
+      "gitignored_payloads": true
     }
   ]
 }

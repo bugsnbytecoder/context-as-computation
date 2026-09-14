@@ -1,0 +1,14 @@
+Subject: Stage-1 reserved evaluation complete — next step proposal
+
+Dr. Feng,
+
+Stage 1 of Context as Computation is complete on the reserved LongHealth Task-1 set (16 patients, 160 questions; local Qwen2.5 3B and 1.5B).
+
+The compressed 2,048-token method was much faster than the 16K same-patient context (median 12.8 s vs 79.9 s; about 6× on this laptop). It did not keep 3B accuracy within our frozen engineering margins (71.25% vs 76.875%; clustered 95% CI for the difference −11.25 to +0.625 pp). Neighborhood selection also did not beat simple BM25 on this held-out set.
+
+We are not starting a paper or a new selector. The next study I would like to run is LongHealth Task 3 (missing information / abstention), because the current Task-1 result still leaves open how the model should behave when evidence is incomplete.
+
+Do you agree with that direction, or would you rather go to Task 2 (distractors) or wait for real-EHR access?
+
+Best,
+Nirman

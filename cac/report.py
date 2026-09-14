@@ -32,3 +32,19 @@ def write_kv_sheet(path: Path, sheet_name: str, rows: list[tuple[str, Any]]) -> 
     for k, v in rows:
         ws.append([k, v])
     wb.save(path)
+
+
+def replace_kv_sheet(path: Path, sheet_name: str, rows: list[tuple[str, Any]]) -> None:
+    from openpyxl import load_workbook
+
+    wb = load_workbook(path)
+    if sheet_name in wb.sheetnames:
+        idx = wb.sheetnames.index(sheet_name)
+        wb.remove(wb[sheet_name])
+        ws = wb.create_sheet(sheet_name, idx)
+    else:
+        ws = wb.create_sheet(sheet_name)
+    ws.append(["Field", "Value"])
+    for k, v in rows:
+        ws.append([k, v])
+    wb.save(path)

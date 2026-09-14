@@ -1,0 +1,17 @@
+{
+  "erratum_id": "stage1_task1_reserved_evaluation_v1_1_coverage_erratum",
+  "original_aggregates_preserved": "artifacts/stage1_task1_reserved_evaluation_v1_1_aggregates.json",
+  "original_run_dir_unmodified": true,
+  "what_changed": "Coverage interpretation only. The published 0% CSV exact-span coverage for BM25, neighborhood, and long 16K was the saved csv_exact flag, which the executor never computed except for span_oracle_padded. Independent reconstruction of the same contexts (checksum match 160/160) finds long 16K full-interval coverage 160/160, BM25 94/160 = 58.75%, neighborhood-1 90/160 = 56.25%.",
+  "accuracy_changed": false,
+  "primary_noninferiority_changed": false,
+  "coverage_interpretation_changed": true,
+  "independent_csv_exact_span_coverage": {
+    "qwen25_3b_long_same_patient_16k": 1.0,
+    "qwen25_3b_bm25_2048": 0.5875,
+    "qwen25_3b_bm25_neighbor_1_2048": 0.5625,
+    "qwen25_3b_span_oracle_padded": 1.0
+  },
+  "applies_to_both_readers_same_contexts": true,
+  "decision": "Valid with reporting correction"
+}

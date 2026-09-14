@@ -1,0 +1,32 @@
+{
+  "protocol_id": "stage1_task1_reserved_protocol",
+  "protocol_version": "1.1",
+  "amendment": 1,
+  "protocol_document": "docs/protocols/STAGE1_TASK1_RESERVED_PROTOCOL.md",
+  "protocol_configuration": "configs/stage1_task1_reserved_protocol.json",
+  "amendment_document": "docs/protocols/STAGE1_TASK1_RESERVED_PROTOCOL_AMENDMENT_1.md",
+  "original_v1_0_document_sha256": "3345e0c1f52c2944c1fbcea6d6aec7258e61902f4113c05787ed67096aaa8697",
+  "original_v1_0_configuration_sha256": "26489f4ffc5cd9d3188795c1cd49ba385365a785e5a8296fd3cb5eea671fb554",
+  "amended_protocol_document_sha256": "4967e4ee366d683164198fa6ba19845ad8759c8f41d0018230b32349ee999fec",
+  "amended_protocol_configuration_sha256": "1d9d57981674e616a6773075c7933c0fc21d1f54339f74e6314b67c7c436f6fb",
+  "frozen_git_commit": "4af5320c9898e0fdede306a9438b03def6a699e4",
+  "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+  "model_revisions": {
+    "qwen25_1p5b": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "qwen25_3b": "4f83f8f146fdf28b512a06562b671d7af4fab457"
+  },
+  "condition_ids": [
+    "qwen25_3b_bm25_neighbor_1_2048",
+    "qwen25_3b_bm25_2048",
+    "qwen25_3b_long_same_patient_16k",
+    "qwen25_1p5b_bm25_neighbor_1_2048",
+    "qwen25_1p5b_bm25_2048",
+    "qwen25_3b_span_oracle_padded",
+    "qwen25_1p5b_span_oracle_padded"
+  ],
+  "reserved_evaluation_authorized": true,
+  "execute_inference": true,
+  "authorized_by": "Nirman Khadka",
+  "authorization_date": "2026-09-13T10:57:08-05:00",
+  "groq_approved": false
+}

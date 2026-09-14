@@ -1,0 +1,221 @@
+{
+  "protocol_id": "stage1_task1_reserved_protocol",
+  "protocol_version": "1.1",
+  "amendment": 1,
+  "title": "Stage-1 Task-1 Reserved Protocol",
+  "status": "frozen_awaiting_approval",
+  "reserved_evaluation_authorized": false,
+  "execute_inference": false,
+  "groq_approved": false,
+  "hardware_claim": "locally_executed_on_constrained_apple_silicon",
+  "original_v1_0_hashes": {
+    "document_sha256": "3345e0c1f52c2944c1fbcea6d6aec7258e61902f4113c05787ed67096aaa8697",
+    "configuration_sha256": "26489f4ffc5cd9d3188795c1cd49ba385365a785e5a8296fd3cb5eea671fb554"
+  },
+  "dataset": {
+    "adapter": "longhealth",
+    "path": "inspection/LongHealth/data/benchmark_v5.json",
+    "revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+    "split_manifest": "data/manifests/dev_reserved_split.json",
+    "annotation_csv": "inspection/LongHealth/data/answer_locations.csv",
+    "task": "task1_mcq"
+  },
+  "split": {
+    "seed": 20260912,
+    "dev_patients": ["patient_02", "patient_04", "patient_07", "patient_14"],
+    "reserved_patients": [
+      "patient_01", "patient_03", "patient_05", "patient_06", "patient_08",
+      "patient_09", "patient_10", "patient_11", "patient_12", "patient_13",
+      "patient_15", "patient_16", "patient_17", "patient_18", "patient_19",
+      "patient_20"
+    ],
+    "question_numbers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  "readers": {
+    "primary": {
+      "name": "qwen25_3b",
+      "repository": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+      "revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
+      "quantization": "MLX 4-bit",
+      "backend": "mlx_local"
+    },
+    "scale": {
+      "name": "qwen25_1p5b",
+      "repository": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+      "quantization": "MLX 4-bit",
+      "backend": "mlx_local"
+    }
+  },
+  "prompt_template_version": "oracle_gate1_fixed_v1",
+  "parser": "fixed_a_e",
+  "decoding": {
+    "temperature": 0.0,
+    "sampling": false,
+    "greedy": true,
+    "max_tokens": 64
+  },
+  "chunking": {
+    "chunk_size_tokens": 256,
+    "chunk_overlap_tokens": 32
+  },
+  "budgets": {
+    "document_tokens_practical": 2048,
+    "document_tokens_long": 16384,
+    "span_pad_tokens": 64
+  },
+  "token_accounting": {
+    "document_budget_includes_separators": true,
+    "question_options_system_output_outside_document_budget": true,
+    "report_document_and_prompt_tokens_separately": true,
+    "partial_final_chunk": "stop_without_skipping",
+    "budget_overrun_prohibited": true
+  },
+  "long_context_rule": {
+    "order": "repository_file_index",
+    "chronological": false,
+    "recent_context": false,
+    "take_first_n_document_tokens": 16384
+  },
+  "oom_policy": {
+    "primary_denominator": "all_eligible_items",
+    "item_oom_counts_as_unsuccessful": true,
+    "complete_case_is_secondary_only": true,
+    "condition_load_failure_is_feasibility_not_accuracy": true,
+    "never_silently_drop_oom": true
+  },
+  "coverage_proxy": {
+    "name": "answer_without_gold_document_rate",
+    "not_hallucination_metric": true
+  },
+  "selectors": {
+    "candidate": "bm25_neighbor_1_2048",
+    "baseline": "bm25_2048",
+    "long": "long_same_patient_16k",
+    "diagnostic_oracle": "span_oracle_padded"
+  },
+  "conditions": [
+    {
+      "id": "qwen25_3b_bm25_neighbor_1_2048",
+      "role": "primary",
+      "reader": "qwen25_3b",
+      "selector": "bm25_neighbor_1_2048",
+      "budget_tokens": 2048,
+      "deployable": true
+    },
+    {
+      "id": "qwen25_3b_bm25_2048",
+      "role": "primary",
+      "reader": "qwen25_3b",
+      "selector": "bm25_2048",
+      "budget_tokens": 2048,
+      "deployable": true
+    },
+    {
+      "id": "qwen25_3b_long_same_patient_16k",
+      "role": "primary",
+      "reader": "qwen25_3b",
+      "selector": "long_same_patient_16k",
+      "budget_tokens": 16384,
+      "deployable": true
+    },
+    {
+      "id": "qwen25_1p5b_bm25_neighbor_1_2048",
+      "role": "scale",
+      "reader": "qwen25_1p5b",
+      "selector": "bm25_neighbor_1_2048",
+      "budget_tokens": 2048,
+      "deployable": true
+    },
+    {
+      "id": "qwen25_1p5b_bm25_2048",
+      "role": "scale",
+      "reader": "qwen25_1p5b",
+      "selector": "bm25_2048",
+      "budget_tokens": 2048,
+      "deployable": true
+    },
+    {
+      "id": "qwen25_3b_span_oracle_padded",
+      "role": "diagnostic_oracle",
+      "reader": "qwen25_3b",
+      "selector": "span_oracle_padded",
+      "budget_tokens": null,
+      "deployable": false
+    },
+    {
+      "id": "qwen25_1p5b_span_oracle_padded",
+      "role": "diagnostic_oracle",
+      "reader": "qwen25_1p5b",
+      "selector": "span_oracle_padded",
+      "budget_tokens": null,
+      "deployable": false
+    }
+  ],
+  "prohibited_condition_tokens": [
+    "random_context",
+    "repository_head",
+    "dense",
+    "bge",
+    "bm25_capped_neighbor",
+    "bm25_anchor_preserving_neighbor",
+    "clear",
+    "qccs",
+    "7b",
+    "groq",
+    "llama"
+  ],
+  "primary_outcome": "task1_mcq_accuracy",
+  "primary_comparison": {
+    "a": "qwen25_3b_bm25_neighbor_1_2048",
+    "b": "qwen25_3b_long_same_patient_16k",
+    "estimand": "accuracy_a_minus_accuracy_b",
+    "strict_noninferiority_margin_pp": -5.0,
+    "sensitivity_noninferiority_margin_pp": -10.0,
+    "declare_noninferiority_only_if_clustered_bootstrap_lower_bound_exceeds_margin": true,
+    "engineering_threshold_not_clinical_safety_margin": true,
+    "n_patient_clusters": 16
+  },
+  "secondary_comparisons": [
+    {"id": "3b_neighbor_vs_3b_bm25", "a": "qwen25_3b_bm25_neighbor_1_2048", "b": "qwen25_3b_bm25_2048"},
+    {"id": "1p5b_neighbor_vs_1p5b_bm25", "a": "qwen25_1p5b_bm25_neighbor_1_2048", "b": "qwen25_1p5b_bm25_2048"},
+    {"id": "1p5b_neighbor_vs_3b_long", "a": "qwen25_1p5b_bm25_neighbor_1_2048", "b": "qwen25_3b_long_same_patient_16k"},
+    {"id": "1p5b_vs_3b_bm25", "a": "qwen25_1p5b_bm25_2048", "b": "qwen25_3b_bm25_2048"},
+    {"id": "1p5b_vs_3b_neighbor", "a": "qwen25_1p5b_bm25_neighbor_1_2048", "b": "qwen25_3b_bm25_neighbor_1_2048"},
+    {"id": "3b_neighbor_vs_3b_span_oracle_diagnostic", "a": "qwen25_3b_bm25_neighbor_1_2048", "b": "qwen25_3b_span_oracle_padded", "diagnostic": true},
+    {"id": "1p5b_neighbor_vs_1p5b_span_oracle_diagnostic", "a": "qwen25_1p5b_bm25_neighbor_1_2048", "b": "qwen25_1p5b_span_oracle_padded", "diagnostic": true}
+  ],
+  "statistics": {
+    "item_wilson_descriptive": true,
+    "primary_uncertainty": "patient_clustered_bootstrap",
+    "bootstrap_seed": 20260912,
+    "bootstrap_replicates": 10000,
+    "mcnemar_exact_secondary": true,
+    "holm_correction_on_secondary_family": true,
+    "effect_size_unit": "percentage_points",
+    "cluster_unit": "patient"
+  },
+  "efficiency": {
+    "rule": "one_item_per_reserved_patient_at_frozen_question_index",
+    "question_index": 0,
+    "warmups_excluded": 3,
+    "measured_repeats": 5,
+    "timed_conditions": [
+      "qwen25_3b_bm25_neighbor_1_2048",
+      "qwen25_3b_bm25_2048",
+      "qwen25_3b_long_same_patient_16k",
+      "qwen25_1p5b_bm25_neighbor_1_2048"
+    ],
+    "warmup_source": "synthetic_or_completed_development_artifact",
+    "warmup_must_not_use_unauthorized_reserved_content": true,
+    "energy_claimed_only_if_measured": true
+  },
+  "span_oracle_reporting": {
+    "deployable": false,
+    "canonical_construction": "csv_document_relative_exclusive_offsets",
+    "json_used_only_for_agreement_labels": true,
+    "agreement_subset_filters_predictions_not_contexts": true,
+    "report_all_mechanically_valid_annotations": true,
+    "report_csv_json_agreement_subset": true
+  }
+}

@@ -224,6 +224,13 @@ class DenseContext(ContextMethod):
         raise RuntimeError("dense select requires precomputed embeddings; use select_dense()")
 
 
+class SpanOraclePaddedContext(ContextMethod):
+    name = "span_oracle_padded"
+
+    def select(self, item, chunks, budget, sep_tokens, separator, seed=None) -> ContextResult:
+        raise RuntimeError("span_oracle_padded requires CSV exclusive-offset construction via construct_padded_context()")
+
+
 METHODS = {
     "gold_documents": GoldDocumentsContext,
     "long_context": LongContext,
@@ -234,6 +241,7 @@ METHODS = {
     "bm25_anchor_preserving_neighbor": BM25AnchorPreservingContext,
     "bm25_capped_neighbor": BM25CappedNeighborContext,
     "dense": DenseContext,
+    "span_oracle_padded": SpanOraclePaddedContext,
 }
 
 

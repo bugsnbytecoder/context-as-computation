@@ -91,7 +91,17 @@ def test_completed_run_registry():
     ids = {r["run_id"] for r in list_runs()}
     assert "oracle_gate_1_qwen25_1p5b" in ids
     assert "context_baseline_pilot_1" in ids
+    assert "stage1_task1_reserved_evaluation_v1_1" in ids
     assert "legacy:oracle_gate_1_qwen25_1p5b" not in ids
+    reserved = get_run("stage1_task1_reserved_evaluation_v1_1")
+    assert reserved["status"] == "completed"
+    assert reserved["overwrite_protected"] is True
+    assert reserved["workbook_sheet"] == "Stage 1 Reserved Evaluation"
+    assert reserved["zotero_note_key"] == "K9QKURDX"
+    assert reserved["audit_zotero_note_key"] == "IGPXZGVW"
+    assert reserved["synthesis_zotero_note_key"] == "JW68IUUH"
+    assert reserved["synthesis_workbook_sheet"] == "Stage 1 Synthesis"
+    assert reserved["synthetic"] is False
     oracle = get_run("oracle_gate_1_qwen25_1p5b")
     assert oracle["zotero_note_key"] == "XBEBC7TS"
     assert oracle["status"] == "completed"
