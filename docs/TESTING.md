@@ -13,4 +13,4 @@ Reserved-runner tests use temporary synthetic fixtures only. They must never ope
 
 Production-path tests cover the CSV exclusive-offset span oracle, the timing executor with a fake reader and fake clock (actual warm-up and measured calls), and a synthetic ten-question reserved orchestration that is not registered scientifically.
 
-Optional MLX smoke (`tests/test_mlx_reader_smoke.py`) uses a nonclinical “sky is blue” prompt against the two pinned local revisions. It is not a scientific run.
+Optional MLX tests (`tests/test_mlx_reader_smoke.py`) record the historical Qwen revision pins and assert that loading those repositories is now **policy-blocked**. They must not run Qwen inference.

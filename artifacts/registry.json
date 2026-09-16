@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Context as Computation",
-  "updated_utc": "2026-09-14T04:12:18.794242+00:00",
+  "updated_utc": "2026-09-14T16:11:10.166028+00:00",
   "runs": [
     {
       "run_id": "oracle_gate_1_qwen25_1p5b",
@@ -19,7 +19,10 @@
       "n_correct": 23,
       "n": 40,
       "accuracy": 0.575,
-      "overwrite_protected": true
+      "overwrite_protected": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     },
     {
       "run_id": "context_baseline_pilot_1",
@@ -34,7 +37,10 @@
       "zotero_note_key": "NH55TAV6",
       "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
       "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
-      "overwrite_protected": true
+      "overwrite_protected": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     },
     {
       "run_id": "failure_attribution_1_qwen25_1p5b",
@@ -49,7 +55,10 @@
       "zotero_note_key": "T4NR8968",
       "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
       "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
-      "overwrite_protected": true
+      "overwrite_protected": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     },
     {
       "run_id": "dense_retrieval_pilot_1_qwen25_1p5b",
@@ -66,7 +75,10 @@
       "embedding_model": "BAAI/bge-small-en-v1.5",
       "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
       "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
-      "overwrite_protected": true
+      "overwrite_protected": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     },
     {
       "run_id": "bm25_neighborhood_pilot_1_qwen25_1p5b",
@@ -81,7 +93,10 @@
       "zotero_note_key": "SH69YQHL",
       "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
       "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
-      "overwrite_protected": true
+      "overwrite_protected": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     },
     {
       "run_id": "qwen25_3b_reader_comparison_pilot_1",
@@ -96,7 +111,10 @@
       "zotero_note_key": "6LIJJAEG",
       "model_revision": "4f83f8f146fdf28b512a06562b671d7af4fab457",
       "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
-      "overwrite_protected": true
+      "overwrite_protected": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     },
     {
       "run_id": "capped_neighbor_bm25_pilot_1",
@@ -111,7 +129,10 @@
       "zotero_note_key": "4DVR2E2M",
       "model_revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
       "dataset_revision": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
-      "overwrite_protected": true
+      "overwrite_protected": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     },
     {
       "run_id": "stage1_task1_reserved_evaluation_v1_1",
@@ -139,7 +160,22 @@
       "sensitivity_minus_10pp": false,
       "overwrite_protected": true,
       "synthetic": false,
-      "gitignored_payloads": true
+      "gitignored_payloads": true,
+      "policy_status": "policy_excluded_preliminary_historical",
+      "future_execution_blocked": true,
+      "policy_note": "Qwen/BAAI used before 2026-09-14 professor restriction. Retained for reproducibility. Not a final compliant evaluation."
     }
-  ]
+  ],
+  "model_governance": {
+    "policy_review_date": "2026-09-14",
+    "professor_directive": "Do not use open-source models released by Chinese companies",
+    "future_disallowed_execution": true,
+    "historical_qwen_status": "policy_excluded_preliminary_historical",
+    "zotero_note_key": "PEJZDB5A",
+    "workbook_sheet": "Model Governance",
+    "docs": [
+      "docs/governance/MODEL_GOVERNANCE.md",
+      "docs/governance/CHINA_ORIGIN_MODEL_COMPLIANCE_REVIEW_v1.md"
+    ]
+  }
 }

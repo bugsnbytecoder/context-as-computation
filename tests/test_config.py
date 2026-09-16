@@ -78,6 +78,8 @@ def test_secret_redaction(monkeypatch):
     assert dumped["GROQ_API_KEY"] == "<redacted>"
     assert "gsk_" not in json.dumps(dumped)
     assert env_availability()["GROQ_API_KEY"] is True
+    hf = redact({"HF_TOKEN": "hf_not_a_real_token_value"})
+    assert hf["HF_TOKEN"] == "<redacted>"
 
 
 def test_backends_do_not_infer():
@@ -101,7 +103,11 @@ def test_completed_run_registry():
     assert reserved["audit_zotero_note_key"] == "IGPXZGVW"
     assert reserved["synthesis_zotero_note_key"] == "JW68IUUH"
     assert reserved["synthesis_workbook_sheet"] == "Stage 1 Synthesis"
+    assert reserved["policy_status"] == "policy_excluded_preliminary_historical"
+    assert reserved["future_execution_blocked"] is True
     assert reserved["synthetic"] is False
+    gov = json.loads((ROOT / "artifacts/registry.json").read_text())["model_governance"]
+    assert gov["zotero_note_key"] == "PEJZDB5A"
     oracle = get_run("oracle_gate_1_qwen25_1p5b")
     assert oracle["zotero_note_key"] == "XBEBC7TS"
     assert oracle["status"] == "completed"

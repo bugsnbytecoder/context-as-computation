@@ -1,0 +1,27 @@
+Subject: Model-policy change and proposed Stage-1 substitution plan (no new run yet)
+
+Dr. Feng,
+
+You asked that we not use open-source models from Chinese companies and that we look at Llama, Mistral, GPT-OSS, or similar open-weight models.
+
+We have recorded that instruction as project policy. The completed Qwen2.5 1.5B/3B LongHealth Task-1 work is kept on disk for reproducibility, but it is now policy-excluded preliminary evidence, not our final compliant evaluation. We are not deleting those runs, and we are not starting a new experiment until you and I agree.
+
+Models reviewed from official cards (no downloads): Llama 3.2 1B Instruct, Llama 3.2 3B Instruct, IBM Granite 3.3 2B Instruct, Mistral Ministral 3 3B Instruct, Microsoft Phi-4-mini-instruct, and OpenAI GPT-OSS-20B.
+
+Recommended set for your approval (not finalized):
+- Primary: Llama 3.2 3B Instruct (official BF16 / local conversion; not Meta’s 8K quantized instruct, because our long condition is 16K).
+- Scale comparison: Llama 3.2 1B Instruct.
+- Independent second model: IBM Granite 3.3 2B Instruct (Apache 2.0).
+- Optional: Ministral 3 3B only if we can confirm a trustworthy local conversion.
+- GPT-OSS-20B only as a larger comparator; 16 GB unified memory is likely too tight.
+
+Hardware: this MacBook Air M3 16 GB previously ran a 3B 4-bit model at 2K and 16K. Llama/Granite 4-bit conversions of similar size are the intended fit; GPT-OSS-20B is not.
+
+License/policy: Llama uses Meta’s Community License and is gated. Granite, Ministral, and GPT-OSS are Apache 2.0; Phi-4-mini is MIT. None of these developers are on the Texas DIR software list we reviewed. Statewide DIR rules apply to state-owned devices/networks; UNT points to that list for System devices and personal devices used for official business. We are not offering a legal conclusion about the laptop. For this project, your instruction is the execution gate.
+
+Because the reserved 160 Task-1 items are no longer untouched, any allowed-model rerun of those same questions would be labeled a “Policy-driven locked model-substitution replication,” with a new protocol and run ID, not a new confirmatory holdout. LongHealth has no leftover Task-1 patients. Task 2/3 indices were not used.
+
+Do you approve this replacement set, or do you want a different primary (for example Granite or Ministral) before we write a new protocol?
+
+Best,
+Nirman

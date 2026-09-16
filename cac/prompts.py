@@ -29,12 +29,46 @@ where X is A, B, C, D, or E.
 
 DOC_SEPARATOR = "\n\n-------------- NEW DOCUMENT --------------\n\n"
 
+LLAMA_PROMPT_ID = "llama32_3b_mcq_v1"
+
+LLAMA_SYSTEM_PROMPT = (
+    "You are answering a multiple-choice question using only the documents provided. "
+    "Choose exactly one option among A, B, C, D, or E. "
+    "Do not use information that is not in the documents. "
+    "Do not write hidden reasoning, analysis tags, or a scratchpad. "
+    "Reply with the required answer sentence only."
+)
+
+LLAMA_USER_TEMPLATE = """--------------BEGIN DOCUMENTS--------------
+{documents}
+--------------END DOCUMENTS--------------
+
+Question:
+{question}
+
+Options:
+A: {answer_a}
+B: {answer_b}
+C: {answer_c}
+D: {answer_d}
+E: {answer_e}
+
+Reply with one sentence in this exact form:
+The correct answer is X: <option text>
+where X is A, B, C, D, or E.
+"""
+
 TEMPLATES = {
     PROMPT_ID: {
         "system": SYSTEM_PROMPT,
         "user": USER_TEMPLATE,
         "separator": DOC_SEPARATOR,
-    }
+    },
+    LLAMA_PROMPT_ID: {
+        "system": LLAMA_SYSTEM_PROMPT,
+        "user": LLAMA_USER_TEMPLATE,
+        "separator": DOC_SEPARATOR,
+    },
 }
 
 

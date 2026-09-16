@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 
+THINK_RE = re.compile(r"<think>.*?</think>", re.IGNORECASE | re.DOTALL)
 LETTER_RE = re.compile(r"the correct answer is\s*([A-E])\b", re.IGNORECASE)
 BARE_LETTER_RE = re.compile(r"^\s*([A-E])(?:\s*[:.)-])", re.IGNORECASE)
 ANY_LETTER_RE = re.compile(r"\b([A-E])\b")
@@ -19,10 +20,16 @@ def gold_letter(item: dict) -> str:
     return matches[0]
 
 
+def strip_reasoning_tags(text: str | None) -> str:
+    if not text:
+        return ""
+    return THINK_RE.sub("", text).strip()
+
+
 def parse_letter(text: str | None) -> tuple[str | None, str]:
     if text is None:
         return None, "invalid"
-    raw = text.strip()
+    raw = strip_reasoning_tags(text).strip()
     if not raw:
         return None, "invalid"
     hits = LETTER_RE.findall(raw)

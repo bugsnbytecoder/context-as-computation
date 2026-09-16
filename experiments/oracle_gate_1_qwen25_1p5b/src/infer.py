@@ -13,6 +13,9 @@ from prompt import PROMPT_ID, build_messages
 
 
 def load_model(repo: str, revision: str):
+    from cac.model_policy import assert_weight_load_allowed
+
+    assert_weight_load_allowed(repo, revision)
     mx.random.seed(20260912)
     model, tokenizer = load(repo, revision=revision)
     return model, tokenizer

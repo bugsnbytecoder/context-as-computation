@@ -1,0 +1,237 @@
+{
+  "protocol_id": "context_budget_sweep_protocol",
+  "protocol_version": "1.1",
+  "title": "Professor-Directed Context-Budget Sweep Protocol v1.1",
+  "status": "protocol_frozen_pending_execution_approval",
+  "scientific_execution_authorized": false,
+  "execute_inference": false,
+  "groq_approved": false,
+  "study_classification": "exploratory_professor_directed_followup",
+  "evaluates": "retrieval_amount_nested_bm25_prefixes",
+  "not_a_new_ranker": true,
+  "previous_reserved_160_unblinded": true,
+  "previous_reserved_is_new_confirmation": false,
+  "stages": {
+    "A": "synthetic_runner_validation_only",
+    "B": "exploratory_development_40",
+    "C": "optional_exploratory_previous_reserved_160_separate_authorization",
+    "D": "future_task2_untouched_confirmation_separate_protocol"
+  },
+  "task2_opened": false,
+  "task3_opened": false,
+  "stage_b_before_c_creates_analytical_flexibility": true,
+  "scientific_rules_immutable_after_stage_b": true,
+  "technical_amendment_required_before_stage_c_if_defect": true,
+  "reader": {
+    "id": "llama_3_2_3b_instruct_mlx_4bit",
+    "include_in_first_sweep": true,
+    "model_developer": "Meta",
+    "parent_organization": "Meta Platforms, Inc.",
+    "country_or_jurisdiction": "United States",
+    "official_model_repository": "meta-llama/Llama-3.2-3B-Instruct",
+    "exact_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    "license": "Llama 3.2 Community License",
+    "architecture": "LlamaForCausalLM",
+    "parameters_approx": "3.21B",
+    "weight_source": "official_128k_instruct_snapshot",
+    "quantization_source": "local_mlx_lm_convert_q_bits_4",
+    "quantization_bits": 4,
+    "quantization_group_size": 64,
+    "quantization_mode": "affine",
+    "mlx_version": "0.32.2",
+    "mlx_lm_version": "0.31.3",
+    "tokenizer_class": "PreTrainedTokenizerFast",
+    "tokenizer_fingerprint": "45f96a949e567f1a",
+    "max_position_embeddings": 131072,
+    "local_mlx_path_gitignored": "artifacts/models/meta-llama-Llama-3.2-3B-Instruct-mlx-4bit",
+    "feasibility_synthetic_total_prompt_tokens_16k_condition": 16493,
+    "feasibility_peak_metal_gb_16k": 3.87,
+    "artifact_sha256": {
+      "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "tokenizer_config.json": "06cf8bb52c93bb82c7f8e416646cb1e01fe48e5df5ce509377637b9eca0037f5",
+      "special_tokens_map.json": null,
+      "added_tokens.json": null,
+      "chat_template.jinja": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "config.json": "044d0f298f5ea8503143b32af701d3b8f8f68dd20fa7edac560ebf52284f4c2a",
+      "generation_config.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+      "model.safetensors.index.json": "ae531298ce4a2160df907d7da67ed845f4d05048d4ac26a0f44748e792c754b9",
+      "weight_blobs_not_hashed_into_repo": true
+    }
+  },
+  "fallback_reader": {
+    "id": "granite_3_3_2b_instruct_mlx_4bit",
+    "official_model_repository": "ibm-granite/granite-3.3-2b-instruct",
+    "exact_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+    "include_in_first_sweep": false
+  },
+  "document_context_budgets_tokens": [
+    0,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "no_context_control": true,
+  "sixteen_k_means": "16384_document_context_tokens_not_total_prompt_tokens",
+  "token_accounting": {
+    "budget_applies_to": "document_context_tokens_only",
+    "document_budget_includes_separators": true,
+    "document_budget_includes_section_labels_dates_provenance_if_in_document_field": true,
+    "begin_end_wrappers_are_prompt_overhead": true,
+    "partial_final_unit": "permitted_token_prefix_clip",
+    "budget_overrun_prohibited": true,
+    "padding_prohibited": true,
+    "log_requested_and_actual": true
+  },
+  "chunking": {
+    "chunk_size_tokens": 256,
+    "chunk_overlap_tokens": 32,
+    "tokenizer": "pinned_llama_reader_tokenizer"
+  },
+  "bm25": {
+    "implementation": "cac.bm25.OkapiBM25",
+    "k1": 1.5,
+    "b": 0.75,
+    "query": "question_stem_only",
+    "lexical_tokenizer": "alphanumeric_lowercase_regex",
+    "tie_break": [
+      "neg_score",
+      "repo_index",
+      "chunk_index",
+      "original_index"
+    ],
+    "query_excludes": [
+      "answer_options",
+      "gold_answers",
+      "explanations",
+      "labels"
+    ]
+  },
+  "nested_construction": {
+    "one_ranking_per_question": true,
+    "independent_retrieval_per_budget": false,
+    "reorder_when_budget_increases": false,
+    "presentation_order": "bm25_unique_stream_rank_order",
+    "overlap_dedup": "uncovered_source_token_intervals",
+    "exact_token_prefix": true,
+    "stop_without_skipping": true
+  },
+  "primary_comparator": "llama32_3b_nested_bm25_16384",
+  "secondary_repo_order_long_16k": {
+    "included_in_default_stage_b_c_matrix": false,
+    "role": "optional_secondary_not_on_primary_amount_curve"
+  },
+  "hypotheses": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5"
+  ],
+  "primary_outcome": "task1_mcq_accuracy",
+  "saturation": {
+    "meaningful_gain_pp": 2.0,
+    "do_not_pick_empirical_max_accuracy": true
+  },
+  "harm": {
+    "effect_size_pp": -5.0,
+    "require_ci_entirely_below_zero": true,
+    "stage_b_wording": "Stage B harm signal meeting the prespecified descriptive threshold.",
+    "stage_b_confirmed_forbidden": true
+  },
+  "complexity": {
+    "defined_from": "annotation_or_record_structure",
+    "not_from_model_correctness": true,
+    "application_deferred_until_execution_authorization": true,
+    "subgroup_findings_exploratory": true,
+    "blind_to_model_answers": true,
+    "blind_to_condition_accuracy": true,
+    "blind_to_comparative_budget_results": true
+  },
+  "statistics": {
+    "cluster_unit": "patient",
+    "bootstrap_seed": 20260914,
+    "bootstrap_replicates": 10000,
+    "holm_on_adjacent_mcnemar_family": true,
+    "primary_denominator": "all_eligible_items",
+    "complete_case_primary": false,
+    "stage_b_confirmatory": false,
+    "stage_c_confirmatory": false,
+    "four_clusters_do_not_become_more_independent_with_10000_replicates": true
+  },
+  "efficiency": {
+    "question_index": 0,
+    "warmups_excluded": 3,
+    "measured_repeats": 5,
+    "no_reuse_accuracy_outputs_as_timing": true,
+    "kv_cache_reuse_on_timed_repeats": false,
+    "ac_power_required": true,
+    "low_power_mode_required_off": true
+  },
+  "prompt": {
+    "version": "llama32_3b_mcq_v1",
+    "file": "configs/prompts/llama32_3b_mcq_v1.json"
+  },
+  "parser": "fixed_a_e_after_strip_reasoning_tags",
+  "decoding": {
+    "temperature": 0.0,
+    "sampling": false,
+    "greedy": true,
+    "max_tokens": 64,
+    "thinking_enabled": false
+  },
+  "checkpointing": {
+    "atomic": true,
+    "skip_completed": true,
+    "no_silent_overwrite": true,
+    "interim_metrics_hidden_until_complete": true,
+    "restricted_text_not_in_checkpoints": true
+  },
+  "prohibited": [
+    "qwen_execution",
+    "groq",
+    "china_origin_oss",
+    "granite_in_first_sweep",
+    "task2_access",
+    "task3_access"
+  ],
+  "historical_v1": {
+    "protocol_document": "docs/protocols/CONTEXT_BUDGET_SWEEP_PROTOCOL_v1.md",
+    "protocol_configuration": "configs/context_budget_sweep_protocol_v1.json",
+    "hash_manifest": "configs/context_budget_sweep_hash_manifest_v1.json",
+    "protocol_document_sha256": "fa5cacc20cf286fcc6b7a0c3f86d7d663ee9bb723fbf7a27e550dc558497aff6",
+    "protocol_configuration_sha256": "5fa343133f0855ac6815df6b49daf1f1bce4ca8be079e45c553b048b28c8195c",
+    "prompt_sha256": "d2ee84df07c02d0f3bf5cfed58ecb76ac9511add4f0eedd120bfa27022cd2ea3"
+  },
+  "amendment": {
+    "id": 1,
+    "record": "docs/protocols/CONTEXT_BUDGET_SWEEP_PROTOCOL_AMENDMENT_1.md",
+    "before_any_scientific_execution": true
+  },
+  "zero_context": {
+    "id": "llama32_3b_nested_bm25_0",
+    "document_tokens": 0,
+    "padding_prohibited": true,
+    "same_prompt_except_empty_documents": true
+  },
+  "identical_effective_conditions": {
+    "hash_effective_stream": true,
+    "one_accuracy_execution_per_unique_prompt": true,
+    "duplicate_labels_not_independent": true,
+    "report_requested_vs_effective_tokens": true
+  },
+  "sixteen_k_equivalence": {
+    "name": "smallest_16k_equivalent_budget",
+    "not_clinical_sufficiency": true,
+    "does_not_assume_16k_optimal": true,
+    "reference": "llama32_3b_nested_bm25_16384",
+    "primary_margin_pp": -5.0,
+    "sensitivity_margin_pp": -10.0,
+    "require_k_and_all_larger": true,
+    "no_qualified_statement": "No tested budget met the frozen 16K-equivalence criterion.",
+    "do_not_select_empirical_max_as_reference": true,
+    "stage_b_declaration_forbidden": true
+  }
+}

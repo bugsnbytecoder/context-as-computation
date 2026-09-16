@@ -2,6 +2,46 @@
 
 Canonical live copy is also Zotero note `29656DCP`. Do not store secrets here.
 
+## 2026-09-16 — Stage C Task-1 remaining-160 expanded-patient nested-BM25 sweep
+
+Stage C only, protocol v1.1, professor direction to test more patients first. Local Llama 3.2 3B Instruct MLX 4-bit. 160 Task-1 remaining items, 16 reserved patients; Stage B patients excluded. 1,120 unique accuracy + 896 timing calls; 0 technical failures. P_0 5.0%; 512 63.125%; 1024 68.75%; 2048 70.625%; 4096 70.625%; 8192 67.5%; requested 16384 / max-available 70.625%. No tested budget met the frozen 16K-equivalence criterion. No plateau was identified under the frozen protocol definition. −10 pp sensitivity (separate): 1024. Harm threshold not met. Exploratory empirical best (tie-break): 2048. Pooled 200-item analysis not performed (not in frozen protocol). Live Stage C authorization consumed and closed. Tasks 2/3 remain unauthorized. Log: `docs/planning/STAGE_C_EXPANDED_PATIENT_SWEEP.md`. Aggregates: `docs/planning/stage_c_sanitized_aggregates.json`. Zotero `M233537V` (local note updated; live API pending HTTP 401).
+
+## 2026-09-14 — Stage B result closeout and frozen-analysis correction
+
+Human review accepted the Stage B development-40 run as an operationally valid descriptive development run. No new inference. No additional LongHealth items. Live execution authorization is consumed and closed. Primary plateau result corrected to: No plateau was identified under the frozen protocol definition. The 4096→8192 change remains a descriptive adjacent decline of 5.0 percentage points (not a plateau; harm threshold not met; diagnostic clustered interval includes zero). Requested 16384 remains the frozen budget label; narrative wording is the requested 16K condition, representing the maximum available nested context for these records (mean effective document tokens 11381.45; max 12379). Frozen accuracies unchanged. Local Zotero note content updated; live API sync pending HTTP 401. Stage C and Tasks 2/3 remain unauthorized.
+
+## 2026-09-14 — Stage B Task-1 development-40 nested-BM25 context-budget sweep
+
+Stage B only, protocol v1.1. Local Llama 3.2 3B Instruct MLX 4-bit. 40 Task-1 development items, four designated patients. 280 accuracy + 224 timing calls. P_0 2.5%; 512 72.5%; 1024 75.0%; 2048 80.0%; 4096 82.5%; 8192 77.5%; requested 16384 / max-available 80.0%. No tested budget met the frozen 16K-equivalence criterion. No plateau was identified under the frozen protocol definition. −10 pp sensitivity (separate): 2048. Harm threshold not met. Descriptive/exploratory only. Stage C and Tasks 2/3 remain unauthorized. Log: `docs/planning/STAGE_B_DEVELOPMENT_SWEEP.md`. Aggregates: `docs/planning/stage_b_sanitized_aggregates.json`. Zotero `M233537V` (local note updated; live API pending HTTP 401).
+
+## 2026-09-14 — Stage A synthetic runner-on-hardware validation
+
+Protocol v1.1 accepted. Stage A authorized for synthetic fixtures only. Pinned Llama 3.2 3B Instruct `0cb88a4f764b7a12671c53f0838cd831a0843b95` MLX 4-bit ran all seven document budgets including P_0. Nesting, token accounting, identical-prompt collapse, checkpoints, and timing instrumentation validated. No LongHealth. No Stage B. Scientific flags remain false. Log: `docs/planning/STAGE_A_VALIDATION_LOG.md`. Zotero `M233537V`.
+
+## 2026-09-14 — Context-budget sweep protocol v1.1 amendment (pre-execution)
+
+Human review of v1 required corrections before any runner validation. v1 files and hashes remain immutable. v1.1 adds a P_0 zero-document baseline; renames the engineering measure to smallest 16K-equivalent budget (not clinical sufficiency); restricts Stage B to descriptive/engineering language; counts all in-field retrieved text toward the document budget; freezes identical-prompt collapse; blinds complexity labels; states BM25 stem-only query exclusions; and records full SHA-256 of tokenizer/config/manifest artifacts. Status remains `protocol_frozen_pending_execution_approval`. Stage A is not authorized. LongHealth not opened. Docs: `docs/protocols/CONTEXT_BUDGET_SWEEP_PROTOCOL_v1.1.md`, amendment `docs/protocols/CONTEXT_BUDGET_SWEEP_PROTOCOL_AMENDMENT_1.md`. Zotero `M233537V`.
+
+## 2026-09-14 — Professor-directed context-budget sweep protocol freeze v1
+
+Frozen nested-BM25 amount-sweep protocol for Llama 3.2 3B Instruct (`0cb88a4f764b7a12671c53f0838cd831a0843b95`, local MLX 4-bit). Status `protocol_frozen_pending_execution_approval`. Document-context grid 512–16384 with exact token-prefix nesting. Development 40 is Stage B exploratory; previous reserved 160 is optional Stage C post-confirmatory only; Task 2 remains future confirmation and was not opened. Scientific execution remains unauthorized. No LongHealth access, no inference. Docs: `docs/protocols/CONTEXT_BUDGET_SWEEP_PROTOCOL_v1.md`. Zotero `M233537V`.
+
+## 2026-09-14 — Llama 3.2 3B Instruct feasibility retry (preferred primary)
+
+Authenticated Hub access succeeded for `meta-llama/Llama-3.2-3B-Instruct` (gated=manual; license/token valid for this account). Immutable revision `0cb88a4f764b7a12671c53f0838cd831a0843b95`. Official 128K Instruct snapshot converted locally to MLX 4-bit (affine, group 64). Synthetic 512/2K/8K/16K A–E tests valid; 16K prompt 16493 tokens with matching generator count; no silent truncation; peak Metal ~3.87 GB. Selected as primary. Granite 3.3 2B remains fallback. Not scientific approval. Budget-sweep protocol not frozen. LongHealth not opened. Token not logged. Zotero `URTEA4FR`.
+
+## 2026-09-14 — Compliant replacement model feasibility gate
+
+Historical first pass (no token): Llama 3.2 3B Instruct was gated (`gated=manual`) and weights were not downloaded. IBM Granite 3.3 2B Instruct revision `707f574c62054322f6b5b04b6d075f0a8f05e0f0` was converted locally to MLX 4-bit; synthetic 16K prompt 16474 tokens, no silent truncation, peak Metal ~3.04 GB. That selection as primary is **superseded** by the same-day Llama retry above; Granite remains the validated fallback. Not scientific approval. LongHealth not opened. Memo: `docs/planning/COMPLIANT_MODEL_FEASIBILITY_GATE.md`. Zotero `URTEA4FR`.
+
+## 2026-09-14 — Professor-directed context-amount brainstorming
+
+Dr. Feng asked whether more retrieved “relevant” information is always better, and said amount should match question information need. The original proposal already called for context–accuracy–efficiency **curves** (RQ1) and a **minimal sufficient** subset (RQ2); Stage-1 only compared 2K vs 16K and cannot locate saturation or harm. Proposed next study (not started): nested BM25 prefix sweep (512–16K / all-available) on a **compliant** model; reserved 160 Task-1 if reused = exploratory post-confirmatory only; untouched confirmation closest to the new question is LongHealth Task 2. Qwen remains policy-excluded historical evidence. Models not finalized. Memo: `docs/planning/PROFESSOR_CONTEXT_AMOUNT_BRAINSTORM.md`. Zotero `HVMT7ASR`.
+
+## 2026-09-14 — Professor model restriction (China-origin OSS)
+
+Dr. Yunhe Feng instructed Nirman not to use open-source models released by Chinese companies and to consider Llama, Mistral, GPT-OSS, or other open-weight alternatives. Future Qwen/Alibaba/DeepSeek/BAAI and unverified-provenance execution is fail-closed (`cac/model_policy.py`). Completed Qwen and BGE runs are preserved, immutable, and **policy-excluded preliminary evidence** — not the project’s final compliant evaluation. Weights were not deleted. No new inference. Recommended replacement (pending Nirman approval): Llama 3.2 3B primary, Llama 3.2 1B scale, Granite 3.3 2B independent, Ministral 3 optional, GPT-OSS-20B larger comparator only. Any rerun of the same 160 Task-1 items must be labeled **Policy-driven locked model-substitution replication**. Docs: `docs/governance/MODEL_GOVERNANCE.md`, `docs/governance/CHINA_ORIGIN_MODEL_COMPLIANCE_REVIEW_v1.md`, `docs/planning/MODEL_REPLACEMENT_MEMO_FENG.txt`. Zotero `PEJZDB5A`.
+
 ## 2026-09-14 — Stage-1 scientific synthesis
 
 Stage-1 Task-1 is complete as a confirmatory reserved evaluation. 3B neighborhood-1 114/160 = 71.25% vs 3B long 16K 123/160 = 76.875%; Δ = −5.625 pp; clustered 95% CI −11.25 to +0.625 pp; engineering NI not shown at −5 or −10 pp. Median latency 12.8 s vs 79.9 s (~6.2×); peak Metal ~2.42 vs 2.88 GB. Corrected exact-span coverage: long 100%, BM25 58.75%, neighborhood 56.25%, oracle 100%. Neighborhood did not beat BM25. Span oracle did not beat long context. Recommended next controlled study (not started): Task 3 missing-information/abstention, pending Nirman and Dr. Feng. Synthesis: `docs/results/STAGE1_SCIENTIFIC_SYNTHESIS_v1.md`. Zotero `JW68IUUH`.

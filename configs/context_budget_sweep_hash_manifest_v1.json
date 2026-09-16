@@ -1,0 +1,7 @@
+{
+  "protocol_id": "context_budget_sweep_protocol",
+  "protocol_version": "1.0",
+  "protocol_document_sha256": "fa5cacc20cf286fcc6b7a0c3f86d7d663ee9bb723fbf7a27e550dc558497aff6",
+  "protocol_configuration_sha256": "5fa343133f0855ac6815df6b49daf1f1bce4ca8be079e45c553b048b28c8195c",
+  "prompt_sha256": "d2ee84df07c02d0f3bf5cfed58ecb76ac9511add4f0eedd120bfa27022cd2ea3"
+}

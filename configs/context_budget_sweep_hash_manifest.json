@@ -1,0 +1,13 @@
+{
+  "protocol_id": "context_budget_sweep_protocol",
+  "protocol_version": "1.1",
+  "protocol_document_sha256": "6d84af0a74f6ef8ddb54cfc1decb298a0ac5e0eba31a5f00d833e5fda799d78b",
+  "protocol_configuration_sha256": "200747750fbd12f86c570b581608aaa19f609c263603928e7f4f42dc36b1a0b8",
+  "prompt_sha256": "d2ee84df07c02d0f3bf5cfed58ecb76ac9511add4f0eedd120bfa27022cd2ea3",
+  "amendment_document_sha256": "77c68955db64a6512e19d6bd67cf78e0aee85bde8ccc23eff6841f3cff014084",
+  "historical_v1": {
+    "protocol_document_sha256": "fa5cacc20cf286fcc6b7a0c3f86d7d663ee9bb723fbf7a27e550dc558497aff6",
+    "protocol_configuration_sha256": "5fa343133f0855ac6815df6b49daf1f1bce4ca8be079e45c553b048b28c8195c",
+    "prompt_sha256": "d2ee84df07c02d0f3bf5cfed58ecb76ac9511add4f0eedd120bfa27022cd2ea3"
+  }
+}

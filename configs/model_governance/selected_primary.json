@@ -1,0 +1,34 @@
+{
+  "policy_review_date": "2026-09-14",
+  "approval_status": "feasibility_gate_selected",
+  "scientific_execution_approved": false,
+  "selected_primary": {
+    "id": "llama_3_2_3b_instruct_mlx_4bit",
+    "model_developer": "Meta",
+    "parent_organization": "Meta Platforms, Inc.",
+    "country_or_jurisdiction": "United States",
+    "official_model_repository": "meta-llama/Llama-3.2-3B-Instruct",
+    "exact_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    "license": "Llama 3.2 Community License",
+    "weight_source": "Hugging Face snapshot of official 128K Instruct repository at exact_revision; not the 8K quantized checkpoint",
+    "quantization_source": "local mlx_lm convert -q --q-bits 4 from official snapshot; not mlx-community",
+    "mlx_version": "0.32.2",
+    "mlx_lm_version": "0.31.3",
+    "quantization_bits": 4,
+    "quantization_group_size": 64,
+    "quantization_mode": "affine",
+    "tokenizer_class": "PreTrainedTokenizerFast",
+    "local_mlx_path_gitignored": "artifacts/models/meta-llama-Llama-3.2-3B-Instruct-mlx-4bit",
+    "verified_usable_context_tokens": 16493,
+    "max_position_embeddings": 131072,
+    "tokenizer_fingerprint": "45f96a949e567f1a"
+  },
+  "fallback_primary": {
+    "id": "granite_3_3_2b_instruct_mlx_4bit",
+    "official_model_repository": "ibm-granite/granite-3.3-2b-instruct",
+    "exact_revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0"
+  },
+  "llama_3_2_3b_status": "feasibility_passed_preferred_primary",
+  "zotero_note_key": "URTEA4FR",
+  "note": "Not approval for LongHealth inference. Stage A synthetic runner validated. Stage B unauthorized. Scientific execution unauthorized. Context-budget protocol v1.1 hashes unchanged."
+}

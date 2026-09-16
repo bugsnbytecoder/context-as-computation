@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+HF_TOKEN
+**/HF_TOKEN
 
 # Python
 .venv/
@@ -10,6 +12,11 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 hf_home/
+artifacts/models/
+artifacts/feasibility/
+artifacts/stage_a/
+artifacts/stage_b/
+artifacts/stage_c/
 
 # OS
 .DS_Store

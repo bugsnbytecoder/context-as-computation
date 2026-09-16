@@ -1,0 +1,1328 @@
+{
+  "stage": "C",
+  "scope": "task1_remaining_160_only",
+  "claim_language": "exploratory_post_confirmatory_not_confirmation",
+  "n_items": 160,
+  "n_patients": 16,
+  "patient_ids": [
+    "patient_01",
+    "patient_03",
+    "patient_05",
+    "patient_06",
+    "patient_08",
+    "patient_09",
+    "patient_10",
+    "patient_11",
+    "patient_12",
+    "patient_13",
+    "patient_15",
+    "patient_16",
+    "patient_17",
+    "patient_18",
+    "patient_19",
+    "patient_20"
+  ],
+  "stage_b_patients_excluded": true,
+  "budgets": [
+    0,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "p0_zero_document_tokens": true,
+  "no_silent_truncation_verified": true,
+  "pooled_200_item_analysis": {
+    "performed": false,
+    "reason": "Frozen protocol v1.1 does not authorize a pooled 200-item / 20-patient primary analysis. A versioned analysis decision is required."
+  },
+  "analysis": {
+    "accuracy_by_requested_budget": {
+      "0": {
+        "requested_budget": 0,
+        "accuracy": 0.05,
+        "n": 160,
+        "n_success": 8,
+        "n_valid": 17,
+        "n_invalid": 143,
+        "n_technical_failure": 0,
+        "mean_effective_document_tokens": 0.0,
+        "max_effective_document_tokens": 0,
+        "clustered_bootstrap": {
+          "n_clusters": 16,
+          "observed": 0.05,
+          "ci95": {
+            "low": 0.01875,
+            "high": 0.08125,
+            "low_pp": 1.875,
+            "high_pp": 8.125
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap",
+          "label": "exploratory_sixteen_patient_clusters",
+          "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+        }
+      },
+      "512": {
+        "requested_budget": 512,
+        "accuracy": 0.63125,
+        "n": 160,
+        "n_success": 101,
+        "n_valid": 160,
+        "n_invalid": 0,
+        "n_technical_failure": 0,
+        "mean_effective_document_tokens": 512.0,
+        "max_effective_document_tokens": 512,
+        "clustered_bootstrap": {
+          "n_clusters": 16,
+          "observed": 0.63125,
+          "ci95": {
+            "low": 0.55,
+            "high": 0.7125,
+            "low_pp": 55.00000000000001,
+            "high_pp": 71.25
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap",
+          "label": "exploratory_sixteen_patient_clusters",
+          "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+        }
+      },
+      "1024": {
+        "requested_budget": 1024,
+        "accuracy": 0.6875,
+        "n": 160,
+        "n_success": 110,
+        "n_valid": 160,
+        "n_invalid": 0,
+        "n_technical_failure": 0,
+        "mean_effective_document_tokens": 1024.0,
+        "max_effective_document_tokens": 1024,
+        "clustered_bootstrap": {
+          "n_clusters": 16,
+          "observed": 0.6875,
+          "ci95": {
+            "low": 0.61875,
+            "high": 0.75625,
+            "low_pp": 61.875,
+            "high_pp": 75.625
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap",
+          "label": "exploratory_sixteen_patient_clusters",
+          "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+        }
+      },
+      "2048": {
+        "requested_budget": 2048,
+        "accuracy": 0.70625,
+        "n": 160,
+        "n_success": 113,
+        "n_valid": 160,
+        "n_invalid": 0,
+        "n_technical_failure": 0,
+        "mean_effective_document_tokens": 2048.0,
+        "max_effective_document_tokens": 2048,
+        "clustered_bootstrap": {
+          "n_clusters": 16,
+          "observed": 0.70625,
+          "ci95": {
+            "low": 0.625,
+            "high": 0.78125,
+            "low_pp": 62.5,
+            "high_pp": 78.125
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap",
+          "label": "exploratory_sixteen_patient_clusters",
+          "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+        }
+      },
+      "4096": {
+        "requested_budget": 4096,
+        "accuracy": 0.70625,
+        "n": 160,
+        "n_success": 113,
+        "n_valid": 160,
+        "n_invalid": 0,
+        "n_technical_failure": 0,
+        "mean_effective_document_tokens": 4096.0,
+        "max_effective_document_tokens": 4096,
+        "clustered_bootstrap": {
+          "n_clusters": 16,
+          "observed": 0.70625,
+          "ci95": {
+            "low": 0.61875,
+            "high": 0.7875,
+            "low_pp": 61.875,
+            "high_pp": 78.75
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap",
+          "label": "exploratory_sixteen_patient_clusters",
+          "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+        }
+      },
+      "8192": {
+        "requested_budget": 8192,
+        "accuracy": 0.675,
+        "n": 160,
+        "n_success": 108,
+        "n_valid": 160,
+        "n_invalid": 0,
+        "n_technical_failure": 0,
+        "mean_effective_document_tokens": 8192.0,
+        "max_effective_document_tokens": 8192,
+        "clustered_bootstrap": {
+          "n_clusters": 16,
+          "observed": 0.675,
+          "ci95": {
+            "low": 0.5875,
+            "high": 0.75,
+            "low_pp": 58.75,
+            "high_pp": 75.0
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap",
+          "label": "exploratory_sixteen_patient_clusters",
+          "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+        }
+      },
+      "16384": {
+        "requested_budget": 16384,
+        "accuracy": 0.70625,
+        "n": 160,
+        "n_success": 113,
+        "n_valid": 160,
+        "n_invalid": 0,
+        "n_technical_failure": 0,
+        "mean_effective_document_tokens": 11346.5875,
+        "max_effective_document_tokens": 12642,
+        "clustered_bootstrap": {
+          "n_clusters": 16,
+          "observed": 0.70625,
+          "ci95": {
+            "low": 0.61875,
+            "high": 0.78125,
+            "low_pp": 61.875,
+            "high_pp": 78.125
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap",
+          "label": "exploratory_sixteen_patient_clusters",
+          "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+        }
+      }
+    },
+    "p0": {
+      "requested_budget": 0,
+      "accuracy": 0.05,
+      "n": 160,
+      "n_success": 8,
+      "n_valid": 17,
+      "n_invalid": 143,
+      "n_technical_failure": 0,
+      "mean_effective_document_tokens": 0.0,
+      "max_effective_document_tokens": 0,
+      "clustered_bootstrap": {
+        "n_clusters": 16,
+        "observed": 0.05,
+        "ci95": {
+          "low": 0.01875,
+          "high": 0.08125,
+          "low_pp": 1.875,
+          "high_pp": 8.125
+        },
+        "seed": 20260914,
+        "replicates": 10000,
+        "method": "patient_clustered_percentile_bootstrap",
+        "label": "exploratory_sixteen_patient_clusters",
+        "warning": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims."
+      }
+    },
+    "paired_adjacent_differences": [
+      {
+        "smaller_budget": 0,
+        "larger_budget": 512,
+        "independent_information_change": true,
+        "difference": {
+          "n_clusters": 16,
+          "observed": 0.5812499999999999,
+          "observed_pp": 58.12499999999999,
+          "ci95": {
+            "low": 0.49375,
+            "high": 0.66875,
+            "low_pp": 49.375,
+            "high_pp": 66.875
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap_difference"
+        },
+        "difference_note": "larger minus smaller; exploratory sixteen-patient clusters"
+      },
+      {
+        "smaller_budget": 512,
+        "larger_budget": 1024,
+        "independent_information_change": true,
+        "difference": {
+          "n_clusters": 16,
+          "observed": 0.05625000000000002,
+          "observed_pp": 5.625000000000002,
+          "ci95": {
+            "low": 0.018750000000000044,
+            "high": 0.09375,
+            "low_pp": 1.8750000000000044,
+            "high_pp": 9.375
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap_difference"
+        },
+        "difference_note": "larger minus smaller; exploratory sixteen-patient clusters"
+      },
+      {
+        "smaller_budget": 1024,
+        "larger_budget": 2048,
+        "independent_information_change": true,
+        "difference": {
+          "n_clusters": 16,
+          "observed": 0.018750000000000044,
+          "observed_pp": 1.8750000000000044,
+          "ci95": {
+            "low": -0.03749999999999998,
+            "high": 0.08124999999999993,
+            "low_pp": -3.749999999999998,
+            "high_pp": 8.124999999999993
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap_difference"
+        },
+        "difference_note": "larger minus smaller; exploratory sixteen-patient clusters"
+      },
+      {
+        "smaller_budget": 2048,
+        "larger_budget": 4096,
+        "independent_information_change": true,
+        "difference": {
+          "n_clusters": 16,
+          "observed": 0.0,
+          "observed_pp": 0.0,
+          "ci95": {
+            "low": -0.04375000000000007,
+            "high": 0.043749999999999956,
+            "low_pp": -4.375000000000007,
+            "high_pp": 4.374999999999996
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap_difference"
+        },
+        "difference_note": "larger minus smaller; exploratory sixteen-patient clusters"
+      },
+      {
+        "smaller_budget": 4096,
+        "larger_budget": 8192,
+        "independent_information_change": true,
+        "difference": {
+          "n_clusters": 16,
+          "observed": -0.03125,
+          "observed_pp": -3.125,
+          "ci95": {
+            "low": -0.06874999999999998,
+            "high": 0.006249999999999978,
+            "low_pp": -6.874999999999998,
+            "high_pp": 0.6249999999999978
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap_difference"
+        },
+        "difference_note": "larger minus smaller; exploratory sixteen-patient clusters"
+      },
+      {
+        "smaller_budget": 8192,
+        "larger_budget": 16384,
+        "independent_information_change": true,
+        "difference": {
+          "n_clusters": 16,
+          "observed": 0.03125,
+          "observed_pp": 3.125,
+          "ci95": {
+            "low": 0.0,
+            "high": 0.06874999999999998,
+            "low_pp": 0.0,
+            "high_pp": 6.874999999999998
+          },
+          "seed": 20260914,
+          "replicates": 10000,
+          "method": "patient_clustered_percentile_bootstrap_difference"
+        },
+        "difference_note": "larger minus smaller; exploratory sixteen-patient clusters"
+      }
+    ],
+    "sixteen_k_equivalence": {
+      "primary_margin_pp": -5.0,
+      "qualified_requested_budgets": [],
+      "result": "No tested budget met the frozen 16K-equivalence criterion.",
+      "not_clinical_sufficiency": true
+    },
+    "sixteen_k_equivalence_sensitivity_minus_10pp": {
+      "margin_pp": -10.0,
+      "qualified_requested_budgets": [
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "result": 1024,
+      "labelled_separately": true
+    },
+    "plateau": {
+      "identified": false,
+      "result": "No plateau was identified under the frozen protocol definition.",
+      "depends_on_16k_equivalence": true,
+      "sixteen_k_equivalence_met": false,
+      "adjacent_descriptive_changes": [
+        {
+          "from_budget": 0,
+          "to_budget": 512,
+          "gain_pp": 58.12499999999999,
+          "below_meaningful_gain": false,
+          "is_plateau": false,
+          "label": "descriptive_adjacent_change"
+        },
+        {
+          "from_budget": 512,
+          "to_budget": 1024,
+          "gain_pp": 5.625000000000002,
+          "below_meaningful_gain": false,
+          "is_plateau": false,
+          "label": "descriptive_adjacent_change"
+        },
+        {
+          "from_budget": 1024,
+          "to_budget": 2048,
+          "gain_pp": 1.8750000000000044,
+          "below_meaningful_gain": true,
+          "is_plateau": false,
+          "label": "descriptive_adjacent_change"
+        },
+        {
+          "from_budget": 2048,
+          "to_budget": 4096,
+          "gain_pp": 0.0,
+          "below_meaningful_gain": true,
+          "is_plateau": false,
+          "label": "descriptive_adjacent_change"
+        },
+        {
+          "from_budget": 4096,
+          "to_budget": 8192,
+          "gain_pp": -3.125,
+          "below_meaningful_gain": true,
+          "is_plateau": false,
+          "label": "descriptive_adjacent_decline"
+        },
+        {
+          "from_budget": 8192,
+          "to_budget": 16384,
+          "gain_pp": 3.125,
+          "below_meaningful_gain": false,
+          "is_plateau": false,
+          "label": "descriptive_adjacent_change"
+        }
+      ]
+    },
+    "harm_signal": {
+      "threshold_met": false,
+      "wording": null,
+      "n_adjacent_pairs_meeting_threshold": 0,
+      "pairs": [],
+      "label": "descriptive_stage_c_exploratory_only"
+    },
+    "interpretation": null,
+    "complexity_strata_exploratory": {
+      "evidence_mass_tertile": {
+        "T3": {
+          "n_item_conditions": 371,
+          "n_patient_clusters": 15,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.05660377358490566,
+              "n": 53,
+              "n_success": 3,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.4716981132075472,
+              "n": 53,
+              "n_success": 25,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.5660377358490566,
+              "n": 53,
+              "n_success": 30,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.5471698113207547,
+              "n": 53,
+              "n_success": 29,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.5471698113207547,
+              "n": 53,
+              "n_success": 29,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.5283018867924528,
+              "n": 53,
+              "n_success": 28,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.6037735849056604,
+              "n": 53,
+              "n_success": 32,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        },
+        "T2": {
+          "n_item_conditions": 364,
+          "n_patient_clusters": 15,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.057692307692307696,
+              "n": 52,
+              "n_success": 3,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.6730769230769231,
+              "n": 52,
+              "n_success": 35,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.7692307692307693,
+              "n": 52,
+              "n_success": 40,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.75,
+              "n": 52,
+              "n_success": 39,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.7884615384615384,
+              "n": 52,
+              "n_success": 41,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.7307692307692307,
+              "n": 52,
+              "n_success": 38,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.7307692307692307,
+              "n": 52,
+              "n_success": 38,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        },
+        "T1": {
+          "n_item_conditions": 385,
+          "n_patient_clusters": 16,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.03636363636363636,
+              "n": 55,
+              "n_success": 2,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.7454545454545455,
+              "n": 55,
+              "n_success": 41,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.7272727272727273,
+              "n": 55,
+              "n_success": 40,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.8181818181818182,
+              "n": 55,
+              "n_success": 45,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.7818181818181819,
+              "n": 55,
+              "n_success": 43,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.7636363636363637,
+              "n": 55,
+              "n_success": 42,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.7818181818181819,
+              "n": 55,
+              "n_success": 43,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        }
+      },
+      "record_length_tertile": {
+        "T3": {
+          "n_item_conditions": 350,
+          "n_patient_clusters": 5,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.08,
+              "n": 50,
+              "n_success": 4,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.66,
+              "n": 50,
+              "n_success": 33,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.74,
+              "n": 50,
+              "n_success": 37,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.7,
+              "n": 50,
+              "n_success": 35,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.7,
+              "n": 50,
+              "n_success": 35,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.7,
+              "n": 50,
+              "n_success": 35,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.72,
+              "n": 50,
+              "n_success": 36,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        },
+        "T1": {
+          "n_item_conditions": 420,
+          "n_patient_clusters": 6,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.05,
+              "n": 60,
+              "n_success": 3,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.6333333333333333,
+              "n": 60,
+              "n_success": 38,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.6666666666666666,
+              "n": 60,
+              "n_success": 40,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.7,
+              "n": 60,
+              "n_success": 42,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.7333333333333333,
+              "n": 60,
+              "n_success": 44,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.6833333333333333,
+              "n": 60,
+              "n_success": 41,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.7,
+              "n": 60,
+              "n_success": 42,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        },
+        "T2": {
+          "n_item_conditions": 350,
+          "n_patient_clusters": 5,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.02,
+              "n": 50,
+              "n_success": 1,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.6,
+              "n": 50,
+              "n_success": 30,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.66,
+              "n": 50,
+              "n_success": 33,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.72,
+              "n": 50,
+              "n_success": 36,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.68,
+              "n": 50,
+              "n_success": 34,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.64,
+              "n": 50,
+              "n_success": 32,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.7,
+              "n": 50,
+              "n_success": 35,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        }
+      },
+      "concentrated_vs_distributed": {
+        "distributed": {
+          "n_item_conditions": 336,
+          "n_patient_clusters": 15,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.08333333333333333,
+              "n": 48,
+              "n_success": 4,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.5625,
+              "n": 48,
+              "n_success": 27,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.625,
+              "n": 48,
+              "n_success": 30,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.5625,
+              "n": 48,
+              "n_success": 27,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.5833333333333334,
+              "n": 48,
+              "n_success": 28,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.5208333333333334,
+              "n": 48,
+              "n_success": 25,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.6041666666666666,
+              "n": 48,
+              "n_success": 29,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        },
+        "concentrated": {
+          "n_item_conditions": 784,
+          "n_patient_clusters": 16,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.03571428571428571,
+              "n": 112,
+              "n_success": 4,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.6607142857142857,
+              "n": 112,
+              "n_success": 74,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.7142857142857143,
+              "n": 112,
+              "n_success": 80,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.7678571428571429,
+              "n": 112,
+              "n_success": 86,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.7589285714285714,
+              "n": 112,
+              "n_success": 85,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.7410714285714286,
+              "n": 112,
+              "n_success": 83,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.75,
+              "n": 112,
+              "n_success": 84,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        }
+      },
+      "supporting_document_bin": {
+        "one": {
+          "n_item_conditions": 994,
+          "n_patient_clusters": 16,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.04225352112676056,
+              "n": 142,
+              "n_success": 6,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.6408450704225352,
+              "n": 142,
+              "n_success": 91,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.6901408450704225,
+              "n": 142,
+              "n_success": 98,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.7253521126760564,
+              "n": 142,
+              "n_success": 103,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.7253521126760564,
+              "n": 142,
+              "n_success": 103,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.704225352112676,
+              "n": 142,
+              "n_success": 100,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.7183098591549296,
+              "n": 142,
+              "n_success": 102,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        },
+        "two_or_more": {
+          "n_item_conditions": 126,
+          "n_patient_clusters": 11,
+          "accuracy_by_budget": {
+            "0": {
+              "accuracy": 0.1111111111111111,
+              "n": 18,
+              "n_success": 2,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "512": {
+              "accuracy": 0.5555555555555556,
+              "n": 18,
+              "n_success": 10,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "1024": {
+              "accuracy": 0.6666666666666666,
+              "n": 18,
+              "n_success": 12,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "2048": {
+              "accuracy": 0.5555555555555556,
+              "n": 18,
+              "n_success": 10,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "4096": {
+              "accuracy": 0.5555555555555556,
+              "n": 18,
+              "n_success": 10,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "8192": {
+              "accuracy": 0.4444444444444444,
+              "n": 18,
+              "n_success": 8,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            },
+            "16384": {
+              "accuracy": 0.6111111111111112,
+              "n": 18,
+              "n_success": 11,
+              "n_oom": 0,
+              "n_technical": 0,
+              "hardware_feasibility_failure": false,
+              "denominator": "all_eligible_items"
+            }
+          },
+          "exploratory_descriptive_only": true,
+          "contrast_allowed": true
+        }
+      }
+    },
+    "timing_by_budget": {
+      "0": {
+        "n_measured": 80,
+        "mean_ttft_s": 1.4525836776389043,
+        "mean_generation_s": 0.5283743119129213,
+        "mean_end_to_end_s": 1.9809579895518254,
+        "mean_prompt_tokens_per_s": 144.50957159527087,
+        "mean_generation_tokens_per_s": 38.351423756221365,
+        "mean_peak_metal_gb": 2.0280275599798188,
+        "mean_effective_document_tokens": 0.0,
+        "mean_total_prompt_tokens": 200.0625,
+        "kv_cache_reused": false
+      },
+      "512": {
+        "n_measured": 80,
+        "mean_ttft_s": 3.2897309463791315,
+        "mean_generation_s": 0.3079497890517814,
+        "mean_end_to_end_s": 3.597680735430913,
+        "mean_prompt_tokens_per_s": 219.8097657857963,
+        "mean_generation_tokens_per_s": 40.3469182670743,
+        "mean_peak_metal_gb": 2.274901391705498,
+        "mean_effective_document_tokens": 512.0,
+        "mean_total_prompt_tokens": 711.5,
+        "kv_cache_reused": false
+      },
+      "1024": {
+        "n_measured": 80,
+        "mean_ttft_s": 5.212974284918164,
+        "mean_generation_s": 0.30162037400878033,
+        "mean_end_to_end_s": 5.514594658926944,
+        "mean_prompt_tokens_per_s": 236.87947297495953,
+        "mean_generation_tokens_per_s": 40.16526780972498,
+        "mean_peak_metal_gb": 2.3561335429549217,
+        "mean_effective_document_tokens": 1024.0,
+        "mean_total_prompt_tokens": 1222.625,
+        "kv_cache_reused": false
+      },
+      "2048": {
+        "n_measured": 80,
+        "mean_ttft_s": 9.487141951062949,
+        "mean_generation_s": 0.31485603540495505,
+        "mean_end_to_end_s": 9.801997986467905,
+        "mean_prompt_tokens_per_s": 237.36925588217568,
+        "mean_generation_tokens_per_s": 38.48274689202999,
+        "mean_peak_metal_gb": 2.425519023090601,
+        "mean_effective_document_tokens": 2048.0,
+        "mean_total_prompt_tokens": 2245.8125,
+        "kv_cache_reused": false
+      },
+      "4096": {
+        "n_measured": 80,
+        "mean_ttft_s": 18.889517399508623,
+        "mean_generation_s": 0.34828166250954384,
+        "mean_end_to_end_s": 19.237799062018166,
+        "mean_prompt_tokens_per_s": 227.43691552450596,
+        "mean_generation_tokens_per_s": 34.816931209230006,
+        "mean_peak_metal_gb": 2.6403818614780903,
+        "mean_effective_document_tokens": 4096.0,
+        "mean_total_prompt_tokens": 4291.5625,
+        "kv_cache_reused": false
+      },
+      "8192": {
+        "n_measured": 80,
+        "mean_ttft_s": 40.9331191795849,
+        "mean_generation_s": 0.41916152922494804,
+        "mean_end_to_end_s": 41.35228070880985,
+        "mean_prompt_tokens_per_s": 205.25581612508114,
+        "mean_generation_tokens_per_s": 28.85777522953847,
+        "mean_peak_metal_gb": 3.058363013248891,
+        "mean_effective_document_tokens": 8192.0,
+        "mean_total_prompt_tokens": 8381.4375,
+        "kv_cache_reused": false
+      },
+      "16384": {
+        "n_measured": 80,
+        "mean_ttft_s": 60.29459041719383,
+        "mean_generation_s": 0.7003346672281623,
+        "mean_end_to_end_s": 60.99492508442199,
+        "mean_prompt_tokens_per_s": 191.85848398147468,
+        "mean_generation_tokens_per_s": 24.18913975360486,
+        "mean_peak_metal_gb": 3.4016647851094604,
+        "mean_effective_document_tokens": 11339.5,
+        "mean_total_prompt_tokens": 11524.25,
+        "kv_cache_reused": false
+      }
+    },
+    "collapse": {
+      "n_requested": 1120,
+      "n_unique": 1120
+    },
+    "narrative": {
+      "smallest_16k_equivalent": "No tested budget met the frozen 16K-equivalence criterion.",
+      "smallest_16k_equivalent_sensitivity_minus_10pp": 1024,
+      "clinical_sufficiency": false,
+      "empirical_best_point_estimate_exploratory": 2048,
+      "empirical_best_is_not_the_reference": true,
+      "reference_budget": 16384,
+      "requested_16384_wording": "the requested 16K condition, representing the maximum available nested context for these records",
+      "requested_16384_mean_effective_document_tokens": 11346.5875,
+      "requested_16384_max_effective_document_tokens": 12642,
+      "records_shorter_than_16384_unique_document_tokens": true,
+      "plateau_result": "No plateau was identified under the frozen protocol definition.",
+      "cluster_intervals": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims.",
+      "four_patient_intervals": "Sixteen-patient clustered intervals are exploratory and descriptive only. They cannot support confirmatory inference or clinical claims.",
+      "primary_failure_rule": "invalid_malformed_abstaining_crashed_missing_count_as_unsuccessful"
+    },
+    "n_valid": 977,
+    "n_invalid": 143,
+    "n_technical_failure": 0
+  },
+  "preflight": {
+    "starting_commit": "d6a19642b2f5e6d99792ec6e88b5521408d8b663",
+    "protocol_hashes": {
+      "protocol_document_sha256": "6d84af0a74f6ef8ddb54cfc1decb298a0ac5e0eba31a5f00d833e5fda799d78b",
+      "protocol_configuration_sha256": "200747750fbd12f86c570b581608aaa19f609c263603928e7f4f42dc36b1a0b8",
+      "prompt_sha256": "d2ee84df07c02d0f3bf5cfed58ecb76ac9511add4f0eedd120bfa27022cd2ea3",
+      "amendment_document_sha256": "77c68955db64a6512e19d6bd67cf78e0aee85bde8ccc23eff6841f3cff014084"
+    },
+    "artifact_hashes": {
+      "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+      "tokenizer_config.json": "06cf8bb52c93bb82c7f8e416646cb1e01fe48e5df5ce509377637b9eca0037f5",
+      "chat_template.jinja": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "config.json": "044d0f298f5ea8503143b32af701d3b8f8f68dd20fa7edac560ebf52284f4c2a",
+      "generation_config.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+      "model.safetensors.index.json": "ae531298ce4a2160df907d7da67ed845f4d05048d4ac26a0f44748e792c754b9",
+      "special_tokens_map.json": null,
+      "added_tokens.json": null
+    },
+    "weight_blob_sha256": {
+      "model.safetensors": "69111688464f655efd55cd444df44ecd265ac4c2d27d9d77741c53f141f3c395"
+    },
+    "mlx_path_rel": "artifacts/models/meta-llama-Llama-3.2-3B-Instruct-mlx-4bit",
+    "hf_hub_offline": "1",
+    "disk_free_bytes": 160719097856,
+    "stage_b_closed": true,
+    "tasks_2_3_blocked": true,
+    "reader": "meta-llama/Llama-3.2-3B-Instruct",
+    "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95"
+  },
+  "git_status_present": true,
+  "zotero": {
+    "local_note_content_updated": true,
+    "live_api_synchronization": "pending_http_401",
+    "scientific_results_affected": false,
+    "note_key": "M233537V"
+  },
+  "authorization_closeout": {
+    "stage_c_authorization_status": "consumed_and_closed",
+    "status": "stage_c_completed_execution_closed",
+    "scientific_execution_authorized": false,
+    "execute_inference": false,
+    "execute_longhealth_inference": false
+  }
+}

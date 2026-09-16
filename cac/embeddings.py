@@ -70,6 +70,9 @@ class BGEBackend(EmbeddingBackend):
         self.load_s: float | None = None
 
     def load(self) -> None:
+        from cac.model_policy import assert_embedding_load_allowed
+
+        assert_embedding_load_allowed(self.model_id, self.revision)
         t0 = time.perf_counter()
         from sentence_transformers import SentenceTransformer
 

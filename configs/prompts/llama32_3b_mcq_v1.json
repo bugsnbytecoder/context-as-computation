@@ -1,0 +1,10 @@
+{
+  "version": "llama32_3b_mcq_v1",
+  "chat_template": "official_llama3_instruct_from_pinned_mlx_tokenizer",
+  "thinking_enabled": false,
+  "system": "You are answering a multiple-choice question using only the documents provided. Choose exactly one option among A, B, C, D, or E. Do not use information that is not in the documents. Do not write hidden reasoning, analysis tags, or a scratchpad. Reply with the required answer sentence only.",
+  "user_template": "--------------BEGIN DOCUMENTS--------------\n{documents}\n--------------END DOCUMENTS--------------\n\nQuestion:\n{question}\n\nOptions:\nA: {answer_a}\nB: {answer_b}\nC: {answer_c}\nD: {answer_d}\nE: {answer_e}\n\nReply with one sentence in this exact form:\nThe correct answer is X: <option text>\nwhere X is A, B, C, D, or E.\n",
+  "document_separator": "\n\n-------------- NEW DOCUMENT --------------\n\n",
+  "parser": "fixed_a_e_after_strip_reasoning_tags",
+  "notes": "Newly versioned for Llama 3.2 Instruct. Inspired by oracle_gate1_fixed_v1 wording but not the same prompt identity. Do not test on LongHealth until execution is authorized."
+}

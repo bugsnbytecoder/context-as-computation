@@ -55,9 +55,13 @@ class ExperimentConfig:
     span_pad_tokens: int = 64
     context_limit_tokens: int = 32768
     fixed_run_id: str | None = None
+    model_provenance: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        if d.get("model_provenance") is None:
+            d.pop("model_provenance", None)
+        return d
 
 
 def config_from_dict(raw: dict[str, Any]) -> ExperimentConfig:
@@ -121,4 +125,5 @@ def config_from_dict(raw: dict[str, Any]) -> ExperimentConfig:
         span_pad_tokens=int(raw.get("span_pad_tokens", 64)),
         context_limit_tokens=int(raw.get("context_limit_tokens", 32768)),
         fixed_run_id=raw.get("fixed_run_id"),
+        model_provenance=raw.get("model_provenance"),
     )

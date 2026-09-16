@@ -413,6 +413,7 @@ def reserved_readiness(execution_path: Path | None = None) -> dict[str, Any]:
         "execute_inference": bool(execution.get("execute_inference")),
         "dataset_opened": False,
         "execution_blocked": not authorized,
+        "future_qwen_execution_blocked_by_model_policy": True,
         "fingerprint": scientific_fingerprint(protocol, execution),
         "estimate": _estimate(),
     }

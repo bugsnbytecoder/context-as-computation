@@ -22,6 +22,30 @@ def env_availability(names: tuple[str, ...] = ("GROQ_API_KEY",)) -> dict[str, bo
     return {name: bool(os.environ.get(name)) for name in names}
 
 
+def load_project_env() -> dict[str, bool]:
+    """Load gitignored project-root `.env` into os.environ without returning secret values.
+
+    Uses python-dotenv (`load_dotenv`, override=False) as documented for Groq.
+    Presence booleans only.
+    """
+    from pathlib import Path
+
+    from dotenv import load_dotenv
+
+    here = Path(__file__).resolve()
+    root = None
+    for parent in here.parents:
+        if (parent / "pyproject.toml").exists() and (parent / "cac" / "__init__.py").exists():
+            root = parent
+            break
+    if root is None:
+        raise RuntimeError("Could not locate project root for .env")
+    env_path = root / ".env"
+    if env_path.is_file():
+        load_dotenv(env_path, override=False)
+    return env_availability(("GROQ_API_KEY", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN"))
+
+
 def redact_text(text: str | None) -> str:
     if not text:
         return ""

@@ -115,9 +115,12 @@ class FrozenMLXReader:
         self.generate_calls = 0
 
     def load(self, condition_id: str) -> None:
+        from cac.model_policy import assert_weight_load_allowed
+
         self.ctx.assert_live()
         name = reader_name_for_condition(condition_id)
         spec = FROZEN_READERS[name]
+        assert_weight_load_allowed(spec["repository"], spec["revision"], name)
         if self.loaded == name and self.model is not None:
             return
         self.unload()
@@ -190,6 +193,10 @@ def make_reserved_reader(ctx: ReservedExecutionContext, injected: ReservedReader
     ctx.assert_live()
     if injected is not None:
         return injected
+    from cac.model_policy import assert_weight_load_allowed
+
+    for spec in FROZEN_READERS.values():
+        assert_weight_load_allowed(spec["repository"], spec["revision"])
     return FrozenMLXReader(ctx)
 
 

@@ -1,0 +1,7 @@
+Dr. Feng asked whether adding more retrieved notes always helps, and said the amount of context should match how hard the question is.
+
+Stage 1 only compared a short pack (2K tokens, faster) with a long pack (16K tokens, a bit more accurate). That is not enough to see a plateau or a point where extra text starts to hurt. Many Task-1 questions look structurally simple (usually one short gold span in one note).
+
+Proposed next study, after we approve a non-Qwen model: keep the same BM25 ranking and add more of it in nested steps (512, 1K, 2K, 4K, 8K, then all available up to 16K). Measure accuracy, time, and whether answers flip from right to wrong. If we reuse the old 160 reserved questions, that run is exploratory only—not a new secret test set. A later untouched test should use LongHealth Task 2 (distractors), which best matches “more retrieved information is not always better.”
+
+Qwen results stay on file as historical records. We will not run Qwen again. No experiment starts until you and Dr. Feng agree.

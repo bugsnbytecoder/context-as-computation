@@ -8,6 +8,9 @@ from cac.prompts import PROMPT_ID, build_messages
 
 
 def load_mlx(repo: str, revision: str):
+    from cac.model_policy import assert_weight_load_allowed
+
+    assert_weight_load_allowed(repo, revision)
     import mlx.core as mx
     from mlx_lm import load
 

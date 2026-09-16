@@ -9,7 +9,7 @@ description = "Modular research platform for compression-aware clinical note sel
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Nirman Khadka" }]
-dependencies = []
+dependencies = ["python-dotenv>=1.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

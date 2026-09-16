@@ -62,6 +62,10 @@ def prepare_run(cfg: ExperimentConfig, *, dry_run: bool = True, run_id: str | No
         raise RuntimeError("Groq inference is not permitted")
     if cfg.reserved_patients_allowed:
         raise RuntimeError("Reserved-patient runs are not permitted")
+    if not dry_run and cfg.execute_inference and cfg.model_backend == "mlx_local":
+        from cac.model_policy import assert_new_mlx_execution_allowed
+
+        assert_new_mlx_execution_allowed(cfg)
     rid = run_id or cfg.fixed_run_id or (cfg.experiment_id if not dry_run else new_run_id(cfg.experiment_id))
     dest = run_dir(rid)
     if dest.exists():

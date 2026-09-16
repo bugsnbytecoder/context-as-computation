@@ -75,6 +75,9 @@ class MLXBackend(ModelBackend):
     def load(self) -> None:
         if not self.allow_inference:
             raise RuntimeError("MLX load is disabled until an approved local experiment.")
+        from cac.model_policy import assert_weight_load_allowed
+
+        assert_weight_load_allowed(self.repo, self.revision, self.quantization)
         from cac.mlx_infer import load_mlx
 
         self.model, self.tokenizer = load_mlx(self.repo, self.revision)
@@ -98,6 +101,9 @@ class GroqBackend(ModelBackend):
         available = env_availability(("GROQ_API_KEY",))["GROQ_API_KEY"]
         if not self.approved:
             raise GroqNotApprovedError("Groq is optional and not approved for this run.")
+        from cac.model_policy import assert_weight_load_allowed
+
+        assert_weight_load_allowed(self.model_id, "groq")
         if not available:
             raise GroqNotApprovedError("GROQ_API_KEY is not available in the environment.")
         raise GroqNotApprovedError("Groq generate is disabled; no API call is made.")
