@@ -1,0 +1,68 @@
+{
+  "amendment_id": "performance_drop_analysis_protocol_amendment_1",
+  "amendment_version": "1",
+  "parent_protocol_id": "performance_drop_analysis_protocol",
+  "parent_protocol_version": "1.0",
+  "parent_immutable": true,
+  "status": "performance_drop_card_amendment_frozen_pending_bounded_card_generation_authorization",
+  "date": "2026-09-16",
+  "does_not_authorize_card_generation": true,
+  "does_not_authorize_longhealth": true,
+  "does_not_authorize_human_review": true,
+  "does_not_authorize_inference": true,
+  "randomization_seed": 20260916,
+  "first_packet": {
+    "n_cards": 44,
+    "primary_correct_to_incorrect_census": 17,
+    "reverse_incorrect_to_correct_census": 10,
+    "matched_stable_correct": 17,
+    "stable_unsuccessful_cards": 0,
+    "no_sampling_of_primary_cases": true,
+    "no_additional_cases_after_protected_view_without_amendment": true
+  },
+  "matching": {
+    "controls_without_replacement": true,
+    "order": [
+      "same_stage",
+      "same_patient_if_unused_candidate_exists",
+      "smallest_abs_diff_n_supporting_documents",
+      "same_relative_evidence_position_category_when_available",
+      "same_record_length_or_evidence_mass_stratum_when_available",
+      "seeded_tie_break"
+    ],
+    "do_not_match_on": [
+      "number_of_new_source_notes",
+      "redundancy",
+      "date_counts",
+      "added_interval_features",
+      "outcome_at_8192"
+    ],
+    "same_patient_fallback_recorded": true
+  },
+  "canonical_item_key": "stage|patient_id|question_no|item_id",
+  "card_id_pattern": "CARD-NNN",
+  "independent_rng_per_seeded_procedure": true,
+  "no_clustered_flip_rate_intervals": true,
+  "allowed_future_question_fields": [
+    "question",
+    "answer_a",
+    "answer_b",
+    "answer_c",
+    "answer_d",
+    "answer_e"
+  ],
+  "prohibited_future_fields": [
+    "gold",
+    "gold_letter",
+    "correct",
+    "correct_text",
+    "explanation",
+    "answer_location",
+    "answer_locations",
+    "texts",
+    "notes",
+    "evidence_text_ids"
+  ],
+  "codebook_label_rule": "multi_present_allowed_with_one_primary_and_optional_secondary",
+  "agent_must_not_prefill_labels": true
+}

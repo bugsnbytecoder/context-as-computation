@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "performance_drop_ai_annotation_first_pass",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["card_id", "pass", "annotation_source", "model_id", "prompt_hash", "codebook_hash", "annotation_timestamp", "category_status", "primary_label", "secondary_labels", "uncertain", "confidence", "short_explanation", "human_approved"],
+  "properties": {
+    "card_id": {"type": "string", "pattern": "^CARD-0(0[1-9]|[1-3][0-9]|4[0-4])$"},
+    "pass": {"const": "first"},
+    "annotation_source": {"const": "frontier_model"},
+    "model_id": {"type": "string"},
+    "prompt_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "codebook_hash": {"const": "8957f98eb6f9028237e995a8cc72f6d3676a8ca352a2b0c6ee8a74a3c132f00d"},
+    "annotation_timestamp": {"type": "string"},
+    "category_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["irrelevant", "redundant", "conflicting_facts", "older_competing", "ambiguous_multi_value", "lexical_lure", "many_notes", "distant_spread", "added_answer_relevant", "added_partially_relevant", "no_clear_explanation", "position_or_attention"],
+      "properties": {
+        "irrelevant": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "redundant": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "conflicting_facts": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "older_competing": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "ambiguous_multi_value": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "lexical_lure": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "many_notes": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "distant_spread": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "added_answer_relevant": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "added_partially_relevant": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "no_clear_explanation": {"enum": ["present", "absent", "uncertain", "not_applicable"]},
+        "position_or_attention": {"enum": ["present", "absent", "uncertain", "not_applicable"]}
+      }
+    },
+    "primary_label": {"type": "string"},
+    "secondary_labels": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "uncertain": {"type": "boolean"},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "short_explanation": {"type": "string", "maxLength": 600},
+    "human_approved": {"const": false}
+  }
+}

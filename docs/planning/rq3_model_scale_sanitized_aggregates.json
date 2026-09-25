@@ -1,0 +1,785 @@
+{
+  "analysis_kind": "exploratory_rq3_same_family_model_scale",
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 20260925,
+  "confirmatory": false,
+  "descriptive_highest_accuracy_budgets": {
+    "differs": true,
+    "llama32_1b": [
+      1024
+    ],
+    "llama32_3b": [
+      4096
+    ],
+    "not_a_selected_operating_point": true
+  },
+  "difference_definition": "accuracy_1b_minus_accuracy_3b",
+  "efficiency_from_dedicated_timing": {
+    "llama32_1b": [
+      {
+        "accuracy_change": 0.165,
+        "accuracy_per_additional_gb": 0.334606049149664,
+        "accuracy_per_additional_second": 0.059534819133190364,
+        "additional_model_s": 2.771487381709594,
+        "additional_peak_gb": 0.49311720579862595,
+        "from_budget": 0,
+        "to_budget": 2048
+      },
+      {
+        "accuracy_change": -0.025000000000000022,
+        "accuracy_per_additional_gb": -1638.4000000000015,
+        "accuracy_per_additional_second": -0.007633822638960064,
+        "additional_model_s": 3.274899245419947,
+        "additional_peak_gb": 1.52587890625e-05,
+        "from_budget": 2048,
+        "to_budget": 4096
+      },
+      {
+        "accuracy_change": -0.019999999999999962,
+        "accuracy_per_additional_gb": -0.3937278173250352,
+        "accuracy_per_additional_second": -0.0025657832155591385,
+        "additional_model_s": 7.79489080711035,
+        "additional_peak_gb": 0.0507965125143528,
+        "from_budget": 4096,
+        "to_budget": 8192
+      },
+      {
+        "accuracy_change": -0.044999999999999984,
+        "accuracy_per_additional_gb": -0.26881048246443545,
+        "accuracy_per_additional_second": -0.0066772101710997865,
+        "additional_model_s": 6.739341558360465,
+        "additional_peak_gb": 0.1674041859805584,
+        "from_budget": 8192,
+        "to_budget": 16384
+      }
+    ],
+    "llama32_3b": [
+      {
+        "accuracy_change": 0.6799999999999999,
+        "accuracy_per_additional_gb": 1.8172576581411233,
+        "accuracy_per_additional_second": 0.08568319591721975,
+        "additional_model_s": 7.936211910874118,
+        "additional_peak_gb": 0.37419019639492035,
+        "from_budget": 0,
+        "to_budget": 2048
+      },
+      {
+        "accuracy_change": 0.0050000000000000044,
+        "accuracy_per_additional_gb": 0.023269420343414074,
+        "accuracy_per_additional_second": 0.0005110491853306281,
+        "additional_model_s": 9.783794091688469,
+        "additional_peak_gb": 0.2148742824792862,
+        "from_budget": 2048,
+        "to_budget": 4096
+      },
+      {
+        "accuracy_change": -0.03500000000000003,
+        "accuracy_per_additional_gb": -0.08373526008676754,
+        "accuracy_per_additional_second": -0.0015667592861266977,
+        "additional_model_s": 22.33910487074638,
+        "additional_peak_gb": 0.4179840125143528,
+        "from_budget": 4096,
+        "to_budget": 8192
+      },
+      {
+        "accuracy_change": 0.030000000000000027,
+        "accuracy_per_additional_gb": 0.06918919156698942,
+        "accuracy_per_additional_second": 0.0010533637245438577,
+        "additional_model_s": 28.480190935938147,
+        "additional_peak_gb": 0.4335937350988388,
+        "from_budget": 8192,
+        "to_budget": 16384
+      }
+    ]
+  },
+  "external_inference": false,
+  "gain_from_512_to_16384_1b_minus_3b": {
+    "ci_high": -0.04,
+    "ci_low": -0.245,
+    "estimate": -0.145,
+    "interval_label": "diagnostic_95",
+    "n_boot": 10000.0,
+    "n_clusters_limit": "only_20_patient_clusters_available",
+    "n_patients": 20.0,
+    "p_value": 0.0084
+  },
+  "interval_label": "diagnostic_95_only_20_patient_clusters",
+  "n_patient_clusters": 20,
+  "not_a_new_confirmation_set": true,
+  "not_clinically_validated": true,
+  "not_new_patient_generalization": true,
+  "primary_curves": {
+    "llama32_1b": {
+      "adjacent_transitions": [
+        {
+          "accuracy_change": {
+            "ci_high": 0.19,
+            "ci_low": 0.095,
+            "estimate": 0.145,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.0
+          },
+          "correct_to_incorrect": 7,
+          "from_budget": 0,
+          "incorrect_to_correct": 36,
+          "to_budget": 512
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.11,
+            "ci_low": 0.0,
+            "estimate": 0.055,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.0716
+          },
+          "correct_to_incorrect": 13,
+          "from_budget": 512,
+          "incorrect_to_correct": 24,
+          "to_budget": 1024
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.015,
+            "ci_low": -0.09,
+            "estimate": -0.035,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.188
+          },
+          "correct_to_incorrect": 16,
+          "from_budget": 1024,
+          "incorrect_to_correct": 9,
+          "to_budget": 2048
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.02,
+            "ci_low": -0.07,
+            "estimate": -0.025,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.3334
+          },
+          "correct_to_incorrect": 21,
+          "from_budget": 2048,
+          "incorrect_to_correct": 16,
+          "to_budget": 4096
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.035,
+            "ci_low": -0.075,
+            "estimate": -0.02,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.542
+          },
+          "correct_to_incorrect": 21,
+          "from_budget": 4096,
+          "incorrect_to_correct": 17,
+          "to_budget": 8192
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.005,
+            "ci_low": -0.1,
+            "estimate": -0.045,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.1108
+          },
+          "correct_to_incorrect": 18,
+          "from_budget": 8192,
+          "incorrect_to_correct": 9,
+          "to_budget": 16384
+        }
+      ],
+      "by_budget": {
+        "0": {
+          "accuracy": 0.205,
+          "max_peak_memory_gb": 1.1715490259230137,
+          "mean_effective_document_tokens": 0.0,
+          "mean_model_s": 0.4858116390099167,
+          "mean_retrieval_s": 0.04532639043034578,
+          "mean_total_prompt_tokens": 217.525,
+          "n": 200,
+          "n_correct": 41,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        },
+        "1024": {
+          "accuracy": 0.405,
+          "max_peak_memory_gb": 1.308726567775011,
+          "mean_effective_document_tokens": 1024.0,
+          "mean_model_s": 2.5091822156450507,
+          "mean_retrieval_s": 0.04532639043034578,
+          "mean_total_prompt_tokens": 1240.385,
+          "n": 200,
+          "n_correct": 81,
+          "n_invalid": 1,
+          "n_technical": 0,
+          "n_valid": 199
+        },
+        "16384": {
+          "accuracy": 0.28,
+          "max_peak_memory_gb": 1.6239224188029766,
+          "mean_effective_document_tokens": 11353.56,
+          "mean_model_s": 20.699937525259884,
+          "mean_retrieval_s": 0.043792824180272874,
+          "mean_total_prompt_tokens": 11555.71,
+          "n": 200,
+          "n_correct": 56,
+          "n_invalid": 10,
+          "n_technical": 0,
+          "n_valid": 190
+        },
+        "2048": {
+          "accuracy": 0.37,
+          "max_peak_memory_gb": 1.3975124917924404,
+          "mean_effective_document_tokens": 2048.0,
+          "mean_model_s": 3.603183692489547,
+          "mean_retrieval_s": 0.04532639043034578,
+          "mean_total_prompt_tokens": 2263.295,
+          "n": 200,
+          "n_correct": 74,
+          "n_invalid": 1,
+          "n_technical": 0,
+          "n_valid": 199
+        },
+        "4096": {
+          "accuracy": 0.345,
+          "max_peak_memory_gb": 1.397527750581503,
+          "mean_effective_document_tokens": 4096.0,
+          "mean_model_s": 6.841176929379653,
+          "mean_retrieval_s": 0.04532639043034578,
+          "mean_total_prompt_tokens": 4308.95,
+          "n": 200,
+          "n_correct": 69,
+          "n_invalid": 6,
+          "n_technical": 0,
+          "n_valid": 194
+        },
+        "512": {
+          "accuracy": 0.35,
+          "max_peak_memory_gb": 1.2923224531114101,
+          "mean_effective_document_tokens": 512.0,
+          "mean_model_s": 1.4302726499592973,
+          "mean_retrieval_s": 0.04532639043034578,
+          "mean_total_prompt_tokens": 728.885,
+          "n": 200,
+          "n_correct": 70,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        },
+        "8192": {
+          "accuracy": 0.325,
+          "max_peak_memory_gb": 1.4483242630958557,
+          "mean_effective_document_tokens": 8192.0,
+          "mean_model_s": 14.267269368365742,
+          "mean_retrieval_s": 0.04532639043034578,
+          "mean_total_prompt_tokens": 8399.305,
+          "n": 200,
+          "n_correct": 65,
+          "n_invalid": 12,
+          "n_technical": 0,
+          "n_valid": 188
+        }
+      },
+      "descriptive_highest_accuracy": 0.405,
+      "descriptive_highest_accuracy_budgets": [
+        1024
+      ],
+      "descriptive_maximum_is_not_a_selected_operating_point": true
+    },
+    "llama32_3b": {
+      "adjacent_transitions": [
+        {
+          "accuracy_change": {
+            "ci_high": 0.675,
+            "ci_low": 0.535,
+            "estimate": 0.605,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.0
+          },
+          "correct_to_incorrect": 0,
+          "from_budget": 0,
+          "incorrect_to_correct": 121,
+          "to_budget": 512
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.08,
+            "ci_low": 0.02,
+            "estimate": 0.05,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.001
+          },
+          "correct_to_incorrect": 6,
+          "from_budget": 512,
+          "incorrect_to_correct": 16,
+          "to_budget": 1024
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.075,
+            "ci_low": -0.02,
+            "estimate": 0.025,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.3524
+          },
+          "correct_to_incorrect": 11,
+          "from_budget": 1024,
+          "incorrect_to_correct": 16,
+          "to_budget": 2048
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.04,
+            "ci_low": -0.03,
+            "estimate": 0.005,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.854
+          },
+          "correct_to_incorrect": 13,
+          "from_budget": 2048,
+          "incorrect_to_correct": 14,
+          "to_budget": 4096
+        },
+        {
+          "accuracy_change": {
+            "ci_high": -0.005,
+            "ci_low": -0.065,
+            "estimate": -0.035,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.0412
+          },
+          "correct_to_incorrect": 17,
+          "from_budget": 4096,
+          "incorrect_to_correct": 10,
+          "to_budget": 8192
+        },
+        {
+          "accuracy_change": {
+            "ci_high": 0.06,
+            "ci_low": 0.0,
+            "estimate": 0.03,
+            "interval_label": "diagnostic_95",
+            "n_boot": 10000.0,
+            "n_clusters_limit": "only_20_patient_clusters_available",
+            "n_patients": 20.0,
+            "p_value": 0.0848
+          },
+          "correct_to_incorrect": 4,
+          "from_budget": 8192,
+          "incorrect_to_correct": 10,
+          "to_budget": 16384
+        }
+      ],
+      "by_budget": {
+        "0": {
+          "accuracy": 0.045,
+          "max_peak_memory_gb": 2.2108156457543373,
+          "mean_effective_document_tokens": 0.0,
+          "mean_model_s": 2.745051088911714,
+          "mean_retrieval_s": null,
+          "mean_total_prompt_tokens": 217.525,
+          "n": 200,
+          "n_correct": 9,
+          "n_invalid": 178,
+          "n_technical": 0,
+          "n_valid": 22
+        },
+        "1024": {
+          "accuracy": 0.7,
+          "max_peak_memory_gb": 2.4737120494246483,
+          "mean_effective_document_tokens": 1024.0,
+          "mean_model_s": 6.585995884800796,
+          "mean_retrieval_s": null,
+          "mean_total_prompt_tokens": 1240.385,
+          "n": 200,
+          "n_correct": 140,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        },
+        "16384": {
+          "accuracy": 0.725,
+          "max_peak_memory_gb": 3.5190096721053123,
+          "mean_effective_document_tokens": 11353.56,
+          "mean_model_s": 68.64458859520383,
+          "mean_retrieval_s": null,
+          "mean_total_prompt_tokens": 11555.71,
+          "n": 200,
+          "n_correct": 145,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        },
+        "2048": {
+          "accuracy": 0.725,
+          "max_peak_memory_gb": 2.4631167724728584,
+          "mean_effective_document_tokens": 2048.0,
+          "mean_model_s": 11.244225119783078,
+          "mean_retrieval_s": null,
+          "mean_total_prompt_tokens": 2263.295,
+          "n": 200,
+          "n_correct": 145,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        },
+        "4096": {
+          "accuracy": 0.73,
+          "max_peak_memory_gb": 2.6531497202813625,
+          "mean_effective_document_tokens": 4096.0,
+          "mean_model_s": 21.227528882963817,
+          "mean_retrieval_s": null,
+          "mean_total_prompt_tokens": 4308.95,
+          "n": 200,
+          "n_correct": 146,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        },
+        "512": {
+          "accuracy": 0.65,
+          "max_peak_memory_gb": 2.327227685600519,
+          "mean_effective_document_tokens": 512.0,
+          "mean_model_s": 4.47480713355937,
+          "mean_retrieval_s": null,
+          "mean_total_prompt_tokens": 728.885,
+          "n": 200,
+          "n_correct": 130,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        },
+        "8192": {
+          "accuracy": 0.695,
+          "max_peak_memory_gb": 3.070080801844597,
+          "mean_effective_document_tokens": 8192.0,
+          "mean_model_s": 45.86267505499534,
+          "mean_retrieval_s": null,
+          "mean_total_prompt_tokens": 8399.305,
+          "n": 200,
+          "n_correct": 139,
+          "n_invalid": 0,
+          "n_technical": 0,
+          "n_valid": 200
+        }
+      },
+      "descriptive_highest_accuracy": 0.73,
+      "descriptive_highest_accuracy_budgets": [
+        4096
+      ],
+      "descriptive_maximum_is_not_a_selected_operating_point": true
+    }
+  },
+  "primary_model_differences": [
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": 0.21,
+        "ci_low": 0.105,
+        "estimate": 0.16,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 0
+    },
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.215,
+        "ci_low": -0.375,
+        "estimate": -0.3,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 512
+    },
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.23,
+        "ci_low": -0.355,
+        "estimate": -0.295,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 1024
+    },
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.255,
+        "ci_low": -0.44,
+        "estimate": -0.355,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 2048
+    },
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.285,
+        "ci_low": -0.475,
+        "estimate": -0.385,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 4096
+    },
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.285,
+        "ci_low": -0.45,
+        "estimate": -0.37,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 8192
+    },
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.345,
+        "ci_low": -0.54,
+        "estimate": -0.445,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 16384
+    }
+  ],
+  "primary_population": "questions_0_9_already_used_in_the_context_budget_sweeps",
+  "quality_aware_reranker_rerun": false,
+  "secondary_previously_used_questions_10_19": [
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.24,
+        "ci_low": -0.425,
+        "estimate": -0.335,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 4096,
+      "flips_1b_vs_3b": {
+        "correct_to_incorrect": 86,
+        "incorrect_to_correct": 19
+      },
+      "label": "previously_used_same_patient_questions_10_19_not_an_untouched_holdout",
+      "llama32_1b": {
+        "accuracy": 0.28,
+        "max_peak_memory_gb": 1.3975430093705654,
+        "mean_effective_document_tokens": 4096.0,
+        "mean_model_s": 7.315880826885113,
+        "mean_retrieval_s": 0.06140579439481371,
+        "mean_total_prompt_tokens": 4329.035,
+        "n": 200,
+        "n_correct": 56,
+        "n_invalid": 22,
+        "n_technical": 0,
+        "n_valid": 178
+      },
+      "llama32_3b": {
+        "accuracy": 0.615,
+        "max_peak_memory_gb": 2.707470990717411,
+        "mean_effective_document_tokens": 4096.0,
+        "mean_model_s": 20.286379041685578,
+        "mean_retrieval_s": 0.16966999805485103,
+        "mean_total_prompt_tokens": null,
+        "n": 200,
+        "n_correct": 123,
+        "n_invalid": 2,
+        "n_technical": 0,
+        "n_valid": 198
+      }
+    },
+    {
+      "accuracy_1b_minus_3b": {
+        "ci_high": -0.17,
+        "ci_low": -0.38,
+        "estimate": -0.275,
+        "interval_label": "diagnostic_95",
+        "n_boot": 10000.0,
+        "n_clusters_limit": "only_20_patient_clusters_available",
+        "n_patients": 20.0,
+        "p_value": 0.0
+      },
+      "budget": 8192,
+      "flips_1b_vs_3b": {
+        "correct_to_incorrect": 74,
+        "incorrect_to_correct": 19
+      },
+      "label": "previously_used_same_patient_questions_10_19_not_an_untouched_holdout",
+      "llama32_1b": {
+        "accuracy": 0.325,
+        "max_peak_memory_gb": 1.4483242630958557,
+        "mean_effective_document_tokens": 8192.0,
+        "mean_model_s": 14.615968219979987,
+        "mean_retrieval_s": 0.06452741377572238,
+        "mean_total_prompt_tokens": 8419.565,
+        "n": 200,
+        "n_correct": 65,
+        "n_invalid": 13,
+        "n_technical": 0,
+        "n_valid": 187
+      },
+      "llama32_3b": {
+        "accuracy": 0.6,
+        "max_peak_memory_gb": 3.10969265550375,
+        "mean_effective_document_tokens": 8192.0,
+        "mean_model_s": 42.76431365914981,
+        "mean_retrieval_s": 0.175088887710117,
+        "mean_total_prompt_tokens": null,
+        "n": 200,
+        "n_correct": 120,
+        "n_invalid": 3,
+        "n_technical": 0,
+        "n_valid": 197
+      }
+    }
+  ],
+  "tasks_2_3_accessed": false,
+  "technical_failures": {
+    "llama32_1b_accuracy": 0,
+    "llama32_1b_timing": 0
+  },
+  "timing": {
+    "llama32_1b": {
+      "0": {
+        "max_peak_memory_gb": 0.9043952859938145,
+        "mean_generation_tokens_per_s": 75.39459976604464,
+        "mean_model_s": 0.7208511341403937,
+        "mean_prompt_tokens_per_s": 415.80201334960134,
+        "mean_retrieval_s": 0.03821417904982809,
+        "n": 100
+      },
+      "16384": {
+        "max_peak_memory_gb": 1.615728449076414,
+        "mean_generation_tokens_per_s": 50.21096662122614,
+        "mean_model_s": 21.30147012674075,
+        "mean_prompt_tokens_per_s": 550.0274818394907,
+        "mean_retrieval_s": 0.03821417904982809,
+        "n": 100
+      },
+      "2048": {
+        "max_peak_memory_gb": 1.3975124917924404,
+        "mean_generation_tokens_per_s": 75.56809327584034,
+        "mean_model_s": 3.492338515849988,
+        "mean_prompt_tokens_per_s": 674.3062659668253,
+        "mean_retrieval_s": 0.03821417904982809,
+        "n": 100
+      },
+      "4096": {
+        "max_peak_memory_gb": 1.397527750581503,
+        "mean_generation_tokens_per_s": 63.74864483919084,
+        "mean_model_s": 6.767237761269935,
+        "mean_prompt_tokens_per_s": 652.5737602533184,
+        "mean_retrieval_s": 0.03821417904982809,
+        "n": 100
+      },
+      "8192": {
+        "max_peak_memory_gb": 1.4483242630958557,
+        "mean_generation_tokens_per_s": 52.57146367877873,
+        "mean_model_s": 14.562128568380285,
+        "mean_prompt_tokens_per_s": 587.0193153074273,
+        "mean_retrieval_s": 0.03821417904982809,
+        "n": 100
+      }
+    },
+    "llama32_3b": {
+      "0": {
+        "max_peak_memory_gb": 2.0513288266956806,
+        "mean_generation_tokens_per_s": 38.28200293690213,
+        "mean_model_s": 2.013524342901073,
+        "mean_prompt_tokens_per_s": 144.25985543665618,
+        "mean_retrieval_s": null,
+        "n": 100
+      },
+      "16384": {
+        "max_peak_memory_gb": 3.4919710531830788,
+        "mean_generation_tokens_per_s": 22.380398592779443,
+        "mean_model_s": 70.55282615214819,
+        "mean_prompt_tokens_per_s": 183.87260333296268,
+        "mean_retrieval_s": null,
+        "n": 100
+      },
+      "2048": {
+        "max_peak_memory_gb": 2.425519023090601,
+        "mean_generation_tokens_per_s": 37.65508703142559,
+        "mean_model_s": 9.94973625377519,
+        "mean_prompt_tokens_per_s": 236.02446501766772,
+        "mean_retrieval_s": null,
+        "n": 100
+      },
+      "4096": {
+        "max_peak_memory_gb": 2.640393305569887,
+        "mean_generation_tokens_per_s": 33.71499577529778,
+        "mean_model_s": 19.73353034546366,
+        "mean_prompt_tokens_per_s": 222.90044467160777,
+        "mean_retrieval_s": null,
+        "n": 100
+      },
+      "8192": {
+        "max_peak_memory_gb": 3.05837731808424,
+        "mean_generation_tokens_per_s": 27.278442702866847,
+        "mean_model_s": 42.07263521621004,
+        "mean_prompt_tokens_per_s": 202.73347984001353,
+        "mean_retrieval_s": null,
+        "n": 100
+      }
+    }
+  }
+}

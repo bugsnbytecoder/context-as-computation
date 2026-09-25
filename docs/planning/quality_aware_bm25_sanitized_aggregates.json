@@ -1,0 +1,162 @@
+{
+  "analysis_kind": "unseen_question_evaluation_within_the_same_20_patients",
+  "baseline_4k_to_8k_drops": 15,
+  "bm25_8192_minus_bm25_4096": {
+    "ci_high": 0.025,
+    "ci_low": -0.06,
+    "contrast": "original_bm25_8192_minus_original_bm25_4096",
+    "correct_to_incorrect": 15,
+    "estimate": -0.015,
+    "incorrect_to_correct": 12,
+    "interpretation": "descriptive_context_growth_contrast_not_a_reranker_success",
+    "n_boot": 10000.0,
+    "n_patients": 20.0,
+    "p_value": 0.6136,
+    "seed": 20260922
+  },
+  "conditions": {
+    "bm25_4096": {
+      "accuracy": 0.615,
+      "mean_effective_tokens": 4096.0,
+      "mean_model_s": 20.286379041685578,
+      "mean_retrieval_s": 0.16966999805485103,
+      "n": 200,
+      "n_correct": 123,
+      "n_invalid": 2,
+      "n_shorter_than_requested": 0,
+      "n_technical": 0,
+      "n_truncated": 200,
+      "requested_tokens": 4096
+    },
+    "bm25_8192": {
+      "accuracy": 0.6,
+      "mean_effective_tokens": 8192.0,
+      "mean_model_s": 42.76431365914981,
+      "mean_retrieval_s": 0.175088887710117,
+      "n": 200,
+      "n_correct": 120,
+      "n_invalid": 3,
+      "n_shorter_than_requested": 0,
+      "n_technical": 0,
+      "n_truncated": 200,
+      "requested_tokens": 8192
+    },
+    "combined_8192": {
+      "accuracy": 0.595,
+      "mean_effective_tokens": 8192.0,
+      "mean_model_s": 42.45334442918484,
+      "mean_retrieval_s": 0.17542486440950597,
+      "n": 200,
+      "n_correct": 119,
+      "n_invalid": 3,
+      "n_shorter_than_requested": 0,
+      "n_technical": 0,
+      "n_truncated": 200,
+      "requested_tokens": 8192
+    },
+    "competing_8192": {
+      "accuracy": 0.59,
+      "mean_effective_tokens": 8192.0,
+      "mean_model_s": 43.183239663959974,
+      "mean_retrieval_s": 0.1582735885301372,
+      "n": 200,
+      "n_correct": 118,
+      "n_invalid": 3,
+      "n_shorter_than_requested": 0,
+      "n_technical": 0,
+      "n_truncated": 200,
+      "requested_tokens": 8192
+    },
+    "dispersion_8192": {
+      "accuracy": 0.605,
+      "mean_effective_tokens": 8192.0,
+      "mean_model_s": 42.66107954892544,
+      "mean_retrieval_s": 0.1940841189607454,
+      "n": 200,
+      "n_correct": 121,
+      "n_invalid": 3,
+      "n_shorter_than_requested": 0,
+      "n_technical": 0,
+      "n_truncated": 200,
+      "requested_tokens": 8192
+    },
+    "lure_8192": {
+      "accuracy": 0.59,
+      "mean_effective_tokens": 8192.0,
+      "mean_model_s": 42.923443789125265,
+      "mean_retrieval_s": 0.1802507795699057,
+      "n": 200,
+      "n_correct": 118,
+      "n_invalid": 3,
+      "n_shorter_than_requested": 0,
+      "n_technical": 0,
+      "n_truncated": 200,
+      "requested_tokens": 8192
+    }
+  },
+  "drops_recovered_by_combined": 4,
+  "external_inference": false,
+  "holm": [
+    {
+      "holm_p_value": 1.0,
+      "name": "lure_8192",
+      "p_value": 0.5266
+    },
+    {
+      "holm_p_value": 1.0,
+      "name": "competing_8192",
+      "p_value": 0.6464
+    },
+    {
+      "holm_p_value": 1.0,
+      "name": "dispersion_8192",
+      "p_value": 0.8428
+    }
+  ],
+  "mean_chunk_jaccard_combined_vs_bm25_8192": 0.8730706580343268,
+  "median_chunk_jaccard_combined_vs_bm25_8192": 0.8918918918918919,
+  "n_items": 200,
+  "n_patients": 20,
+  "new_errors_vs_bm25_8192": 8,
+  "not_clinically_validated": true,
+  "not_new_patient_generalization": true,
+  "primary_combined_minus_bm25_8192": {
+    "ci_high": 0.02,
+    "ci_low": -0.03,
+    "estimate": -0.005,
+    "n_boot": 10000.0,
+    "n_patients": 20.0,
+    "p_value": 0.8736
+  },
+  "secondary_vs_bm25_8192": [
+    {
+      "ci_high": 0.015,
+      "ci_low": -0.035,
+      "condition": "lure_8192",
+      "estimate": -0.01,
+      "n_boot": 10000.0,
+      "n_patients": 20.0,
+      "p_value": 0.5266
+    },
+    {
+      "ci_high": 0.02,
+      "ci_low": -0.04,
+      "condition": "competing_8192",
+      "estimate": -0.01,
+      "n_boot": 10000.0,
+      "n_patients": 20.0,
+      "p_value": 0.6464
+    },
+    {
+      "ci_high": 0.025,
+      "ci_low": -0.015,
+      "condition": "dispersion_8192",
+      "estimate": 0.005,
+      "n_boot": 10000.0,
+      "n_patients": 20.0,
+      "p_value": 0.8428
+    }
+  ],
+  "selected_lambda": 0.2,
+  "tasks_2_3_accessed": false
+}

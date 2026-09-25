@@ -1,0 +1,132 @@
+{
+  "protocol_id": "performance_drop_analysis_protocol",
+  "protocol_version": "1.0",
+  "status": "frozen_pending_analysis_authorization",
+  "date_frozen": "2026-09-16",
+  "parent_protocol_id": "context_budget_sweep_protocol",
+  "parent_protocol_version": "1.1",
+  "parent_protocol_immutable": true,
+  "does_not_amend_v1_1": true,
+  "experiment_language": "a custom nested-BM25 context-budget experiment based on LongHealth’s same-patient Task 1 setting, using question indices 0–9 from each of 20 patients.",
+  "not_complete_official_longhealth_task_1": true,
+  "question_indices_10_19_are_not_tasks_2_3": true,
+  "tasks_2_3_remain_unopened": true,
+  "professor_direction": "I like your idea about investigating why the performance drop. It will give you more signals on how to retrieve high quality data.",
+  "research_questions_supported": ["RQ1", "RQ2", "professor_more_relevant_always_better"],
+  "research_questions_out_of_scope": ["RQ3_model_scale"],
+  "reader": {
+    "official_model_repository": "meta-llama/Llama-3.2-3B-Instruct",
+    "exact_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95"
+  },
+  "retrieval": "question_stem_only_nested_bm25",
+  "requested_document_context_budgets_tokens": [0, 512, 1024, 2048, 4096, 8192, 16384],
+  "analysis_population": {
+    "stage_b_patients": 4,
+    "stage_b_questions": 40,
+    "stage_c_patients": 16,
+    "stage_c_questions": 160,
+    "total_patients": 20,
+    "total_selected_questions": 200,
+    "question_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "outputs": "already_generated_deterministic_only",
+    "preserve_stage_identities": true,
+    "pooled_20_patient_view": "explicitly_approved_exploratory_descriptive_only",
+    "pooled_is_not_confirmation_or_replication": true
+  },
+  "primary_transition": {
+    "from_requested_tokens": 4096,
+    "to_requested_tokens": 8192,
+    "primary_cases": "correct_at_4096_and_incorrect_or_invalid_at_8192"
+  },
+  "comparison_groups_4096_8192": [
+    "incorrect_or_invalid_at_4096_and_correct_at_8192",
+    "correct_at_both",
+    "incorrect_or_invalid_at_both"
+  ],
+  "patient_clustered": true,
+  "items_within_patient_not_independent": true,
+  "secondary_adjacent_nonzero_transitions": [
+    [512, 1024],
+    [1024, 2048],
+    [2048, 4096],
+    [4096, 8192],
+    [8192, 16384]
+  ],
+  "p0_kept_separate": true,
+  "p0_must_not_dominate": true,
+  "outcome_definitions": {
+    "correct_to_incorrect_flip": "correct(k)=true and correct(m)=false",
+    "incorrect_to_correct_flip": "correct(k)=false and correct(m)=true",
+    "stable_correct": "correct(k)=true and correct(m)=true",
+    "stable_incorrect": "correct(k)=false and correct(m)=false",
+    "valid_to_invalid": "valid(k)=true and valid(m)=false",
+    "invalid_to_valid": "valid(k)=false and valid(m)=true",
+    "other_parser_status_change": "parse_status differs and not covered above",
+    "parser": "frozen_fixed_a_e",
+    "no_manual_reinterpretation_without_amendment": true
+  },
+  "added_context_unit": "newly_appended_nested_document_token_interval_only",
+  "smaller_pack_is_exact_prefix": true,
+  "annotation_categories": [
+    "irrelevant",
+    "redundant",
+    "conflicting_facts",
+    "older_competing",
+    "ambiguous_multi_value",
+    "lexical_lure",
+    "many_notes",
+    "distant_spread",
+    "added_answer_relevant",
+    "added_partially_relevant",
+    "no_clear_explanation",
+    "position_or_attention"
+  ],
+  "categories_are_not_proven_causes": true,
+  "deployable_retrieval_signals": [
+    "bm25_score_and_score_drop",
+    "query_term_coverage",
+    "query_term_density",
+    "redundancy_or_similarity_to_selected_text",
+    "number_of_new_source_notes",
+    "unique_token_yield_after_overlap_removal",
+    "temporal_spread_when_dates_available",
+    "repeated_entities_numbers_medications_procedures",
+    "concentrated_versus_distributed_retrieval",
+    "marginal_information_per_extra_token",
+    "effective_document_context_length"
+  ],
+  "oracle_diagnostic_features": [
+    "gold_answer_location",
+    "added_interval_contains_gold_supporting_evidence",
+    "distance_between_gold_evidence_and_question",
+    "gold_answer_or_answer_option_overlap"
+  ],
+  "oracle_never_proposed_as_deployable": true,
+  "human_review": {
+    "reviewer": "Nirman",
+    "rubric_finalized_before_protected_open": true,
+    "agent_no_final_clinical_judgment": true,
+    "blind_model_answers_correctness_budgets_where_practical": true,
+    "uncertainty_option_required": true,
+    "no_raw_clinical_text_committed": true
+  },
+  "statistical_language": "exploratory_descriptive_only",
+  "forbidden_claim_language": [
+    "causation",
+    "statistical confirmation",
+    "clinical validity",
+    "superiority",
+    "generalization",
+    "proven",
+    "optimal",
+    "confirmatory"
+  ],
+  "future_retrieval_method": {
+    "implement_in_this_protocol": false,
+    "requires_separate_protocol": true,
+    "holdout_data_required": true,
+    "task_2_not_assumed_confirmation": true
+  },
+  "no_new_inference": true,
+  "no_open_longhealth_in_this_freeze": true
+}

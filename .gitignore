@@ -17,6 +17,9 @@ artifacts/feasibility/
 artifacts/stage_a/
 artifacts/stage_b/
 artifacts/stage_c/
+artifacts/performance_drop/
+artifacts/quality_aware_bm25/
+artifacts/rq3_model_scale/
 
 # OS
 .DS_Store

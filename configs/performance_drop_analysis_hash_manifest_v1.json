@@ -1,0 +1,15 @@
+{
+  "protocol_id": "performance_drop_analysis_protocol",
+  "protocol_version": "1.0",
+  "status": "frozen_pending_analysis_authorization",
+  "protocol_document_sha256": "6b49895e302feace547e03cc0d58d31d15a6befe858903bcb71090d45500c05b",
+  "protocol_configuration_sha256": "44faaf57ab1e82a7533b2e23d952838e5154488e689e62fa4a4c77296c16d59f",
+  "codebook_sha256": "8957f98eb6f9028237e995a8cc72f6d3676a8ca352a2b0c6ee8a74a3c132f00d",
+  "prompt_sha256": "d2ee84df07c02d0f3bf5cfed58ecb76ac9511add4f0eedd120bfa27022cd2ea3",
+  "parent_context_budget_sweep_v1_1": {
+    "protocol_document_sha256": "6d84af0a74f6ef8ddb54cfc1decb298a0ac5e0eba31a5f00d833e5fda799d78b",
+    "protocol_configuration_sha256": "200747750fbd12f86c570b581608aaa19f609c263603928e7f4f42dc36b1a0b8",
+    "prompt_sha256": "d2ee84df07c02d0f3bf5cfed58ecb76ac9511add4f0eedd120bfa27022cd2ea3",
+    "note": "parent hashes must remain unchanged"
+  }
+}

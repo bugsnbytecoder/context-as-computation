@@ -1,0 +1,14 @@
+{
+  "development_questions_authorized": false,
+  "external_inference": false,
+  "heldout_questions_authorized": false,
+  "model_generation_authorized": false,
+  "notes": "Development indices 0-9 may be opened for offline retrieval calibration. Held-out indices 10-19 stay closed until calibration freezes lambda.",
+  "open_task2": false,
+  "open_task3": false,
+  "protocol_id": "quality_aware_bm25_protocol",
+  "protocol_version": "1.0",
+  "selected_lambda": 0.2,
+  "status": "quality_aware_bm25_heldout_closed",
+  "tasks_2_3_authorized": false
+}

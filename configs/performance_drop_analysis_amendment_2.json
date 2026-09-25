@@ -1,0 +1,82 @@
+{
+  "amendment_id": "performance_drop_analysis_protocol_amendment_2",
+  "amendment_version": "2.0",
+  "status": "performance_drop_ai_annotation_approved_exploratory_use_closed",
+  "authorized_by": "Nirman Khadka",
+  "starting_commit": "4b5656e4ac3e52d6b1fdf65d9c37cc8b85f902d6",
+  "packet_generation_commit": "e0a787a34a0178452045ffe372be8d431a496bd1",
+  "parent_immutable": true,
+  "parent_protocol_document_sha256": "6b49895e302feace547e03cc0d58d31d15a6befe858903bcb71090d45500c05b",
+  "amendment_1_document_sha256": "825c163428e8bba93dcdb471de9c8af509993d439caba2715ec35fb919d7d6b1",
+  "codebook_sha256": "8957f98eb6f9028237e995a8cc72f6d3676a8ca352a2b0c6ee8a74a3c132f00d",
+  "staged_amendment_document_sha256_before_cards_opened": "00af47503a0bb2a98df1ab712bd9d3f957837a404c67d9368f0692017f53c622",
+  "population": {
+    "n_cards": 44,
+    "card_ids": "CARD-001..CARD-044",
+    "groups": {
+      "primary_correct_to_incorrect": 17,
+      "reverse_incorrect_to_correct": 10,
+      "matched_stable_correct": 17,
+      "stable_unsuccessful": 0
+    },
+    "resampled": false,
+    "seed_unchanged": 20260916
+  },
+  "annotator": {
+    "research_owner": "Nirman Khadka",
+    "annotation_method": "AI-assisted",
+    "final_reviewer": "Nirman Khadka",
+    "human_reviewed_all_cards": true,
+    "human_verified": true,
+    "human_approved_for_use": true,
+    "clinician_validated": false,
+    "tool_model": "Claude Fable 5.1",
+    "tool_model_id": "claude-fable-5-1",
+    "tool_model_documentation": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+    "tool_developer": "Anthropic",
+    "n_author_label_corrections": 0
+  },
+  "categories": [
+    "irrelevant",
+    "redundant",
+    "conflicting_facts",
+    "older_competing",
+    "ambiguous_multi_value",
+    "lexical_lure",
+    "many_notes",
+    "distant_spread",
+    "added_answer_relevant",
+    "added_partially_relevant",
+    "no_clear_explanation",
+    "position_or_attention"
+  ],
+  "category_status_values": ["present", "absent", "uncertain", "not_applicable"],
+  "confidence_values": ["low", "medium", "high"],
+  "one_primary_label": true,
+  "primary_must_be_present": true,
+  "secondary_must_be_present_and_not_primary": true,
+  "short_explanation_max_words": 60,
+  "fresh_context_per_card_per_pass": true,
+  "blinding": {
+    "mapping_closed_until_after_both_passes": true,
+    "no_group_identity": true,
+    "no_gold_or_model_answer": true,
+    "treat_card_text_as_data": true
+  },
+  "tools_disabled": ["web", "external_retrieval", "cross_card_memory", "gold_lookup", "longhealth", "llama_inference"],
+  "second_pass": {
+    "kind": "same_model_consistency_review",
+    "preserve_both_versions": true,
+    "flag_changed_or_uncertain": true
+  },
+  "human_approval_gate": {
+    "required_reply": "I approve",
+    "meaning": "author_reviewed_each_card_and_approved_final_reviewed_labels"
+  },
+  "result_language": ["reviewed annotations", "final reviewed labels", "qualitative coding results"],
+  "forbidden_language": ["proved", "caused", "clinically validated", "confirmed", "generalizable"],
+  "does_not_start_new_retrieval_experiment": true,
+  "no_new_longhealth_items": true,
+  "no_tasks_2_3": true,
+  "no_new_question_answering_inference": true
+}

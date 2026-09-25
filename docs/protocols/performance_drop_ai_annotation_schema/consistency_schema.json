@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "performance_drop_ai_annotation_second_pass",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["card_id", "pass", "annotation_source", "review_kind", "model_id", "prompt_hash", "codebook_hash", "annotation_timestamp", "agrees_with_first", "final_category_status", "final_primary_label", "final_secondary_labels", "final_uncertain", "final_confidence", "change_reason", "flag_for_nirman", "human_approved"],
+  "properties": {
+    "card_id": {"type": "string", "pattern": "^CARD-0(0[1-9]|[1-3][0-9]|4[0-4])$"},
+    "pass": {"const": "second"},
+    "annotation_source": {"const": "frontier_model"},
+    "review_kind": {"const": "same_model_consistency_review"},
+    "model_id": {"type": "string"},
+    "prompt_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "codebook_hash": {"const": "8957f98eb6f9028237e995a8cc72f6d3676a8ca352a2b0c6ee8a74a3c132f00d"},
+    "annotation_timestamp": {"type": "string"},
+    "agrees_with_first": {"type": "boolean"},
+    "final_category_status": {"type": "object"},
+    "final_primary_label": {"type": "string"},
+    "final_secondary_labels": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "final_uncertain": {"type": "boolean"},
+    "final_confidence": {"enum": ["low", "medium", "high"]},
+    "change_reason": {"type": "string", "maxLength": 400},
+    "flag_for_nirman": {"type": "boolean"},
+    "human_approved": {"const": false}
+  }
+}

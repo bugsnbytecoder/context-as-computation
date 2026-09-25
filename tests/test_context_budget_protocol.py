@@ -122,6 +122,17 @@ def test_protocol_files_validate_and_hashes_match():
     assert exe["stage_a_synthetic_authorized"] is False
     assert exe["stage_a_status"] == "validated"
     assert exe["tasks_2_3_authorized"] is False
+    assert exe["load_model"] is False
+    assert exe["performance_drop_analysis_authorized"] is False
+    assert exe["open_protected_stage_b_c_artifacts"] is False
+    assert exe["performance_drop_protocol_status"] in {
+        "frozen_pending_analysis_authorization",
+        "performance_drop_card_amendment_frozen_pending_bounded_card_generation_authorization",
+        "performance_drop_cards_generated_pending_nirman_review",
+        "performance_drop_human_annotation_authorized_pending_nirman",
+        "performance_drop_human_annotation_complete_pending_ingestion",
+        "performance_drop_ai_annotation_approved_exploratory_use_closed",
+    }
     hist = exe["stage_c_authorization_history"]
     assert hist["authorized_by"] == "Nirman Khadka"
     assert hist["authorization_scope"] == "stage_c_task1_remaining_160_only"

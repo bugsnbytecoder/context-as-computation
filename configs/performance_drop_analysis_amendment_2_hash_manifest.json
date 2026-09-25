@@ -1,0 +1,18 @@
+{
+  "amendment_1_document_sha256": "825c163428e8bba93dcdb471de9c8af509993d439caba2715ec35fb919d7d6b1",
+  "amendment_configuration_sha256": "af34803efe8cbafcb6828e0b946870098fe6cd1f277866aa2ce9405e09631585",
+  "amendment_document_sha256": "16a0cfe33041e1808e17fb17ec33e46a4a8e69121c7bc70e669b1207ae11ee0e",
+  "amendment_id": "performance_drop_analysis_protocol_amendment_2",
+  "amendment_version": "2.0",
+  "annotation_schema_sha256": "cf1287a367bebcb2bffbcd99fd97ea68c7777b60d4fc6c243d9c9807076f3fa7",
+  "codebook_sha256": "8957f98eb6f9028237e995a8cc72f6d3676a8ca352a2b0c6ee8a74a3c132f00d",
+  "consistency_schema_sha256": "c5f3326aabbf0730a7379aa5a484b8907a6d82820330222c9a57d241db924140",
+  "first_pass_prompt_sha256": "655c01efea33e82cdc878c8ed416bd5740b3dd29c68762887ed648aae4c66787",
+  "note": "Parent v1.0 and Amendment 1 hashes unchanged. Prompt templates match pre-card staged hashes. Amendment 2 document/config hashes include post-review provenance (research_owner Nirman Khadka; annotation_method AI-assisted; tool_model Claude Fable 5.1; tool_model_id claude-fable-5-1). Scientific population and categories unchanged.",
+  "parent_protocol_document_sha256": "6b49895e302feace547e03cc0d58d31d15a6befe858903bcb71090d45500c05b",
+  "second_pass_prompt_sha256": "15b264ec9a37f0722d51e47f78c1a85be4b443a5b278f48cbafc6488749daf0b",
+  "staged_amendment_document_sha256_before_cards_opened": "00af47503a0bb2a98df1ab712bd9d3f957837a404c67d9368f0692017f53c622",
+  "staged_first_pass_prompt_sha256": "655c01efea33e82cdc878c8ed416bd5740b3dd29c68762887ed648aae4c66787",
+  "staged_second_pass_prompt_sha256": "15b264ec9a37f0722d51e47f78c1a85be4b443a5b278f48cbafc6488749daf0b",
+  "status": "performance_drop_ai_annotation_approved_exploratory_use_closed"
+}

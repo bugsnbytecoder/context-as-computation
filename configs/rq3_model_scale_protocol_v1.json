@@ -1,0 +1,187 @@
+{
+  "confirmatory": false,
+  "context": {
+    "bm25_b": 0.75,
+    "bm25_k1": 1.5,
+    "chunk_overlap_tokens": 32,
+    "chunk_size_tokens": 256,
+    "primary_builder": "nested_bm25_v1",
+    "quality_penalties_applied": false,
+    "query": "question_stem_only",
+    "secondary_builder": "original_bm25_pack_ranked_mode_bm25"
+  },
+  "decoding": {
+    "failures_count_as_unsuccessful": true,
+    "greedy": true,
+    "max_tokens": 64,
+    "parser": "fixed_a_e",
+    "prompt_id": "llama32_3b_mcq_v1",
+    "sampling": false,
+    "temperature": 0,
+    "thinking_enabled": false
+  },
+  "external_inference": false,
+  "feasibility": {
+    "data": "invented_nonclinical_only",
+    "document_token_targets": [
+      8192,
+      16384
+    ],
+    "max_peak_metal_gb": 12.0,
+    "record_parser_validity": true,
+    "require_exact_prompt_token_match": true,
+    "require_valid_ae": false,
+    "stop_if_tokenizer_ids_or_chat_template_differ": true
+  },
+  "not_a_new_confirmation_set": true,
+  "not_clinically_validated": true,
+  "not_new_patient_generalization": true,
+  "peak_memory_stop_gb": 12.0,
+  "primary_population": {
+    "budgets": [
+      0,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "compare_with": "saved_stage_b_and_stage_c_llama32_3b_nested_bm25",
+    "label": "questions_0_9_already_used_in_the_context_budget_sweeps",
+    "maximum_available_label": 16384,
+    "n_items": 200,
+    "n_patients": 20,
+    "question_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "protocol_id": "rq3_model_scale_protocol",
+  "protocol_version": "1.0",
+  "quality_aware_reranker_rerun": false,
+  "questions_already_used": true,
+  "readers": {
+    "llama_3_2_1b": {
+      "approval_evidence": "Same-family RQ3 comparison requested by Nirman Khadka on 2026-09-24 using the already approved Llama 3.2 3B reader and the official 1B Instruct checkpoint.",
+      "approval_status": "approved",
+      "architecture": "LlamaForCausalLM",
+      "artifact_sha256": {
+        "chat_template.jinja": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+        "config.json": "44606383117cdb27a71cd6e47bd3c0c61dbe0aab2c42c7c9402d1cc7264f1160",
+        "generation_config.json": "88effbb63300dbbc7390143fbbdd9d9fa50587b37e8bfd16c8c90d4970a74a36",
+        "model.safetensors": "69dedb12a33e97738dc79622fb4bb79d55b5ea7557f9e2181b18c9791a84f877",
+        "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+        "tokenizer_config.json": "d847e242b593db5a7e1a6ae6cac7903c1a03adedad0a21b653796b23fb300458"
+      },
+      "community_conversion": false,
+      "country_or_jurisdiction": "United States",
+      "exact_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+      "license": "Llama 3.2 Community License",
+      "local_mlx_path_gitignored": "artifacts/models/meta-llama-Llama-3.2-1B-Instruct-mlx-4bit",
+      "max_position_embeddings": 131072,
+      "mlx_lm_version": "0.31.3",
+      "mlx_version": "0.32.2",
+      "model_developer": "Meta",
+      "official_model_repository": "meta-llama/Llama-3.2-1B-Instruct",
+      "parameter_count_rule": "sum of official unquantized safetensors tensor elements must be between 1000000000 and 1500000000; the MLX file is 4-bit packed and is not the parameter count",
+      "parent_organization": "Meta Platforms, Inc.",
+      "policy_review_date": "2026-09-24",
+      "quantization_bits": 4,
+      "quantization_group_size": 64,
+      "quantization_mode": "affine",
+      "quantization_source": "local_mlx_lm_convert_q_bits_4_q_group_size_64_q_mode_affine",
+      "vocab_size": 128256,
+      "weight_source": "official_128k_instruct_snapshot"
+    },
+    "llama_3_2_3b": {
+      "chat_template_sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "exact_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "local_mlx_path_gitignored": "artifacts/models/meta-llama-Llama-3.2-3B-Instruct-mlx-4bit",
+      "official_model_repository": "meta-llama/Llama-3.2-3B-Instruct",
+      "regenerate_valid_outputs": false,
+      "reuse_saved_outputs": true,
+      "tokenizer_json_sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+    }
+  },
+  "research_question": "Does model scale change how much retrieved context is useful, harmful, or computationally efficient?",
+  "secondary_population": {
+    "budgets": [
+      4096,
+      8192
+    ],
+    "compare_with": "saved_quality_aware_original_bm25_4096_and_8192",
+    "label": "previously_used_same_patient_questions_10_19_not_an_untouched_holdout",
+    "n_items": 200,
+    "n_patients": 20,
+    "question_indices": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "statistics": {
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 20260925,
+    "cluster_unit": "patient",
+    "difference_definition": "accuracy_1b_minus_accuracy_3b",
+    "do_not_select_a_best_budget_from_the_empirical_maximum": true,
+    "interval_label": "diagnostic_95",
+    "n_clusters_available": 20
+  },
+  "status": "frozen_before_1b_longhealth_execution",
+  "study_classification": "exploratory_model_scale_analysis_within_original_rq3",
+  "tasks_2_and_3": "unopened",
+  "timing_1b": {
+    "budgets": [
+      0,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "kv_cache_reuse": false,
+    "measured_repeats": 5,
+    "question_index": 0,
+    "reuse_accuracy_calls": false,
+    "warmups_discarded": 3
+  },
+  "timing_3b_reuse": {
+    "matching_budgets": [
+      0,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "question_index": 0,
+    "regenerate": false,
+    "sources": [
+      "artifacts/stage_b/context_budget_sweep_v1_1/protected/timing_rows.json",
+      "artifacts/stage_c/context_budget_sweep_v1_1/protected/timing_rows.json"
+    ]
+  },
+  "tokenizer_compatibility": {
+    "byte_difference_allowed_only_if_vocab_and_template_match": true,
+    "chat_template_sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+    "official_1b_tokenizer_json_sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+    "require_identical_chat_template_sha256": true,
+    "require_identical_vocab_token_ids": true,
+    "saved_3b_tokenizer_json_sha256": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  }
+}

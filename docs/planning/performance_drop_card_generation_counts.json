@@ -1,0 +1,16 @@
+{
+  "n_cards": 44,
+  "n_primary": 17,
+  "n_reverse": 10,
+  "n_matched_stable_correct": 17,
+  "n_stable_unsuccessful_cards": 0,
+  "n_same_patient_matches": 17,
+  "n_same_patient_fallbacks": 0,
+  "seed": 20260916,
+  "field_isolated_extraction": true,
+  "packet_format": "offline_html_plus_csv_form",
+  "human_review_started": false,
+  "labels_prefilled": false,
+  "model_loaded": false,
+  "inference_executed": false
+}

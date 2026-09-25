@@ -163,4 +163,6 @@ def test_frozen_stage_c_aggregates_unchanged():
     live = json.loads((ROOT / "configs/context_budget_sweep_execution.json").read_text())
     assert live["stage_c_authorized"] is False
     assert live["tasks_2_3_authorized"] is False
+    assert live["performance_drop_analysis_authorized"] is False
+    assert live["open_protected_stage_b_c_artifacts"] is False
     assert raw["zotero"]["live_api_synchronization"] == "pending_http_401"

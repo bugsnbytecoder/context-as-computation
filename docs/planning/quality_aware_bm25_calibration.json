@@ -1,0 +1,26 @@
+{
+  "median_retrieval_change": {
+    "0.10": 0.073083778966,
+    "0.20": 0.13832972583,
+    "0.30": 0.2,
+    "0.40": 0.243902439024,
+    "0.50": 0.268292682927
+  },
+  "n_items": 200,
+  "question_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "rule": "smallest lambda with median retrieval change in [0.10, 0.25]",
+  "selected_lambda": 0.2,
+  "uses_generation": false,
+  "uses_gold_or_correctness": false
+}

@@ -227,9 +227,26 @@ def _validate_stage_c_closed(exe: dict[str, Any]) -> None:
         "stage_b_longhealth_authorized",
         "tasks_2_3_authorized",
         "stage_a_synthetic_authorized",
+        "load_model",
+        "performance_drop_analysis_authorized",
+        "open_protected_stage_b_c_artifacts",
+        "extract_question_fields",
+        "performance_drop_human_review_authorized",
+        "performance_drop_card_generation_authorized",
     ):
         if exe.get(key) is not False:
             raise ContextBudgetProtocolError(f"{key} must be false after Stage C closeout")
+    pd_status = exe.get("performance_drop_protocol_status")
+    if pd_status not in {
+        "frozen_pending_analysis_authorization",
+        "performance_drop_computational_analysis_complete_pending_human_annotation",
+        "performance_drop_card_amendment_frozen_pending_bounded_card_generation_authorization",
+        "performance_drop_cards_generated_pending_nirman_review",
+        "performance_drop_human_annotation_authorized_pending_nirman",
+        "performance_drop_human_annotation_complete_pending_ingestion",
+        "performance_drop_ai_annotation_approved_exploratory_use_closed",
+    }:
+        raise ContextBudgetProtocolError("performance_drop_protocol_status is not a closed analysis state")
     hist = exe.get("stage_c_authorization_history")
     if not isinstance(hist, dict):
         raise ContextBudgetProtocolError("stage_c_authorization_history must be preserved")

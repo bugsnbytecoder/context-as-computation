@@ -1,0 +1,91 @@
+{
+  "protocol_id": "quality_aware_bm25_protocol",
+  "protocol_version": "1.0",
+  "status": "frozen_pending_calibration",
+  "authorized_by": "Nirman Khadka",
+  "professor_approval": "Yunhe Feng approved trying quality-aware reranking",
+  "starting_commit": "956a833",
+  "prior_qualitative_commit": "6603b93",
+  "experiment_claim": "unseen_question_evaluation_within_the_same_20_patients",
+  "not_new_patient_generalization": true,
+  "not_clinically_validated": true,
+  "reader": {
+    "repo": "meta-llama/Llama-3.2-3B-Instruct",
+    "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    "artifact": "existing_local_mlx_4bit",
+    "tokenizer_fingerprint": "45f96a949e567f1a",
+    "prompt_id": "llama32_3b_mcq_v1",
+    "greedy": true,
+    "temperature": 0,
+    "sampling": false,
+    "max_tokens": 64,
+    "thinking_enabled": false
+  },
+  "bm25": {
+    "query": "question_stem_only",
+    "k1": 1.5,
+    "b": 0.75,
+    "chunk_size_tokens": 256,
+    "chunk_overlap_tokens": 32,
+    "tie_break": ["-score", "repo_index", "chunk_index", "original_index"]
+  },
+  "population": {
+    "n_patients": 20,
+    "development_question_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "heldout_question_indices": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+    "development_n": 200,
+    "heldout_n": 200,
+    "same_task": "same_patient_mcq_on_benchmark_v5_questions_list",
+    "tasks_2_and_3": "separate_document_context_settings_not_opened"
+  },
+  "lambda_grid": [0.1, 0.2, 0.3, 0.4, 0.5],
+  "calibration": {
+    "uses_generation": false,
+    "uses_gold_or_correctness": false,
+    "population": "development_indices_0_9_only",
+    "budget_tokens": 8192,
+    "mode": "combined",
+    "change_metric": "max(jaccard_membership_distance, pairwise_order_distance)",
+    "accept_low": 0.1,
+    "accept_high": 0.25,
+    "selection": "smallest_lambda_inside_the_closed_interval"
+  },
+  "conditions": [
+    {"id": "bm25_4096", "mode": "bm25", "requested_tokens": 4096},
+    {"id": "bm25_8192", "mode": "bm25", "requested_tokens": 8192},
+    {"id": "lure_8192", "mode": "lure", "requested_tokens": 8192},
+    {"id": "competing_8192", "mode": "competing", "requested_tokens": 8192},
+    {"id": "dispersion_8192", "mode": "dispersion", "requested_tokens": 8192},
+    {"id": "combined_8192", "mode": "combined", "requested_tokens": 8192}
+  ],
+  "primary_comparison": "combined_8192_minus_bm25_8192",
+  "statistics": {
+    "cluster_unit": "patient",
+    "bootstrap_seed": 20260922,
+    "bootstrap_repetitions": 10000,
+    "interval": "percentile_95",
+    "holm_family": ["lure_8192", "competing_8192", "dispersion_8192"],
+    "invalid_or_technical_counts_as_unsuccessful": true
+  },
+  "timing": {
+    "question_index": 10,
+    "conditions": ["bm25_4096", "bm25_8192", "combined_8192"],
+    "warmups_discarded": 3,
+    "measured_repeats": 5,
+    "kv_cache_reuse": false
+  },
+  "features": {
+    "high_option": 0.5,
+    "weak_stem": 0.25,
+    "weak_context": 0.25,
+    "context_top_m": 5,
+    "concept_min_len": 4,
+    "value_window_tokens": 8,
+    "spread_cap": 5,
+    "score": "normalized_bm25 + coverage_reward - lambda * active_penalties",
+    "quality_tie_break": ["-quality_score", "bm25_rank", "repo_index", "chunk_index", "original_index"]
+  },
+  "no_padding": true,
+  "no_external_inference": true,
+  "tasks_2_3_authorized": false
+}

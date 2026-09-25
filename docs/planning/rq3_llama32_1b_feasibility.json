@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "document_tokens": 8199,
+      "end_to_end_s": 7.71285408300173,
+      "error": null,
+      "no_silent_truncation_verified": true,
+      "parsed_letter": null,
+      "peak_metal_gb": 1.4483242630958557,
+      "prompt_tokens": 8373,
+      "prompt_tokens_reported": 8373,
+      "synthetic_output_preview": "The correct answer is X: blue.",
+      "target_tokens": 8192,
+      "valid_ae": false
+    },
+    {
+      "document_tokens": 16391,
+      "end_to_end_s": 19.47226079199754,
+      "error": null,
+      "no_silent_truncation_verified": true,
+      "parsed_letter": null,
+      "peak_metal_gb": 1.6671047806739807,
+      "prompt_tokens": 16565,
+      "prompt_tokens_reported": 16565,
+      "synthetic_output_preview": "The correct answer is X: <option text>",
+      "target_tokens": 16384,
+      "valid_ae": false
+    }
+  ],
+  "data": "invented_nonclinical_only",
+  "longhealth_opened": false,
+  "mlx_lm_version": "0.31.3",
+  "mlx_version": "0.32.2",
+  "parameter_count": 1235814400,
+  "tokenizer": {
+    "chat_template_sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+    "max_position_embeddings": 131072,
+    "vocab_equal": true,
+    "vocab_size": 128256
+  }
+}

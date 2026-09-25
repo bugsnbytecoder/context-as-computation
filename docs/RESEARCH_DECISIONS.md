@@ -2,6 +2,38 @@
 
 Canonical live copy is also Zotero note `29656DCP`. Do not store secrets here.
 
+## 2026-09-25 — RQ3 same-family scale comparison closed
+
+Exploratory only, not confirmatory. Official Llama 3.2 1B Instruct `9213176726f574b556790deb65791e0c5aa438b6` (1,235,814,400 parameters), local MLX 4-bit affine group 64, compared with saved Llama 3.2 3B Instruct `0cb88a4f764b7a12671c53f0838cd831a0843b95`. Tokenizer vocab IDs and chat template matched. Questions 0–9 and 10–19 were already used. On questions 0–9 the 1B descriptive peak is 1024 tokens (0.405) and accuracy then falls to 0.280 at maximum available context. The saved 3B curve stays near 0.70–0.73 after 1024 tokens, with a descriptive peak at 4096 (0.730). The 1B model does not benefit from more context than the 3B model. Gain from 512 to maximum available, 1B minus 3B: −0.145 (diagnostic 95% interval −0.245 to −0.040). Technical failures: 0. Quality-aware reranker was not rerun. Tasks 2 and 3 were not opened. No cloud inference. Status `rq3_model_scale_closed`. Aggregates: `docs/planning/rq3_model_scale_sanitized_aggregates.json`.
+
+## 2026-09-25 — Quality-aware BM25 4K-versus-8K correction
+
+Saved held-out predictions only. Original BM25 8192 minus 4096: −0.015 (95% interval −0.06 to 0.025, p = 0.6136, seed `20260922`, 10,000 repetitions). Correct→incorrect 15, incorrect→correct 12. The combined reranker contrast remains −0.005 and is not a success. Status `quality_aware_bm25_heldout_closed`.
+
+## 2026-09-21 — 44-card qualitative coding complete
+
+Initial annotations were produced using a frontier model and individually reviewed and approved by the author. 44/44 final reviewed labels. Status `performance_drop_ai_annotation_approved_exploratory_use_closed`. Counts: `docs/planning/performance_drop_ai_annotation_sanitized_aggregates.json`. Method: Amendment 2. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-16 — Local interactive blinded annotation interface
+
+Human-review authorization by Nirman Khadka for the 44-card blinded packet only. A local `127.0.0.1` interface displays cards and autosaves Nirman’s selections; it does not generate or prefill labels. Ingestion remains unauthorized. Development used synthetic fixtures only; the real packet was not opened by the agent. Accidental blinded HTML upload recorded as a deviation: no hidden identity file, group identities, model answers, gold answers, or completed labels were uploaded; ChatGPT did not provide labels; Nirman remains blinded. Status `performance_drop_human_annotation_authorized_pending_nirman`. Live Zotero API not retried (HTTP 401). Launch: `python scripts/run_performance_drop_review.py`.
+
+## 2026-09-16 — Bounded performance-drop 44-card packet generation
+
+Single-use authorization by Nirman Khadka. Generated a gitignored blinded 44-card HTML packet plus blank CSV form and a separate mapping file. Census: 17 primary 4096→8192 correct→incorrect, 10 reverse flips, 17 same-patient stable-correct matches (0 fallbacks), 0 stable-unsuccessful cards. Seed `20260916`. Field-isolated extraction of six question fields succeeded. No annotation, no prefilled labels, no model, no inference. Authorization consumed. Status `performance_drop_cards_generated_pending_nirman_review`. Live Zotero API not retried (HTTP 401). Counts: `docs/planning/performance_drop_card_generation_counts.json`.
+
+## 2026-09-16 — Performance-drop evidence-card sampling amendment 1
+
+Planning only. Parent protocol v1.0 hashes unchanged. First packet frozen at 44 cards: 17 primary 4096→8192 correct→incorrect (census), 10 reverse flips (census), 17 one-to-one matched stable-correct controls without replacement (same stage, same patient when available, then `n_supporting_documents`, tertiles, seed `20260916`). Stable-unsuccessful cases not carded. Clustered flip-rate intervals will not be added. Question-field extraction not authorized. No protected cards created. Status `performance_drop_card_amendment_frozen_pending_bounded_card_generation_authorization`. Live Zotero API not retried (HTTP 401). Doc: `docs/protocols/PERFORMANCE_DROP_ANALYSIS_PROTOCOL_AMENDMENT_1.md`.
+
+## 2026-09-16 — Existing-run performance-drop diagnostic analysis (computational)
+
+Single-use authorization by Nirman Khadka. Existing Stage B/C artifacts only. 200 selected questions / 20 patients. Primary 4096→8192 correct→incorrect: Stage B 3/40, Stage C 14/160, pooled exploratory 17/200. Prefix nesting held. P_0 separate. BM25 scores, query-term features, and gold-span oracle features unavailable in saved artifacts (LongHealth not opened). Blinded evidence-card content withheld: protocol v1.0 does not specify card selection or comparison sampling. Authorization consumed and closed. Status `performance_drop_computational_analysis_complete_pending_human_annotation`. No inference. No Tasks 2/3. Live Zotero API not retried (HTTP 401). Aggregates: `docs/planning/performance_drop_sanitized_aggregates.json`.
+
+## 2026-09-16 — Professor-directed performance-drop analysis protocol freeze v1
+
+Planning only. Frozen analysis protocol for why some answers changed from correct to incorrect when more nested BM25 same-patient context was added. Population: existing 200 selected questions / 20 patients from a custom nested-BM25 context-budget experiment based on LongHealth’s same-patient Task 1 setting (question indices 0–9). Not the complete official LongHealth Task 1 benchmark. Stage B and Stage C identities preserved; pooled 20-patient view explicitly approved as exploratory/descriptive only. Primary transition 4096→8192. Added-context unit is the newly appended nested prefix interval. Annotation codebook and deployable vs oracle features frozen. Human review by Nirman after a later written authorization. Status `frozen_pending_analysis_authorization`. All analysis and inference flags false. Parent protocol v1.1 hashes unchanged. No analysis run. No LongHealth, model, or Tasks 2/3 access. Live Zotero API not retried (HTTP 401 administrative). Docs: `docs/protocols/PERFORMANCE_DROP_ANALYSIS_PROTOCOL_v1.md`.
+
 ## 2026-09-16 — Stage C Task-1 remaining-160 expanded-patient nested-BM25 sweep
 
 Stage C only, protocol v1.1, professor direction to test more patients first. Local Llama 3.2 3B Instruct MLX 4-bit. 160 Task-1 remaining items, 16 reserved patients; Stage B patients excluded. 1,120 unique accuracy + 896 timing calls; 0 technical failures. P_0 5.0%; 512 63.125%; 1024 68.75%; 2048 70.625%; 4096 70.625%; 8192 67.5%; requested 16384 / max-available 70.625%. No tested budget met the frozen 16K-equivalence criterion. No plateau was identified under the frozen protocol definition. −10 pp sensitivity (separate): 1024. Harm threshold not met. Exploratory empirical best (tie-break): 2048. Pooled 200-item analysis not performed (not in frozen protocol). Live Stage C authorization consumed and closed. Tasks 2/3 remain unauthorized. Log: `docs/planning/STAGE_C_EXPANDED_PATIENT_SWEEP.md`. Aggregates: `docs/planning/stage_c_sanitized_aggregates.json`. Zotero `M233537V` (local note updated; live API pending HTTP 401).

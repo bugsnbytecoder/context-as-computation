@@ -1,0 +1,25 @@
+{
+  "conditions": {
+    "bm25_4096": {
+      "max_peak_memory_gb": 2.640393305569887,
+      "mean_model_s": 22.25853485661063,
+      "mean_retrieval_s": 0.188851522579954,
+      "n": 100
+    },
+    "bm25_8192": {
+      "max_peak_memory_gb": 3.0583620592951775,
+      "mean_model_s": 47.903818803320526,
+      "mean_retrieval_s": 0.3034440308292392,
+      "n": 100
+    },
+    "combined_8192": {
+      "max_peak_memory_gb": 3.0583620592951775,
+      "mean_model_s": 46.66838788414966,
+      "mean_retrieval_s": 0.27588926538019903,
+      "n": 100
+    }
+  },
+  "measured_repeats": 5,
+  "question_index": 10,
+  "warmups_discarded": 3
+}

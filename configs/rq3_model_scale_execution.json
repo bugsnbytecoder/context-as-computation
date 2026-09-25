@@ -1,0 +1,14 @@
+{
+  "development_questions_authorized": false,
+  "external_inference": false,
+  "heldout_questions_authorized": false,
+  "model_generation_authorized": false,
+  "notes": "Exploratory RQ3 same-family scale comparison. Questions 0-19 were already used. Not confirmatory. Tasks 2 and 3 stay closed.",
+  "open_task2": false,
+  "open_task3": false,
+  "protocol_id": "rq3_model_scale_protocol",
+  "protocol_version": "1.0",
+  "scientific_execution_authorized": false,
+  "status": "rq3_model_scale_closed",
+  "tasks_2_3_authorized": false
+}

@@ -30,6 +30,13 @@
   "construct_real_question_contexts": false,
   "groq_approved": false,
   "tasks_2_3_authorized": false,
+  "load_model": false,
+  "performance_drop_protocol_status": "performance_drop_ai_annotation_approved_exploratory_use_closed",
+  "performance_drop_analysis_authorized": false,
+  "performance_drop_human_review_authorized": false,
+  "open_protected_stage_b_c_artifacts": false,
+  "extract_question_fields": false,
+  "performance_drop_card_generation_authorized": false,
   "stage_b_authorization_history": {
     "authorized_by": "Nirman Khadka",
     "authorization_scope": "stage_b_task1_development_40_only",
