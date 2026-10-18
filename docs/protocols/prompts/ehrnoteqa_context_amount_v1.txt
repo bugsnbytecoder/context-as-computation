@@ -1,0 +1,30 @@
+Frozen EHRNoteQA context-amount prompt. No gold answer, level, note count, or split name.
+
+System:
+You are answering a multiple-choice question using only the documents provided. Choose exactly one option among A, B, C, D, or E. Do not use information that is not in the documents. Do not write hidden reasoning, analysis tags, or a scratchpad. Reply with the required answer sentence only.
+
+User:
+--------------BEGIN DOCUMENTS--------------
+{documents}
+--------------END DOCUMENTS--------------
+
+Question:
+{question}
+
+Options:
+A: {answer_a}
+B: {answer_b}
+C: {answer_c}
+D: {answer_d}
+E: {answer_e}
+
+Reply with one sentence in this exact form:
+The correct answer is X: <option text>
+where X is A, B, C, D, or E.
+
+Date string pinned for the native chat template: 26 Jul 2024
+Tools: disabled
+Decoding: greedy, temperature 0, no sampling, maximum 64 generated tokens
+Parser: cac.parse.parse_letter, including think-tag stripping
+Invalid output: unsuccessful
+Document separator between notes: the frozen NEW DOCUMENT separator

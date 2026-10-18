@@ -1,0 +1,12 @@
+{
+  "candidate_evidence_sufficient": ["yes", "no", "uncertain"],
+  "gold_answer_supported": ["yes", "no", "uncertain"],
+  "evidence_complete": ["complete", "partially_complete", "incomplete", "uncertain"],
+  "requires_outside_clinical_knowledge": ["yes", "no", "uncertain"],
+  "requires_temporal_ordering": ["yes", "no", "uncertain"],
+  "contains_competing_or_conflicting_information": ["yes", "no", "uncertain"],
+  "span_boundary_quality": ["good", "usable_but_imperfect", "poor", "uncertain"],
+  "evidence_structure": ["concentrated", "distributed", "uncertain"],
+  "confidence": ["high", "medium", "low"],
+  "rationale": "protected text, not committed"
+}

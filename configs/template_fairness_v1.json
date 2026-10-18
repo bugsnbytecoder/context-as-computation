@@ -1,0 +1,13 @@
+{
+  "amendment_id": "template_fairness_v1",
+  "decision": "native_template_fairness_frozen",
+  "frozen_date_string": "26 Jul 2024",
+  "tools": null,
+  "builtin_tools": null,
+  "add_generation_prompt": true,
+  "temperature": 0,
+  "sampling": false,
+  "max_new_tokens": 64,
+  "scientific_execution_authorized": false,
+  "inference_authorized": false
+}

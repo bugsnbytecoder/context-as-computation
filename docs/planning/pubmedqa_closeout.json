@@ -1,0 +1,20 @@
+{
+  "status": "pubmedqa_matched_control_feasibility_failed_execution_closed",
+  "date": "2026-10-03",
+  "starting_commit": "5911c0c1743f4ec3c0da1c236bbe4aa5005333f7",
+  "protocol_sha256": "69b417b529fab5cacac745e3b2d6a193f697d5b817ad53d96a5bb56e54c1cf03",
+  "amendment1_sha256": "33d342895815d02ab8a6fcab4dcba747b40fc0d08bfd95150a1558fe945df7c4",
+  "amendment2_sha256": "8abd2fc9ed902274e90b6db026ac29bc323291082abf8d19a52ce5d7e78430bc",
+  "frozen_config_sha256": "2b676304ae5e63def1cea3adb1069c838018d4dc1e93027dcf7a7ef0999c923e",
+  "tier_a_minimum": 250,
+  "tier_a_count": 66,
+  "tier_b_count": 0,
+  "tier_c_count": 335,
+  "attempted_candidates": 401,
+  "prior_excluded": 99,
+  "inference_performed": false,
+  "confirmation_opened_for_closeout": false,
+  "weights_loaded": false,
+  "counts_as_completed_model_evaluation": false,
+  "interpretation": "feasibility and design failure under the frozen construction rules; not evidence that contradiction has no effect"
+}

@@ -1,0 +1,101 @@
+{
+  "canonical_sha256": "5b24007453bb8dd7dc33fa79d8afc02569da701dc7dd82d26a4bfc2868049f9f",
+  "frozen_date_string": "26 Jul 2024",
+  "tools_passed": false,
+  "decoding": {
+    "temperature": 0,
+    "sampling": false,
+    "max_new_tokens": 64
+  },
+  "decision": "native_template_fairness_frozen",
+  "models": {
+    "llama32_1b": {
+      "rendered_prompt_sha256": "9fe3672e4b4c9e4e94d885c6a4c8def536d57aae88e3c6a3797e6b67b1437903",
+      "template_sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "total_prompt_tokens": 194,
+      "document_tokens": 12,
+      "overhead_tokens": 182,
+      "bos_token_id": 128000,
+      "eos_token_id": 128009,
+      "eot_present": true,
+      "header_structure": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "generation_marker_present": true,
+      "document_once": true,
+      "question_once": true,
+      "choices_once": true,
+      "user_instruction_once": true,
+      "document_token_ids_unchanged": false,
+      "cutting_knowledge_date_count": 1,
+      "frozen_today_date_count": 1,
+      "changing_date_injected": false,
+      "tool_text_injected": false,
+      "environment_injected": false,
+      "model_name_injected": false,
+      "dataset_name_injected": false
+    },
+    "llama32_3b": {
+      "rendered_prompt_sha256": "9fe3672e4b4c9e4e94d885c6a4c8def536d57aae88e3c6a3797e6b67b1437903",
+      "template_sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+      "total_prompt_tokens": 194,
+      "document_tokens": 12,
+      "overhead_tokens": 182,
+      "bos_token_id": 128000,
+      "eos_token_id": 128009,
+      "eot_present": true,
+      "header_structure": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "generation_marker_present": true,
+      "document_once": true,
+      "question_once": true,
+      "choices_once": true,
+      "user_instruction_once": true,
+      "document_token_ids_unchanged": false,
+      "cutting_knowledge_date_count": 1,
+      "frozen_today_date_count": 1,
+      "changing_date_injected": false,
+      "tool_text_injected": false,
+      "environment_injected": false,
+      "model_name_injected": false,
+      "dataset_name_injected": false
+    },
+    "llama31_8b": {
+      "rendered_prompt_sha256": "9fe3672e4b4c9e4e94d885c6a4c8def536d57aae88e3c6a3797e6b67b1437903",
+      "template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+      "total_prompt_tokens": 194,
+      "document_tokens": 12,
+      "overhead_tokens": 182,
+      "bos_token_id": 128000,
+      "eos_token_id": 128009,
+      "eot_present": true,
+      "header_structure": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "generation_marker_present": true,
+      "document_once": true,
+      "question_once": true,
+      "choices_once": true,
+      "user_instruction_once": true,
+      "document_token_ids_unchanged": false,
+      "cutting_knowledge_date_count": 1,
+      "frozen_today_date_count": 1,
+      "changing_date_injected": false,
+      "tool_text_injected": false,
+      "environment_injected": false,
+      "model_name_injected": false,
+      "dataset_name_injected": false
+    }
+  },
+  "document_token_ids_equal": true,
+  "parent_protocol_sha256": "60a4de3bd17eb4aa5e14c2eee2046b8854d7d1fa175ef6bf1e5cf60a845eddf2",
+  "parent_config_sha256": "73fcad33a176a16c14182097ef42c6e6ee1e2b95f837a6061524c88b6bf59ca0",
+  "rule": "Each model uses its official native chat template. The semantic message content stays identical across models. Tools, a changing date, environment metadata, and optional features stay off. Document-context token IDs stay identical when the tokenizers allow it. Wrapper tokens may differ. A frozen date string of 26 Jul 2024 disables the template's changing date."
+}

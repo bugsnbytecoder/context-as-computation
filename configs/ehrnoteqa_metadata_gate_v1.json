@@ -1,0 +1,19 @@
+{
+  "protocol_id": "ehrnoteqa_metadata_gate_v1",
+  "status": "synthetic_readiness_only_real_data_closed",
+  "dataset_versions": {
+    "ehrnoteqa": "1.0.1",
+    "mimic_iv_note": "2.2"
+  },
+  "authorized_credentialed_data_access": false,
+  "ehrnoteqa_metadata_inspection": false,
+  "mimic_iv_note_linkage_inspection": false,
+  "local_only_processing": false,
+  "synthetic_fixture_execution": true,
+  "external_network_authorized": false,
+  "cloud_inference_authorized": false,
+  "model_inference_authorized": false,
+  "context_pack_construction_authorized": false,
+  "budget_freeze_authorized": false,
+  "real_data_paths": null
+}

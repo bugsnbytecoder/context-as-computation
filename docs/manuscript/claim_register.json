@@ -1,0 +1,158 @@
+{
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "On the Stage C LongHealth run, adding documents raised Llama 3.2 3B accuracy from 5.0% at zero documents to 63.125% at 512 tokens.",
+      "artifact": "docs/planning/stage_c_sanitized_aggregates.json",
+      "population": "160 Task 1 items, 16 patients",
+      "model": "Llama 3.2 3B",
+      "status": "descriptive",
+      "permitted_wording": "Accuracy rose sharply after evidence was added in this exploratory run.",
+      "prohibited_wording": "More context is always helpful.",
+      "limitation": "Sixteen patient clusters. Exploratory, not confirmatory."
+    },
+    {
+      "id": "C02",
+      "claim": "Stage C accuracy was 70.625% at 2,048 tokens, 70.625% at 4,096 tokens, 67.5% at 8,192 tokens, and 70.625% at the requested maximum condition.",
+      "artifact": "docs/planning/stage_c_sanitized_aggregates.json",
+      "population": "160 Task 1 items, 16 patients",
+      "model": "Llama 3.2 3B",
+      "status": "descriptive",
+      "permitted_wording": "Accuracy did not rise at every longer budget. The 8,192-token point estimate was lower.",
+      "prohibited_wording": "4K is universally optimal. More context is always harmful.",
+      "limitation": "No budget met the frozen −5 percentage-point 16K-equivalence rule. No plateau or harm signal was established."
+    },
+    {
+      "id": "C03",
+      "claim": "The requested 16,384-token condition had a mean of 11,346.5875 effective document tokens and a maximum of 12,642.",
+      "artifact": "docs/planning/stage_c_sanitized_aggregates.json",
+      "population": "160 Task 1 items, 16 patients",
+      "model": "Llama 3.2 3B",
+      "status": "supported",
+      "permitted_wording": "The maximum-context label was the longest available nested pack, not 16,384 unique document tokens.",
+      "prohibited_wording": "The model received 16,384 document tokens.",
+      "limitation": "Effective length varies by record."
+    },
+    {
+      "id": "C04",
+      "claim": "From 4,096 to 8,192 tokens on the pooled 200-item view, 17 answers moved from correct to incorrect and 10 moved the other way.",
+      "artifact": "docs/planning/performance_drop_sanitized_aggregates.json",
+      "population": "Questions 0–9, 200 items, 20 patients",
+      "model": "Llama 3.2 3B",
+      "status": "exploratory",
+      "permitted_wording": "The coding suggested hypotheses and did not establish causes.",
+      "prohibited_wording": "Irrelevant text caused the accuracy drop.",
+      "limitation": "Irrelevant material was also common in stable-correct cards."
+    },
+    {
+      "id": "C05",
+      "claim": "Combined quality-aware BM25 at 8,192 tokens minus original BM25 at 8,192 tokens was −0.5 percentage points, and the interval included zero.",
+      "artifact": "docs/planning/quality_aware_bm25_sanitized_aggregates.json",
+      "population": "Questions 10–19, 200 items, 20 patients",
+      "model": "Llama 3.2 3B",
+      "status": "contradicted",
+      "permitted_wording": "The tested selector did not improve on original BM25.",
+      "prohibited_wording": "The selector improves performance. All selectors fail.",
+      "limitation": "One handcrafted penalty family. Same patients as earlier runs."
+    },
+    {
+      "id": "C06",
+      "claim": "On reused questions 0–9, the 1B descriptive peak was 40.5% at 1,024 tokens and the 3B descriptive peak was 73.0% at 4,096 tokens.",
+      "artifact": "docs/planning/rq3_model_scale_sanitized_aggregates.json",
+      "population": "Questions 0–9, 200 items, 20 patients",
+      "model": "Llama 3.2 1B and 3B",
+      "status": "exploratory",
+      "permitted_wording": "The 1B model was less accurate once documents were present.",
+      "prohibited_wording": "Small models match larger models. Context substitutes for scale.",
+      "limitation": "The 3B model is not a substantially large model. The questions were already scored."
+    },
+    {
+      "id": "C07",
+      "claim": "In the fictional benchmark, contradiction reduced 3B accuracy by 20 percentage points and 8B accuracy by 48.3 percentage points.",
+      "artifact": "docs/planning/synthetic_mechanism_results.json",
+      "population": "60 fictional items",
+      "model": "Llama 3.2 3B and Llama 3.1 8B",
+      "status": "supported",
+      "permitted_wording": "Contradiction met the frozen support rule in this synthetic benchmark.",
+      "prohibited_wording": "Contradiction is proven to cause clinical failure.",
+      "limitation": "Fictional items. Not a clinical mechanism."
+    },
+    {
+      "id": "C08",
+      "claim": "In the fictional benchmark, staleness reduced 3B accuracy by 80 percentage points and 8B accuracy by 35 percentage points on 20 temporal items.",
+      "artifact": "docs/planning/synthetic_mechanism_results.json",
+      "population": "20 fictional temporal items",
+      "model": "Llama 3.2 3B and Llama 3.1 8B",
+      "status": "supported",
+      "permitted_wording": "Staleness met the frozen support rule for 3B and 8B in this synthetic benchmark.",
+      "prohibited_wording": "Staleness is proven in clinical notes.",
+      "limitation": "The 1B model showed no flips. Low 1B accuracy is not robustness."
+    },
+    {
+      "id": "C09",
+      "claim": "The PubMedQA matched-control gate produced 66 Tier A pairs against a frozen minimum of 250, and no inference was run.",
+      "artifact": "docs/planning/pubmedqa_closeout.json",
+      "population": "401 development candidates; confirmation split unopened",
+      "model": "none",
+      "status": "blocked",
+      "permitted_wording": "PubMedQA is a reviewed secondary dataset and a feasibility failure for this design.",
+      "prohibited_wording": "PubMedQA is a completed cross-dataset evaluation.",
+      "limitation": "No accuracy conclusion exists."
+    },
+    {
+      "id": "C10",
+      "claim": "The EHRNoteQA metadata gate passed on 962 questions and 1,659 linked discharge notes. That gate did not run a model.",
+      "artifact": "docs/planning/ehrnoteqa_metadata_gate_real_aggregates.json",
+      "population": "962 EHRNoteQA v1.0.1 items linked to MIMIC-IV-Note v2.2 discharge summaries",
+      "model": "none",
+      "status": "supported",
+      "permitted_wording": "Metadata and linkage passed. Measured packs do not reach 8,192 tokens.",
+      "prohibited_wording": "EHRNoteQA accuracy results are available.",
+      "limitation": "The gate itself did not score answers. Confirmation accuracy is claim C12, not this metadata claim."
+    },
+    {
+      "id": "C11",
+      "claim": "On the 192-patient EHRNoteQA development set, full context was more accurate than the 2,048-token prefix for changed-context items. The 3B difference was 15.6 percentage points and the 8B difference was 19.3 percentage points.",
+      "artifact": "docs/planning/ehrnoteqa_stage_e1_aggregates.json",
+      "population": "192 development patients; 135 items with full length above 2,048 tokens",
+      "model": "Llama 3.2 3B and Llama 3.1 8B",
+      "status": "descriptive",
+      "permitted_wording": "In this development run, accuracy rose as more of the discharge summary was supplied.",
+      "prohibited_wording": "This confirms a long-context benefit. The result generalizes across datasets.",
+      "limitation": "Development evidence only. The confirmation result is recorded separately."
+    },
+    {
+      "id": "C12",
+      "claim": "On 547 EHRNoteQA confirmation items longer than 2,048 tokens, full context minus 2,048 tokens was +11.3 points for the 3B model and +9.1 points for the 8B model. Both Holm-corrected intervals lie above zero.",
+      "artifact": "docs/planning/ehrnoteqa_stage_e2_aggregates.json",
+      "population": "770 confirmation patients; 547 changed-context items",
+      "model": "Llama 3.2 3B and Llama 3.1 8B",
+      "status": "confirmed_within_ehrnoteqa",
+      "permitted_wording": "Inside this confirmation set, more discharge-summary context improved 3B and 8B accuracy by more than 5 points.",
+      "prohibited_wording": "This is clinical validation. The result generalizes across datasets.",
+      "limitation": "One dataset. The 1B effect was near zero. The saved LongHealth 3B point difference was zero, so the same pattern did not appear in both datasets."
+    },
+    {
+      "id": "C13",
+      "claim": "A post-hoc rule that keeps 2,048 tokens for Level 1 and the full record for Level 2 stayed within about one point of always-full accuracy for 3B and 8B, and saved 1.9% of document tokens.",
+      "artifact": "docs/planning/cross_dataset_synthesis_v1.json",
+      "population": "770 EHRNoteQA confirmation items, existing outputs only",
+      "model": "Llama 3.2 1B, Llama 3.2 3B, and Llama 3.1 8B",
+      "status": "exploratory",
+      "permitted_wording": "On these saved answers, the level rule captured most of the 3B and 8B gain over a fixed 2,048-token prefix and saved little compute.",
+      "prohibited_wording": "This confirms an adaptive policy. The rule is ready for deployment.",
+      "limitation": "The rule was chosen after seeing Stage E2. It is not an optimized selector."
+    },
+    {
+      "id": "C14",
+      "claim": "LongHealth Stage C 3B accuracy was 70.625% at both 2,048 tokens and the requested maximum. EHRNoteQA confirmation showed a positive full-context effect for 3B and 8B. The datasets were not pooled.",
+      "artifact": "docs/planning/cross_dataset_synthesis_v1.json",
+      "population": "LongHealth Stage C, 160 items; EHRNoteQA confirmation, 547 changed-context items",
+      "model": "Llama 3.2 3B on both; Llama 3.1 8B on EHRNoteQA only",
+      "status": "different_across_datasets",
+      "permitted_wording": "The appropriate amount of context differed between these two tasks. Structural differences are interpretations, not proven causes.",
+      "prohibited_wording": "The result generalizes across datasets. The dataset difference has a proven cause.",
+      "limitation": "Different questions, evidence sources, lengths, and retrieval designs. No shared causal experiment."
+    }
+  ]
+}

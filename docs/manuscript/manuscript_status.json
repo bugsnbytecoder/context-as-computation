@@ -1,0 +1,19 @@
+{
+  "status": "internal_evidence_synthesis_draft",
+  "date": "2026-10-04",
+  "submission_ready": false,
+  "authorship_finalized": false,
+  "venue_finalized": false,
+  "central_hypothesis": "not_supported",
+  "new_inference_authorized": false,
+  "datasets_opened_for_this_package": false,
+  "ehrnoteqa_metadata_gate": "pass_2026-10-15_inference_not_run",
+  "ehrnoteqa_context_protocol": "ehrnoteqa_stage_e2_complete_execution_closed",
+  "ehrnoteqa_stage_e1": "completed_pending_human_review",
+  "ehrnoteqa_stage_e2": "completed_pending_human_review",
+  "cross_dataset_synthesis": "existing_results_only_2026-10-18",
+  "recommended_next_focus": "manuscript_completion",
+  "models_loaded_for_this_package": false,
+  "latex_compiler": "unavailable",
+  "latex_structure_checked": true
+}

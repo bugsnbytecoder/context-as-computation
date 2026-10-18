@@ -1,0 +1,65 @@
+{
+  "date": "2026-09-27",
+  "execution_authorized": false,
+  "stages": [
+    {
+      "id": "stage_1_access_and_feasibility",
+      "clinical_inference": false,
+      "ehrnoteqa_download": false,
+      "model_download": false,
+      "who_acts": "Nirman for credentialing; a later authorization for synthetic model feasibility",
+      "stop_rule": "Stop if access is declined, notes cannot support a short-versus-long contrast, or the larger model does not fit in a synthetic test."
+    },
+    {
+      "id": "stage_2_oracle_validation",
+      "clinical_inference": false,
+      "annotation_authorized": false,
+      "oracle_status": "blocked",
+      "stop_rule": "Stop if fewer than 30 items have reviewer-confirmed sufficient evidence."
+    },
+    {
+      "id": "stage_3_explanation_pilot",
+      "clinical_inference": false,
+      "corruption_generation_authorized": false,
+      "stop_rule": "Stop if a length-matched control cannot be built."
+    },
+    {
+      "id": "stage_4_cross_model",
+      "clinical_inference": false,
+      "stop_rule": "Do not retune intensities after the pilot."
+    },
+    {
+      "id": "stage_5_cross_dataset",
+      "clinical_inference": false,
+      "stop_rule": "Do not change the prespecified pattern after external outcomes are seen."
+    },
+    {
+      "id": "stage_6_selector_and_dynamic_budget",
+      "clinical_inference": false,
+      "selector_authorized": false,
+      "stop_rule": "Do not start unless a controlled factor was supported."
+    }
+  ],
+  "research_questions": {
+    "RQ1": {
+      "status": "partially_completed",
+      "next_stage": "stage_3_explanation_pilot",
+      "authorization_required": true
+    },
+    "RQ2": {
+      "status": "contradicted_by_results",
+      "next_stage": "stage_6_selector_and_dynamic_budget",
+      "authorization_required": true
+    },
+    "RQ3": {
+      "status": "partially_completed",
+      "next_stage": "stage_1_access_and_feasibility",
+      "authorization_required": true
+    },
+    "RQ4": {
+      "status": "not_completed",
+      "next_stage": "stage_6_selector_and_dynamic_budget",
+      "authorization_required": true
+    }
+  }
+}

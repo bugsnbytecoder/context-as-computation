@@ -1,0 +1,77 @@
+{
+  "audit_id": "generalization_audit_v1",
+  "access_date": "2026-09-30",
+  "starting_commit": "7fe062f51315d79e7188dd608cf59f1763dd1c75",
+  "inference_run": false,
+  "dataset_downloaded": false,
+  "agreement_accepted": false,
+  "halo": {
+    "source": "arXiv HTML 2409.10011, accessed 2026-09-30",
+    "doi": "10.1145/3721201.3721385",
+    "direct_models": ["ChatGPT-3.5-16K", "Llama-3.1-8B", "Mistral-7B"],
+    "direct_model_count": 3,
+    "reported_baseline_systems": [
+      "BERT Base",
+      "BioBERT",
+      "SciBERT",
+      "PubMedBERT",
+      "Codex 5-shot CoT",
+      "MQ-SequenceBERT"
+    ],
+    "reported_baseline_count": 6,
+    "independent_dataset_count": 1,
+    "dataset": "MedMCQA",
+    "subject_group_count": 21,
+    "subjects_are_independent_datasets": false,
+    "named_splits": ["DEV", "TEST"],
+    "dev_share_as_stated": "approximately 53%",
+    "test_share_as_stated": "approximately 47%",
+    "scored_item_count_stated": false,
+    "neurological_case_study_n_stated": false,
+    "component_ablation_table": false,
+    "confidence_intervals_reported": false,
+    "limitations_section_present": false,
+    "official_medmcqa_readme_split": {"train": 182822, "valid": 6150, "test": 4183},
+    "halo_split_matches_official_medmcqa_split": false
+  },
+  "selector_status": {
+    "effective_proposed_selector": false,
+    "nested_bm25_role": "experimental baseline for context amount",
+    "quality_aware_reranker": "negative_result",
+    "ready_to_generalize": "synthetic contradiction and staleness hypotheses, not a retrieval method"
+  },
+  "synthetic_wording": {
+    "rule_preserved": "supported",
+    "contradiction_vs_neutral": {
+      "llama32_3b": {"difference": -0.2, "interval": [-0.3833, -0.05], "content_flips": 13, "n": 60},
+      "llama31_8b": {"difference": -0.4833, "interval": [-0.6667, -0.3], "content_flips": 29, "n": 60},
+      "llama32_1b": {"difference": 0.0333, "interval_excludes_zero": false, "n": 60}
+    },
+    "staleness_vs_neutral": {
+      "llama32_3b": {"difference": -0.8, "interval": [-1.0, -0.55], "content_flips": 16, "n": 20, "p_holm": 0.000153},
+      "llama31_8b": {"difference": -0.35, "interval": [-0.65, -0.1], "content_flips": 7, "n": 20, "p_holm": 0.0625, "p_unadjusted": 0.015625},
+      "llama32_1b": {"difference": 0.0, "n": 20}
+    },
+    "interval_family_size": 6,
+    "holm_non_null_task_tests": 5,
+    "holm_multiplier_for_8b_staleness": 4,
+    "one_b_neutral_4k_accuracy": 0.3167,
+    "one_b_lack_of_harm_is_robustness": false
+  },
+  "recommendation": {
+    "model_count": 3,
+    "models": ["llama32_1b", "llama32_3b", "llama31_8b"],
+    "model_axis": "three sizes of one Llama family; not three vendor families",
+    "dataset_count_targeted": 2,
+    "counting_note": "LongHealth stays development evidence. Two new datasets are targeted: one clinical-note set and one medical-QA transfer set.",
+    "primary": "EHRNoteQA",
+    "secondary": "PubMedQA",
+    "optional": "MedMCQA",
+    "tier1_available_for_this_endpoint": ["EHRNoteQA"],
+    "contradiction_labeled_in_any_reviewed_dataset": false,
+    "staleness_labeled_in_any_reviewed_dataset": false,
+    "next_executable_task": "Nirman completes PhysioNet credentialing, CITI Data or Specimens Only Research, and the data-use agreements for MIMIC-IV-Note v2.2 and EHRNoteQA v1.0.1. No download and no inference in this audit."
+  },
+  "longhealth_untouched_population_remains": false,
+  "protected_fields_omitted": true
+}

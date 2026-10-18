@@ -1,0 +1,18 @@
+{
+  "status": "pubmedqa_matched_control_feasibility_failed_execution_closed",
+  "stage": "closed",
+  "development_construction_authorized": false,
+  "matched_control_repair_authorized": false,
+  "tier_a_inference_authorized": false,
+  "primary_population": "none",
+  "marble_in_primary_matrix": false,
+  "inference_authorized": false,
+  "scientific_execution_authorized": false,
+  "development_inference_authorized": false,
+  "confirmation_inference_authorized": false,
+  "model_weight_loading_authorized": false,
+  "confirmation_access_authorized": false,
+  "ehrnoteqa_access_authorized": false,
+  "mimic_access_authorized": false,
+  "longhealth_reopen_authorized": false
+}

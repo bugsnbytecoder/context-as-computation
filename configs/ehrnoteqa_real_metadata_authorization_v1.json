@@ -1,0 +1,34 @@
+{
+  "authorization_history": [
+    {
+      "authorized_by": "Nirman Khadka",
+      "date": "2026-10-15",
+      "decision": "PASS",
+      "flags_closed": true,
+      "inference_performed": false,
+      "scope": "credentialed metadata inspection and discharge-note linkage",
+      "succeeded": true,
+      "weights_loaded": false
+    }
+  ],
+  "authorized_by": "Nirman Khadka",
+  "authorized_credentialed_data_access": false,
+  "budget_freeze_authorized": false,
+  "cloud_inference_authorized": false,
+  "context_pack_construction_authorized": false,
+  "dataset_versions": {
+    "ehrnoteqa": "1.0.1",
+    "mimic_iv_note": "2.2"
+  },
+  "date": "2026-10-15",
+  "discharge_dir": "physionet-protected/mimic-iv-note-v2.2",
+  "ehrnoteqa_metadata_inspection": false,
+  "external_network_authorized": false,
+  "local_only_processing": false,
+  "mimic_iv_note_linkage_inspection": false,
+  "model_inference_authorized": false,
+  "protocol_id": "ehrnoteqa_real_metadata_authorization_v1",
+  "questions_dir": "physionet-protected/ehrnoteqa-v1.0.1",
+  "status": "closed_after_real_metadata_gate",
+  "synthetic_fixture_execution": false
+}

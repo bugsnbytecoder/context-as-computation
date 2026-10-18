@@ -1,0 +1,12 @@
+{
+  "status": "measured",
+  "decision": "CONDITIONAL_PASS",
+  "reason": "token_ids_compatible_but_files_differ",
+  "peak_8k_gb": 5.7072,
+  "budgets": {
+    "1024": {"document_tokens": 1024, "prompt_tokens": 1207, "overhead_tokens": 183, "peak_metal_gb": 4.9107, "end_to_end_s": [6.61, 6.68, 6.98]},
+    "4096": {"document_tokens": 4096, "prompt_tokens": 4279, "overhead_tokens": 183, "peak_metal_gb": 5.2619, "end_to_end_s": [26.87, 31.16, 43.49]},
+    "8192": {"document_tokens": 8192, "prompt_tokens": 8375, "overhead_tokens": 183, "peak_metal_gb": 5.7072, "end_to_end_s": [79.45, 79.79, 81.32]}
+  },
+  "optional_16384": {"ran": true, "document_tokens": 16384, "peak_metal_gb": 6.6838, "end_to_end_s": 185.094, "silent_truncation": false}
+}

@@ -1,0 +1,14 @@
+{
+  "files": {
+    "cac/ehrnoteqa_context_protocol.py": "5dbd44961c4fbcebec421e724d42d5aec3ff0548ab5759d565e5751e24c82d5d",
+    "configs/ehrnoteqa_context_amount_authorization_v1.json": "f14f7a7994f0324d370a83ff2bde256614192f9f51d2b476e56807b2613e21a2",
+    "configs/ehrnoteqa_context_amount_protocol_v1.json": "fa3b07bc536b8135e4a973fd466426e6e277fda3a50e6bf349749e30c0a3b14f",
+    "docs/planning/ehrnoteqa_context_amount_split_v1.json": "02e64c41e835948467b73f814454f5eae987db8062979385c483438ed65e72f2",
+    "docs/protocols/EHRNOTEQA_CONTEXT_AMOUNT_PROTOCOL_v1.md": "afddefb8f4a149db3d05e4db485ddf8b027c2feab6196543e891da913ddf2211",
+    "docs/protocols/prompts/ehrnoteqa_context_amount_v1.txt": "cc5015e9a48e87dbca05bac668f8851fe8702b98c7a7f02b641176263611bcc4",
+    "scripts/ehrnoteqa_context_amount.py": "b381edf1d6a347fe4821a21be09cf6d5ba47350449d6c73331efea8bfcaa7f56",
+    "scripts/ehrnoteqa_context_split.py": "863f1a43dd441b20a95f6a60b55725d6243383b93039692ac1b182c00f562436"
+  },
+  "protocol_id": "ehrnoteqa_context_amount_v1",
+  "status": "ehrnoteqa_stage_e2_complete_execution_closed"
+}

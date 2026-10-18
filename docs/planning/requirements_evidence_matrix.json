@@ -1,0 +1,347 @@
+{
+  "audit_date": "2026-09-27",
+  "starting_commit": "88e7d46cb77747859deca29d0746b1affe738fbd",
+  "central_hypothesis_status": "not_supported",
+  "new_inference_authorized": false,
+  "allowed_status_labels": [
+    "completed",
+    "partially_completed",
+    "not_completed",
+    "blocked",
+    "not_applicable_with_reason",
+    "contradicted_by_results"
+  ],
+  "research_questions": {
+    "RQ1": "partially_completed",
+    "RQ2": "contradicted_by_results",
+    "RQ3": "partially_completed",
+    "RQ4": "not_completed"
+  },
+  "decision_gates": {
+    "gate_1_literature_gap": "partially_completed",
+    "gate_2_dataset_and_task": "partially_completed",
+    "gate_3_oracle_feasibility": "partially_completed",
+    "gate_4_context_failure_pattern": "partially_completed",
+    "gate_5_proposed_selector": "contradicted_by_results",
+    "gate_6_scale_substitution": "not_completed",
+    "gate_7_reproducibility_and_ethics": "partially_completed",
+    "gate_8_submission_readiness": "not_completed"
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "requirement": "Bounded and objectively scorable clinical task",
+      "authoritative_source": "Research Journey Plan, step on task selection; LongHealth five-choice questions with a gold choice",
+      "repository_evidence": "docs/protocols/CONTEXT_BUDGET_SWEEP_PROTOCOL_v1.1.md; docs/planning/UNTOUCHED_POPULATION_COMPATIBILITY_GATE.md",
+      "status": "completed",
+      "limitation": "The task is fictional multiple choice, not a clinical decision.",
+      "recommended_action": "Keep this task description when reporting. Do not call it clinical validation."
+    },
+    {
+      "id": "R02",
+      "requirement": "Legal, licensed, deidentified, and ethically handled dataset",
+      "authoritative_source": "Research Journey Plan data rules; docs/DATA_GOVERNANCE.md",
+      "repository_evidence": "docs/DATA_GOVERNANCE.md; LongHealth canary and publication restriction recorded in the local benchmark README",
+      "status": "partially_completed",
+      "limitation": "LongHealth is fictional and restricted. The EHRNoteQA confirmation supports a within-dataset benefit, and the LongHealth point difference was zero.",
+      "recommended_action": "Keep the credentialed files gitignored. Do not start another experiment without a new protocol."
+    },
+    {
+      "id": "R03",
+      "requirement": "Reproducible controlled context conditions",
+      "authoritative_source": "Context-budget protocol v1.1",
+      "repository_evidence": "docs/planning/stage_b_sanitized_aggregates.json; docs/planning/stage_c_sanitized_aggregates.json",
+      "status": "completed",
+      "limitation": "Conditions are nested BM25 budgets on already used questions, not a fresh population.",
+      "recommended_action": "Cite the frozen protocol and aggregate hashes when reporting these curves."
+    },
+    {
+      "id": "R04",
+      "requirement": "Context corruptions defined operationally",
+      "authoritative_source": "Proposal RQ1 as recorded in the Research Journey Plan",
+      "repository_evidence": "Budget sweep varies length only. Qualitative codes exist in docs/planning/performance_drop_ai_annotation_sanitized_aggregates.json",
+      "status": "not_completed",
+      "limitation": "Irrelevance, redundancy, stale evidence, conflict, and position were coded after the fact on some flips. They were not experimentally assigned.",
+      "recommended_action": "Do not describe those codes as causes. A future protocol would need prespecified corruptions."
+    },
+    {
+      "id": "R05",
+      "requirement": "Exact model revisions, tokenizers, prompts, quantization, and hardware",
+      "authoritative_source": "RQ3 protocol and model-governance records",
+      "repository_evidence": "docs/planning/RQ3_MODEL_SCALE.md; docs/governance/MODEL_GOVERNANCE.md",
+      "status": "completed",
+      "limitation": "Pins cover the Llama 3.2 1B and 3B local MLX runs. Older Qwen pilots are a separate historical family.",
+      "recommended_action": "Keep the two families separate in every table."
+    },
+    {
+      "id": "R06",
+      "requirement": "At least one 1–3B model",
+      "authoritative_source": "Proposal model-size range, recorded in the Research Journey Plan",
+      "repository_evidence": "Llama 3.2 1B and 3B Instruct local runs",
+      "status": "completed",
+      "limitation": "Both are quantized 4-bit. Results are for that deployment, not full-precision weights.",
+      "recommended_action": "State the quantization whenever accuracy is reported."
+    },
+    {
+      "id": "R07",
+      "requirement": "A substantially larger comparison model",
+      "authoritative_source": "Central hypothesis and RQ3 in the Research Journey Plan",
+      "repository_evidence": "docs/planning/RQ3_MODEL_SCALE.md compares 1B with 3B only",
+      "status": "not_completed",
+      "limitation": "A 3B model is not a substantially larger comparison for a 1B model under the proposal wording.",
+      "recommended_action": "Do not claim scale substitution against a substantially larger model."
+    },
+    {
+      "id": "R08",
+      "requirement": "Oracle-evidence pilot",
+      "authoritative_source": "Research Journey Plan decision gate 3 and baseline list",
+      "repository_evidence": "Stage-1 span-oracle condition on Qwen readers in docs/results/STAGE1_SCIENTIFIC_SYNTHESIS_v1.md",
+      "status": "partially_completed",
+      "limitation": "The oracle pilot used policy-excluded Qwen readers, not the pinned Llama pair.",
+      "recommended_action": "Report it as historical diagnostic evidence only."
+    },
+    {
+      "id": "R09",
+      "requirement": "No-context, full-context, truncation, recent-note, sparse retrieval, dense retrieval, summarization, and oracle baselines",
+      "authoritative_source": "Research Journey Plan step 17",
+      "repository_evidence": "P_0 and nested BM25 in the Llama sweeps; Qwen dense and oracle pilots exist historically",
+      "status": "partially_completed",
+      "limitation": "Truncation, recent-note, and summarization baselines were not run on the pinned Llama models.",
+      "recommended_action": "List missing baselines as not tested."
+    },
+    {
+      "id": "R10",
+      "requirement": "Predefined metrics and statistical analysis",
+      "authoritative_source": "Context-budget protocol v1.1; quality-aware protocol; RQ3 protocol",
+      "repository_evidence": "Sanitized aggregate files under docs/planning/",
+      "status": "partially_completed",
+      "limitation": "Accuracy and clustered intervals were predefined for those protocols. A project-wide analysis plan for the central hypothesis was not completed.",
+      "recommended_action": "Keep each protocol's analysis inside its own population."
+    },
+    {
+      "id": "R11",
+      "requirement": "Paired comparisons and patient clustering where appropriate",
+      "authoritative_source": "Context-budget, quality-aware, and RQ3 protocols",
+      "repository_evidence": "Patient-cluster bootstrap in the sanitized aggregates",
+      "status": "completed",
+      "limitation": "Cluster counts are 4, 16, or 20. Intervals are diagnostic.",
+      "recommended_action": "Always print the cluster count next to an interval."
+    },
+    {
+      "id": "R12",
+      "requirement": "Multiple-comparison correction",
+      "authoritative_source": "Stage-1 protocol and quality-aware protocol",
+      "repository_evidence": "Holm results in docs/RESEARCH_DECISIONS.md and quality_aware_bm25_sanitized_aggregates.json",
+      "status": "partially_completed",
+      "limitation": "Correction was applied inside some families, not across every curve contrast in the project.",
+      "recommended_action": "Do not treat every adjacent budget contrast as a confirmed test."
+    },
+    {
+      "id": "R13",
+      "requirement": "Predefined non-inferiority margin before claiming comparability",
+      "authoritative_source": "Research Journey Plan; Stage-1 protocol engineering margins",
+      "repository_evidence": "docs/results/STAGE1_SCIENTIFIC_SYNTHESIS_v1.md; RQ3 protocol has no comparability margin",
+      "status": "partially_completed",
+      "limitation": "Stage-1 predefined margins and did not declare non-inferiority. The Llama scale comparison never predefined a comparability margin.",
+      "recommended_action": "Do not say the small model is comparable."
+    },
+    {
+      "id": "R14",
+      "requirement": "Factual accuracy",
+      "authoritative_source": "Proposal outcome list, recorded in the Research Journey Plan",
+      "repository_evidence": "Exact letter match on five-choice questions in the sanitized accuracy tables",
+      "status": "completed",
+      "limitation": "This is multiple-choice accuracy, not free-text factuality.",
+      "recommended_action": "Name the metric as multiple-choice accuracy."
+    },
+    {
+      "id": "R15",
+      "requirement": "Evidence recall, precision, or attribution",
+      "authoritative_source": "Research Journey Plan metrics list",
+      "repository_evidence": "Stage-1 coverage diagnostics; gold-span features were unavailable in the later drop analysis",
+      "status": "partially_completed",
+      "limitation": "The Llama budget sweeps do not report evidence precision or attribution as a primary outcome.",
+      "recommended_action": "Do not claim evidence preservation for the Llama curves."
+    },
+    {
+      "id": "R16",
+      "requirement": "Hallucination or unsupported-claim measurement",
+      "authoritative_source": "Proposal RQ1",
+      "repository_evidence": "Invalid parses are counted at zero context. Official unanswerable Task 2 and Task 3 were not run.",
+      "status": "not_completed",
+      "limitation": "An invalid letter is not a measured unsupported clinical claim.",
+      "recommended_action": "Do not report a hallucination rate."
+    },
+    {
+      "id": "R17",
+      "requirement": "Calibration where meaningful",
+      "authoritative_source": "Research Journey Plan metrics list",
+      "repository_evidence": "No calibration table in the sanitized aggregates",
+      "status": "not_completed",
+      "limitation": "Greedy decoding does not produce a probability for calibration.",
+      "recommended_action": "Leave calibration untested."
+    },
+    {
+      "id": "R18",
+      "requirement": "Token count",
+      "authoritative_source": "Context-budget protocol v1.1",
+      "repository_evidence": "mean_effective_document_tokens in stage_b and stage_c aggregates",
+      "status": "completed",
+      "limitation": "The requested 16384 label is longer than the notes. Effective tokens are lower.",
+      "recommended_action": "Report requested and effective tokens together."
+    },
+    {
+      "id": "R19",
+      "requirement": "Time to first token and end-to-end latency",
+      "authoritative_source": "Research Journey Plan efficiency metrics",
+      "repository_evidence": "End-to-end seconds in stage_c and RQ3 timing tables",
+      "status": "partially_completed",
+      "limitation": "Time to first token was not reported as its own metric.",
+      "recommended_action": "Report end-to-end latency and say time to first token was not measured."
+    },
+    {
+      "id": "R20",
+      "requirement": "Throughput",
+      "authoritative_source": "Research Journey Plan efficiency metrics",
+      "repository_evidence": "docs/planning/RQ3_MODEL_SCALE.md prompt and generation tokens per second",
+      "status": "completed",
+      "limitation": "Timing uses question index 0 repeats, not every accuracy item.",
+      "recommended_action": "Keep the timing subset separate from the accuracy population."
+    },
+    {
+      "id": "R21",
+      "requirement": "Peak memory",
+      "authoritative_source": "Research Journey Plan efficiency metrics",
+      "repository_evidence": "Peak Metal GB in docs/planning/RQ3_MODEL_SCALE.md and stage reports",
+      "status": "completed",
+      "limitation": "One laptop only.",
+      "recommended_action": "Name the machine when memory is cited."
+    },
+    {
+      "id": "R22",
+      "requirement": "Energy or power if available and reliable",
+      "authoritative_source": "Research Journey Plan efficiency metrics",
+      "repository_evidence": "docs/RESEARCH_DECISIONS.md states energy was not claimed for Stage 1",
+      "status": "not_completed",
+      "limitation": "No reliable energy measurement was saved.",
+      "recommended_action": "Do not estimate energy from latency."
+    },
+    {
+      "id": "R23",
+      "requirement": "Controlled RQ1 corruption experiments",
+      "authoritative_source": "Proposal RQ1",
+      "repository_evidence": "Nested budget sweep only",
+      "status": "not_completed",
+      "limitation": "Length changed. Other corruption types were not assigned by protocol.",
+      "recommended_action": "Call the result a context-length curve."
+    },
+    {
+      "id": "R24",
+      "requirement": "Proposed compression-aware selector",
+      "authoritative_source": "Proposal RQ2; quality-aware protocol",
+      "repository_evidence": "docs/planning/quality_aware_bm25_sanitized_aggregates.json primary contrast",
+      "status": "contradicted_by_results",
+      "limitation": "The tested reranker did not beat original BM25 at the matched 8192-token budget.",
+      "recommended_action": "Report the negative result. Do not rename the reranker as a successful method."
+    },
+    {
+      "id": "R25",
+      "requirement": "RQ2 matched-budget baseline comparisons",
+      "authoritative_source": "Quality-aware protocol; Research Journey Plan step on selector comparisons",
+      "repository_evidence": "Combined reranker versus original BM25 at 8192 tokens",
+      "status": "partially_completed",
+      "limitation": "The matched comparison is against original BM25, not the full planned baseline set.",
+      "recommended_action": "State the comparator exactly."
+    },
+    {
+      "id": "R26",
+      "requirement": "RQ3 gap-closed calculation on an untouched population",
+      "authoritative_source": "Research Journey Plan RQ3; untouched-population gate",
+      "repository_evidence": "docs/planning/UNTOUCHED_POPULATION_COMPATIBILITY_GATE.md; rq3 aggregates marked not confirmatory",
+      "status": "blocked",
+      "limitation": "LongHealth has no unused patients or unused questions. No comparability margin was predefined for the Llama pair.",
+      "recommended_action": "Do not compute a confirmatory gap-closed percentage from the reused questions."
+    },
+    {
+      "id": "R27",
+      "requirement": "RQ4 fixed-versus-dynamic context comparison",
+      "authoritative_source": "Proposal RQ4",
+      "repository_evidence": "Resource curves exist. No dynamic policy run is recorded.",
+      "status": "not_completed",
+      "limitation": "Saved curves are one hardware setting.",
+      "recommended_action": "Call RQ4 untested."
+    },
+    {
+      "id": "R28",
+      "requirement": "Ablations",
+      "authoritative_source": "Research Journey Plan analysis plan",
+      "repository_evidence": "Budget grid is a length ablation. Selector components were not ablated after the negative reranker result.",
+      "status": "partially_completed",
+      "limitation": "The length grid is not a full ablation of retrieval features.",
+      "recommended_action": "Describe the grid as a budget sweep."
+    },
+    {
+      "id": "R29",
+      "requirement": "Retrieval-versus-reasoning failure analysis",
+      "authoritative_source": "Performance-drop protocol and amendment",
+      "repository_evidence": "docs/planning/performance_drop_sanitized_aggregates.json; 44 reviewed cards",
+      "status": "partially_completed",
+      "limitation": "Codes are author-reviewed associations on selected flips, not a causal split of retrieval and reasoning errors.",
+      "recommended_action": "Keep the wording exploratory."
+    },
+    {
+      "id": "R30",
+      "requirement": "Reproducibility package",
+      "authoritative_source": "Research Journey Plan gate 7",
+      "repository_evidence": "Protocols, hashes, and sanitized aggregates are in the repository. Protected payloads are gitignored.",
+      "status": "partially_completed",
+      "limitation": "A third party cannot rerun the clinical items without the restricted notes.",
+      "recommended_action": "Publish code, protocols, and aggregates only."
+    },
+    {
+      "id": "R31",
+      "requirement": "Privacy, ethics, licensing, and data-availability statement",
+      "authoritative_source": "docs/DATA_GOVERNANCE.md; Research Journey Plan",
+      "repository_evidence": "Governance documents exist. No manuscript data-availability statement is in the repository.",
+      "status": "partially_completed",
+      "limitation": "The statement is not yet written for a paper.",
+      "recommended_action": "Draft it only when a paper outline is approved."
+    },
+    {
+      "id": "R32",
+      "requirement": "Honest reporting of neutral and negative results",
+      "authoritative_source": "Research Journey Plan reporting rules",
+      "repository_evidence": "Quality-aware closeout, Stage B plateau correction, and the failed compatibility gate",
+      "status": "completed",
+      "limitation": "None for this requirement.",
+      "recommended_action": "Keep the failed gate and the negative reranker in the paper record."
+    },
+    {
+      "id": "R33",
+      "requirement": "Verified citations only",
+      "authoritative_source": "Research Journey Plan citation rule",
+      "repository_evidence": "This audit verified dataset pages opened on 2026-09-27. The older literature matrix was not rechecked item by item.",
+      "status": "partially_completed",
+      "limitation": "Older workbook citations were not reopened in this audit.",
+      "recommended_action": "Verify any citation again before it enters a manuscript."
+    },
+    {
+      "id": "R34",
+      "requirement": "No clinical-validation claim",
+      "authoritative_source": "Data governance and every closeout document",
+      "repository_evidence": "not_clinically_validated fields in the sanitized aggregates",
+      "status": "completed",
+      "limitation": "None for this requirement.",
+      "recommended_action": "Repeat the limit in the abstract if a paper is written."
+    },
+    {
+      "id": "R35",
+      "requirement": "Advisor approval before a major scope change or final submission",
+      "authoritative_source": "Research Journey Plan gate 8; professor notes in docs/planning/PROFESSOR_CONTEXT_AMOUNT_BRAINSTORM.md",
+      "repository_evidence": "Professor direction to test more patients and the retrieval idea is recorded. No approval for an external dataset or for submission is recorded.",
+      "status": "partially_completed",
+      "limitation": "A new dataset would be a scope change.",
+      "recommended_action": "Ask Dr. Feng before applying for credentialed data or drafting a submission."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "common_conditions": [
+    "c1_short_clean",
+    "c2_medium_neutral",
+    "c3_long_neutral",
+    "c4_irrelevance",
+    "c5_redundancy",
+    "c6_contradiction",
+    "c7_evidence_early",
+    "c8_evidence_middle",
+    "c9_evidence_late",
+    "c10_lexical_lure"
+  ],
+  "config_sha256_before_inference": "c62358dd6456a6ba758c6768664ac1e255e04395f11ec19826e2733aa13486d4",
+  "construction_seconds": 26.784,
+  "document_token_ids_equal": true,
+  "families": {
+    "composition": 20,
+    "single_fact": 20,
+    "temporal": 20
+  },
+  "gold_letters_each": 12,
+  "identity_sha256": "39facc521e7a39d618513b81fd5632114df9662f309e1bf9599fe25b2c8ec8e4",
+  "n_item_conditions": 640,
+  "n_items": 60,
+  "prompt_span_ok": true,
+  "protocol_sha256": "1add0364780015bc2cc01cafedea3f59bbdc88ae2d651865ac3d61311e6d765d",
+  "seed": 20260930,
+  "validation_errors": 0,
+  "status": "synthetic_mechanism_complete_execution_closed"
+}

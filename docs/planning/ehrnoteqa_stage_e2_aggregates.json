@@ -1,0 +1,557 @@
+{
+  "capped": 134,
+  "checkpoint_rows": 4620,
+  "conditions": [
+    "P_2048",
+    "P_full"
+  ],
+  "confirmatory": true,
+  "construction_failures": 0,
+  "decision": {
+    "confirmatory_rule_applied": true,
+    "decision": "common_long_context_benefit",
+    "eligible_rule": "full_document_tokens > 2048",
+    "estimand": "accuracy(P_full) - accuracy(P_2048)",
+    "holm": [
+      {
+        "contrast": "llama32_3b_full_minus_2048",
+        "p_holm": 4.40114435980742e-08,
+        "p_raw": 2.20057217990371e-08
+      },
+      {
+        "contrast": "llama31_8b_full_minus_2048",
+        "p_holm": 1.5969470643855255e-06,
+        "p_raw": 1.5969470643855255e-06
+      }
+    ],
+    "interaction_8b_minus_3b": {
+      "ci95": {
+        "high": 0.016453382084095063,
+        "low": -0.0603290676416819
+      },
+      "difference": -0.021937842778793418,
+      "n": 547
+    },
+    "margin": 0.05,
+    "models": {
+      "llama31_8b": {
+        "ci95": {
+          "high": 0.12797074954296161,
+          "low": 0.054844606946983565
+        },
+        "correct_2048": 386,
+        "correct_full": 436,
+        "correct_to_incorrect": 29,
+        "difference": 0.09140767824497265,
+        "holm_corrected_interval": {
+          "high": 0.12797074954296161,
+          "holm_alpha": 0.05,
+          "low": 0.054844606946983565
+        },
+        "incorrect_to_correct": 79,
+        "invalid_status_changes": 0,
+        "mcnemar_p": 1.5969470643855255e-06,
+        "n": 547,
+        "stable_correct": 357,
+        "stable_unsuccessful": 82
+      },
+      "llama32_1b": {
+        "ci95": {
+          "high": 0.04570383912248627,
+          "low": -0.036563071297989025
+        },
+        "correct_2048": 225,
+        "correct_full": 227,
+        "correct_to_incorrect": 64,
+        "difference": 0.0036563071297988636,
+        "holm_corrected_interval": null,
+        "incorrect_to_correct": 66,
+        "invalid_status_changes": 60,
+        "mcnemar_p": 0.930155339308293,
+        "n": 547,
+        "stable_correct": 161,
+        "stable_unsuccessful": 256
+      },
+      "llama32_3b": {
+        "ci95": {
+          "high": 0.15356489945155394,
+          "low": 0.07312614259597816
+        },
+        "correct_2048": 355,
+        "correct_full": 417,
+        "correct_to_incorrect": 31,
+        "difference": 0.11334552102376594,
+        "holm_corrected_interval": {
+          "high": 0.15904936014625226,
+          "holm_alpha": 0.025,
+          "low": 0.06946983546617913
+        },
+        "incorrect_to_correct": 93,
+        "invalid_status_changes": 0,
+        "mcnemar_p": 2.20057217990371e-08,
+        "n": 547,
+        "stable_correct": 324,
+        "stable_unsuccessful": 99
+      }
+    }
+  },
+  "e1_comparison": {
+    "compared_after_e2_lock": true,
+    "cross_dataset_pattern": "not_replicated_because_longhealth_point_difference_was_zero",
+    "e1_direction_replicated": true,
+    "e1_effects": {
+      "llama31_8b": 0.19259259259259254,
+      "llama32_3b": 0.15555555555555556
+    },
+    "e2_effects": {
+      "llama31_8b": 0.09140767824497265,
+      "llama32_3b": 0.11334552102376594
+    },
+    "future_cross_dataset_experiment_authorized": false,
+    "longhealth_3b_point_difference": 0.0
+  },
+  "invalid": 114,
+  "operational_timing": {
+    "models": {
+      "llama31_8b": {
+        "P_2048": {
+          "calls": 770,
+          "end_to_end_s_mean": 26.391498477874073,
+          "generation_tps_mean": 10.296616209658511,
+          "peak_metal_memory_gb_mean": 5.329035000467533,
+          "prompt_tps_mean": 101.89067713404482
+        },
+        "P_full": {
+          "calls": 547,
+          "end_to_end_s_mean": 43.90194590638042,
+          "generation_tps_mean": 9.248199448686254,
+          "peak_metal_memory_gb_mean": 5.555354771542961,
+          "prompt_tps_mean": 100.17069216627758
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "calls": 770,
+          "end_to_end_s_mean": 3.2060681149224424,
+          "generation_tps_mean": 92.02076990276942,
+          "peak_metal_memory_gb_mean": 1.4850472034805196,
+          "prompt_tps_mean": 806.66096023015
+        },
+        "P_full": {
+          "calls": 547,
+          "end_to_end_s_mean": 5.320348333036169,
+          "generation_tps_mean": 79.49088448085887,
+          "peak_metal_memory_gb_mean": 1.5128547177111518,
+          "prompt_tps_mean": 804.0469757420516
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "calls": 770,
+          "end_to_end_s_mean": 10.564198691949745,
+          "generation_tps_mean": 34.57249167840314,
+          "peak_metal_memory_gb_mean": 2.604931024981818,
+          "prompt_tps_mean": 240.2546076605708
+        },
+        "P_full": {
+          "calls": 547,
+          "end_to_end_s_mean": 17.41560165012439,
+          "generation_tps_mean": 30.58135249351983,
+          "peak_metal_memory_gb_mean": 2.8068632732687386,
+          "prompt_tps_mean": 241.6222691286913
+        }
+      }
+    },
+    "source": "accuracy_calls_not_a_separate_timing_study"
+  },
+  "population": 770,
+  "requested_accuracy_labels": 4620,
+  "retried": 0,
+  "reused": 669,
+  "stage": "E2",
+  "status": "ehrnoteqa_stage_e2_complete_execution_closed",
+  "subgroups": {
+    "full_2049_to_4095": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.8064516129032258,
+          "correct": 275,
+          "total": 341
+        },
+        "P_full": {
+          "accuracy": 0.8387096774193549,
+          "correct": 286,
+          "total": 341
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.41642228739002934,
+          "correct": 142,
+          "total": 341
+        },
+        "P_full": {
+          "accuracy": 0.4340175953079179,
+          "correct": 148,
+          "total": 341
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.7419354838709677,
+          "correct": 253,
+          "total": 341
+        },
+        "P_full": {
+          "accuracy": 0.8152492668621701,
+          "correct": 278,
+          "total": 341
+        }
+      }
+    },
+    "full_at_least_4096": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.5388349514563107,
+          "correct": 111,
+          "total": 206
+        },
+        "P_full": {
+          "accuracy": 0.7281553398058253,
+          "correct": 150,
+          "total": 206
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.4029126213592233,
+          "correct": 83,
+          "total": 206
+        },
+        "P_full": {
+          "accuracy": 0.38349514563106796,
+          "correct": 79,
+          "total": 206
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.49514563106796117,
+          "correct": 102,
+          "total": 206
+        },
+        "P_full": {
+          "accuracy": 0.6747572815533981,
+          "correct": 139,
+          "total": 206
+        }
+      }
+    },
+    "full_at_most_2048": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.8699551569506726,
+          "correct": 194,
+          "total": 223
+        },
+        "P_full": {
+          "accuracy": 0.8699551569506726,
+          "correct": 194,
+          "total": 223
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.4798206278026906,
+          "correct": 107,
+          "total": 223
+        },
+        "P_full": {
+          "accuracy": 0.4798206278026906,
+          "correct": 107,
+          "total": 223
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.7982062780269058,
+          "correct": 178,
+          "total": 223
+        },
+        "P_full": {
+          "accuracy": 0.7982062780269058,
+          "correct": 178,
+          "total": 223
+        }
+      }
+    },
+    "level1": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.8514150943396226,
+          "correct": 361,
+          "total": 424
+        },
+        "P_full": {
+          "accuracy": 0.8584905660377359,
+          "correct": 364,
+          "total": 424
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.45990566037735847,
+          "correct": 195,
+          "total": 424
+        },
+        "P_full": {
+          "accuracy": 0.4669811320754717,
+          "correct": 198,
+          "total": 424
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.7924528301886793,
+          "correct": 336,
+          "total": 424
+        },
+        "P_full": {
+          "accuracy": 0.8066037735849056,
+          "correct": 342,
+          "total": 424
+        }
+      }
+    },
+    "level2": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.6329479768786127,
+          "correct": 219,
+          "total": 346
+        },
+        "P_full": {
+          "accuracy": 0.7687861271676301,
+          "correct": 266,
+          "total": 346
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.3959537572254335,
+          "correct": 137,
+          "total": 346
+        },
+        "P_full": {
+          "accuracy": 0.3930635838150289,
+          "correct": 136,
+          "total": 346
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.569364161849711,
+          "correct": 197,
+          "total": 346
+        },
+        "P_full": {
+          "accuracy": 0.7312138728323699,
+          "correct": 253,
+          "total": 346
+        }
+      }
+    },
+    "multi_note": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.6923076923076923,
+          "correct": 306,
+          "total": 442
+        },
+        "P_full": {
+          "accuracy": 0.7692307692307693,
+          "correct": 340,
+          "total": 442
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.3914027149321267,
+          "correct": 173,
+          "total": 442
+        },
+        "P_full": {
+          "accuracy": 0.3936651583710407,
+          "correct": 174,
+          "total": 442
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.6199095022624435,
+          "correct": 274,
+          "total": 442
+        },
+        "P_full": {
+          "accuracy": 0.7194570135746606,
+          "correct": 318,
+          "total": 442
+        }
+      }
+    },
+    "notes_1": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.8353658536585366,
+          "correct": 274,
+          "total": 328
+        },
+        "P_full": {
+          "accuracy": 0.8841463414634146,
+          "correct": 290,
+          "total": 328
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.4847560975609756,
+          "correct": 159,
+          "total": 328
+        },
+        "P_full": {
+          "accuracy": 0.4878048780487805,
+          "correct": 160,
+          "total": 328
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.7896341463414634,
+          "correct": 259,
+          "total": 328
+        },
+        "P_full": {
+          "accuracy": 0.8445121951219512,
+          "correct": 277,
+          "total": 328
+        }
+      }
+    },
+    "notes_2": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.7431192660550459,
+          "correct": 243,
+          "total": 327
+        },
+        "P_full": {
+          "accuracy": 0.8226299694189603,
+          "correct": 269,
+          "total": 327
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.37920489296636084,
+          "correct": 124,
+          "total": 327
+        },
+        "P_full": {
+          "accuracy": 0.39755351681957185,
+          "correct": 130,
+          "total": 327
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.672782874617737,
+          "correct": 220,
+          "total": 327
+        },
+        "P_full": {
+          "accuracy": 0.7767584097859327,
+          "correct": 254,
+          "total": 327
+        }
+      }
+    },
+    "notes_3": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.5478260869565217,
+          "correct": 63,
+          "total": 115
+        },
+        "P_full": {
+          "accuracy": 0.6173913043478261,
+          "correct": 71,
+          "total": 115
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.4260869565217391,
+          "correct": 49,
+          "total": 115
+        },
+        "P_full": {
+          "accuracy": 0.3826086956521739,
+          "correct": 44,
+          "total": 115
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.46956521739130436,
+          "correct": 54,
+          "total": 115
+        },
+        "P_full": {
+          "accuracy": 0.5565217391304348,
+          "correct": 64,
+          "total": 115
+        }
+      }
+    },
+    "one_note": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.8353658536585366,
+          "correct": 274,
+          "total": 328
+        },
+        "P_full": {
+          "accuracy": 0.8841463414634146,
+          "correct": 290,
+          "total": 328
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.4847560975609756,
+          "correct": 159,
+          "total": 328
+        },
+        "P_full": {
+          "accuracy": 0.4878048780487805,
+          "correct": 160,
+          "total": 328
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.7896341463414634,
+          "correct": 259,
+          "total": 328
+        },
+        "P_full": {
+          "accuracy": 0.8445121951219512,
+          "correct": 277,
+          "total": 328
+        }
+      }
+    }
+  },
+  "technical_failures": 0,
+  "truncated": 0
+}

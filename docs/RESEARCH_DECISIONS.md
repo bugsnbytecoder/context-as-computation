@@ -2,6 +2,98 @@
 
 Canonical live copy is also Zotero note `29656DCP`. Do not store secrets here.
 
+## 2026-10-18 — Existing-results synthesis, no new experiment
+
+The closed LongHealth and EHRNoteQA results were compared without pooling observations and without calling a model. EHRNoteQA confirmation remains a common long-context benefit for 3B and 8B. LongHealth Stage C 3B accuracy was the same at 2,048 tokens and at the requested maximum. A post-hoc rule that keeps 2,048 tokens on Level 1 and the full record on Level 2 is exploratory only. It saved 1.9% of document tokens. The central hypothesis stays unsupported. The next focus is manuscript completion. No further experiment is authorized.
+
+## 2026-10-18 — EHRNoteQA Stage E2 confirmation closed
+
+Status `ehrnoteqa_stage_e2_complete_execution_closed`. The 770 confirmation patients were scored with the frozen 1B, 3B, and 8B models at `P_2048` and `P_full` only. On 547 changed-context items, full context minus 2,048 tokens was +11.3 points for 3B and +9.1 points for 8B. Both Holm-corrected intervals lie above zero. The frozen rule is a common long-context benefit. The 1B difference was +0.4 points and its interval crossed zero. The development direction replicated inside EHRNoteQA. The saved LongHealth 3B point difference was zero, so the cross-dataset pattern did not replicate. No further experiment is authorized.
+
+## 2026-10-16 — EHRNoteQA Stage E1 development run closed
+
+Status `ehrnoteqa_stage_e1_complete_execution_closed`. The 192 development patients were scored with the frozen 1B, 3B, and 8B models. Requested labels were 2,880 and unique generations were 2,277. On 135 changed-context items, full context minus 2,048 tokens was +15.6 percentage points for 3B and +19.3 for 8B. These numbers are descriptive. The common-benefit rule was not applied. The 770 confirmation patients were not opened. Stage E2 is not authorized.
+
+## 2026-10-16 — EHRNoteQA context-amount protocol frozen
+
+Status `ehrnoteqa_context_amount_protocol_frozen_pending_stage_e1_authorization`. The design uses 192 development patients and 770 confirmation patients, seed `20261016`, stratified only by level and note count. Confirmation conditions are `P_2048` and `P_full`. There is no 8,192-token arm. Note order is chronological by MIMIC `note_seq`. No model was loaded and no inference ran. Stage E1 is not authorized. Protocol: `docs/protocols/EHRNOTEQA_CONTEXT_AMOUNT_PROTOCOL_v1.md`.
+
+## 2026-10-15 — EHRNoteQA metadata gate, pass
+
+Status `ehrnoteqa_metadata_gate_pass_budgets_unfrozen`. EHRNoteQA v1.0.1 has 962 items and 962 patients. Every item linked to a MIMIC-IV-Note v2.2 discharge summary: 1,659 notes, no unresolved or ambiguous links, and no patient mismatch. Level 1 is 529 and Level 2 is 433. One-note items are 409 and multi-note items are 553. There is no official split and no evidence-span or contradiction label. On the shared local Llama tokenizer, pack length runs from 576 to 5,791 tokens, with a median of 2,356. No pack reaches 8,192 tokens. The candidate quantile grid is 1,954, 2,356, and 4,202 document tokens, and it is not frozen. No weights were loaded and no answers were generated. Authorization flags are closed. Live Zotero API not retried. Report: `docs/planning/EHRNOTEQA_METADATA_GATE_REPORT.md`.
+
+## 2026-10-04 — Internal evidence synthesis draft
+
+An internal manuscript package was written from sanitized records only. It does not claim that the central hypothesis is supported, and it does not treat PubMedQA as a completed model evaluation. No model was loaded and no dataset was opened. LaTeX was checked for structure because a local compiler was not available. Live Zotero API not retried (HTTP 401). Draft: `docs/manuscript/MANUSCRIPT.md`.
+
+## 2026-10-03 — PubMedQA contradiction path closed
+
+Status `pubmedqa_matched_control_feasibility_failed_execution_closed`. The matched-control gate stands as a final feasibility failure for this design. The 250-pair minimum was not lowered. The 66 Tier A pairs were not scored. PubMedQA remains a reviewed secondary dataset and is not a completed cross-dataset model evaluation. No accuracy or mechanism conclusion is drawn, because no model outcome exists. The confirmation split stays untouched. The frozen protocol, amendments, and configuration hashes are unchanged. The next step is the EHRNoteQA metadata gate after PhysioNet approval. No other dataset or model experiment begins before then. Live Zotero API not retried (HTTP 401).
+
+## 2026-10-03 — PubMedQA matched-control gate, fail
+
+Amendment 2 replaced the marble-clock primary control with a matched evidence-consistent added claim before any repaired pair was built. The 401 prior candidates were revalidated. Tier A is 66, Tier B is 0, and Tier C is 335. Raw agreement is 1.0 and Cohen’s kappa is 1.0. The earlier 0.568 agreement remains on the record. The frozen minimum was 250 Tier A pairs, so the decision is fail. Confirmation text stayed unopened. No weights were loaded and no answers were generated. Inference stays closed. Live Zotero API not retried (HTTP 401).
+
+## 2026-10-03 — PubMedQA development contradiction blocks, pass
+
+Amendment 1 froze the construction rubric and the 400-item feasibility threshold before development text was opened. The shared neutral pad was reused. Of 500 development items, 401 have a valid 128-token contradiction block. Ninety-nine failed, mostly because no clean results sentence was available. Confirmation items stayed sealed. No weights were loaded and no answers were generated. Status remains closed for inference. Live Zotero API not retried (HTTP 401).
+
+## 2026-10-02 — PubMedQA compatibility gate, conditional pass
+
+Public PQA-L, 1,000 expert items, was inspected with tokenizers only. Document length peaks at 702 tokens, so a 4K or 8K budget curve is not available. A fixed 128-token manipulation protocol is frozen and inference stays closed. Staleness is excluded. The published 500-item test set is the untouched confirmation pool. Live Zotero API not retried (HTTP 401).
+
+## 2026-10-02 — EHRNoteQA metadata gate ready on synthetic fixtures
+
+PhysioNet credentialing is still pending. A fail-closed metadata gate now runs only on invented nonclinical fixtures. All credentialed-data flags stay false. No note text, question text, or identifier is written to the public report. Context budgets stay unfrozen. No model weights were loaded. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-30 — Generalization audit, design only
+
+No inference and no download. HALO’s published evaluation used three answer models on one dataset, MedMCQA, with 21 subject groups inside that dataset. This project has no effective selector. The quality-aware reranker remains a negative result. Contradiction and staleness are supported only on the closed synthetic benchmark, for the 3B and 8B models. The recommended next human step is PhysioNet credentialing for EHRNoteQA and MIMIC-IV-Note. PubMedQA is the public transfer set. Neither study was started. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-30 — Synthetic mechanism benchmark closed
+
+Sixty fictional items and 1,920 greedy calls on local Llama 3.2 1B, Llama 3.2 3B, and Llama 3.1 8B finished under the frozen rule. Contradiction and staleness are supported in the 3B and 8B models. Length from 8,192 to 1,024 tokens has no reliable signal. The other contrasts are exploratory. This does not explain the closed LongHealth pilot and does not authorize a selector or a new dataset. Status `synthetic_mechanism_complete_execution_closed`. Results: `docs/planning/synthetic_mechanism_results.json`. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-28 — Verified-evidence explanation pilot
+
+The 50-card candidate-span oracle stays closed as FAIL. A frozen 20-card usable subset was used for one exploratory pilot at 4,096 document tokens. Staleness and contradiction were blocked. Three local Llama models each received one greedy call per validated item-condition. No manipulation met every prespecified signal criterion after item-level inspection. Redundancy pointed the same way for the 3B and 8B models, but the shared gain was one item and the descriptive intervals included zero. This is not clinical validation and not a dataset-level generalization test. Execution is closed. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-28 — Candidate-span sufficiency gate failed
+
+The frozen 50-card packet received two AI-assisted annotation passes and an adjudication. These are workflow-level annotations, not card-by-card human review and not clinical validation. Final result: 25 sufficient (50 percent), 20 insufficient (40 percent), 5 uncertain (10 percent). Poor span boundaries: 16 of 50. Oracle decision `FAIL`. The source mapping was opened only after the final labels were frozen. No question-answering inference was run. Status `evidence_sufficiency_ai_annotation_complete_pending_owner_decision`. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-28 — Native template fairness frozen; evidence packet ready
+
+Llama 3.2 1B, Llama 3.2 3B, and Llama 3.1 8B will each use their official chat template. The changing date is pinned to `26 Jul 2024`, and tools stay off. The audited renders matched. Decision `native_template_fairness_frozen`. A 50-card LongHealth candidate-evidence packet was then built with seed `20260928` for Nirman’s sufficiency review. Status `evidence_sufficiency_packet_ready_pending_nirman_review`. The spans are not called verified sufficient evidence. No inference was run. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-28 — Llama 3.1 8B synthetic feasibility conditional pass
+
+Official `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659` was downloaded after license acceptance on the licensed account and converted locally to MLX 4-bit affine group 64. Synthetic 1K, 4K, and 8K calls completed. Peak Metal memory at 8K was 5.7072 GB. No silent truncation. Tokenizer class `token_ids_compatible_but_files_differ`. Optional 16K smoke completed at 6.6838 GB peak. Status `conditional_pass`. The 18 missing synthetic explanation calls were then run. The earlier 36 Llama 3.2 calls were kept. Three-model runner status remains `conditional_pass` because the chat template differs. No scientific conclusion. Clinical access remains false. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-28 — Synthetic explanation runner conditional pass
+
+The Llama 3.1 8B gate is `fail_terminal` for unattended continuation: a retry of revision `0e9e39f249a16976918f6564b8830bc894c89659` still returned HTTP 403. No fallback was downloaded. The synthetic runner used local Llama 3.2 1B and 3B only. Eighteen fictional fixtures passed factor isolation. Thirty-six greedy calls finished with matching document-token counts and no silent truncation. Resume did not overwrite verified calls. Status `conditional_pass`. This is an operational check, not a scientific result. Clinical access remains false. Report: `docs/planning/SYNTHETIC_EXPLANATION_RUNNER_VALIDATION.md`. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-28 — Llama 3.1 8B file download refused
+
+Battery power is no longer a stop for this gate. A resumed download of `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659` was refused with HTTP 403 gated-repository access. Metadata for the revision remains readable. Weights were not downloaded. Conversion and synthetic runs were not started. Status `stopped_file_access_denied`. Nirman must accept the Llama 3.1 Community License on the official model page. Token not logged. No fallback model was used.
+
+## 2026-09-27 — Llama 3.1 8B synthetic feasibility stopped before download
+
+Official metadata access succeeded for `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659` (gated manual; 8,030,261,248 parameters). The Mac was on battery power, so the official snapshot was not downloaded and no synthetic generation was run. Status `stopped_before_download_not_on_ac_power`. Not a model rejection. Clinical inference remains unauthorized. Token not logged. Report: `docs/planning/LLAMA31_8B_SYNTHETIC_FEASIBILITY_GATE.md`.
+
+## 2026-09-27 — Professor-directed explanation and generalization plan
+
+Dr. Yunhe Feng’s current highest-priority direction, recorded this date: “I think it is more important to focus on the explanation and generalization. For example, how to explain the long context may lead to bad performance. Can we observe the similar patterns across models and datasets?” This is a plan, not a result and not an authorization. The oracle pilot is blocked until evidence sufficiency is reviewed. The draft larger-model pair is official Llama 3.1 8B Instruct, with Granite 3.3 8B Instruct as fallback. Neither was downloaded. EHRNoteQA remains conditionally viable; its official page contains two conflicting length labels, so 8192 tokens is not frozen. Status `explanation_generalization_draft_not_authorized`. Protocol: `docs/protocols/EXPLANATION_AND_GENERALIZATION_PROTOCOL_DRAFT_v1.md`. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-27 — Requirements audit and external-dataset feasibility
+
+No new inference. The failed untouched-population gate is preserved. The central hypothesis is not supported: the completed Llama sweeps do not contain a predefined comparability test, a substantially larger model, a successful compression-aware selector, or an untouched confirmation population. RQ1 is partial (context-length curves only). RQ2 is negative for the tested reranker. RQ3 is exploratory and not confirmatory. RQ4 is not tested. EHRNoteQA is the only conditionally viable external candidate found; access is credentialed and is not authorized by this decision. Status `requirements_audit_recorded_no_new_experiment`. Reports: `docs/planning/PROJECT_REQUIREMENTS_AND_EVIDENCE_AUDIT.md`, `docs/planning/EXTERNAL_VALIDATION_DATASET_FEASIBILITY.md`. Live Zotero API not retried (HTTP 401).
+
+## 2026-09-27 — Untouched-population confirmation stopped at the compatibility gate
+
+Metadata-only inspection. LongHealth has the same 20 patients and 400 five-choice questions already known to this project. Indices 0–9 and 10–19 were both previously scored. Official Task 2 reuses those questions with randomly sampled notes from other patients and an alternating unanswerable option; it is not an untouched population. No protocol freeze, no inference, no model load. Status `untouched_population_gate_stopped`. Report: `docs/planning/UNTOUCHED_POPULATION_COMPATIBILITY_GATE.md`. Live Zotero API not retried (HTTP 401).
+
 ## 2026-09-25 — RQ3 same-family scale comparison closed
 
 Exploratory only, not confirmatory. Official Llama 3.2 1B Instruct `9213176726f574b556790deb65791e0c5aa438b6` (1,235,814,400 parameters), local MLX 4-bit affine group 64, compared with saved Llama 3.2 3B Instruct `0cb88a4f764b7a12671c53f0838cd831a0843b95`. Tokenizer vocab IDs and chat template matched. Questions 0–9 and 10–19 were already used. On questions 0–9 the 1B descriptive peak is 1024 tokens (0.405) and accuracy then falls to 0.280 at maximum available context. The saved 3B curve stays near 0.70–0.73 after 1024 tokens, with a descriptive peak at 4096 (0.730). The 1B model does not benefit from more context than the 3B model. Gain from 512 to maximum available, 1B minus 3B: −0.145 (diagnostic 95% interval −0.245 to −0.040). Technical failures: 0. Quality-aware reranker was not rerun. Tasks 2 and 3 were not opened. No cloud inference. Status `rq3_model_scale_closed`. Aggregates: `docs/planning/rq3_model_scale_sanitized_aggregates.json`.

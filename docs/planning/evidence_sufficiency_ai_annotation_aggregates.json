@@ -1,0 +1,152 @@
+{
+  "by_evidence_mass": {
+    "high": {
+      "insufficient": 10,
+      "n": 14,
+      "small_cell": false,
+      "sufficient": 1,
+      "uncertain": 3
+    },
+    "low": {
+      "insufficient": 2,
+      "n": 22,
+      "small_cell": false,
+      "sufficient": 19,
+      "uncertain": 1
+    },
+    "middle": {
+      "insufficient": 8,
+      "n": 14,
+      "small_cell": false,
+      "sufficient": 5,
+      "uncertain": 1
+    }
+  },
+  "by_evidence_position": {
+    "high": {
+      "insufficient": 6,
+      "n": 10,
+      "small_cell": false,
+      "sufficient": 4,
+      "uncertain": 0
+    },
+    "low": {
+      "insufficient": 6,
+      "n": 24,
+      "small_cell": false,
+      "sufficient": 13,
+      "uncertain": 5
+    },
+    "middle": {
+      "insufficient": 8,
+      "n": 16,
+      "small_cell": false,
+      "sufficient": 8,
+      "uncertain": 0
+    }
+  },
+  "by_evidence_structure_label": {
+    "concentrated": {
+      "insufficient": 14,
+      "n": 41,
+      "small_cell": false,
+      "sufficient": 24,
+      "uncertain": 3
+    },
+    "distributed": {
+      "insufficient": 6,
+      "n": 9,
+      "small_cell": false,
+      "sufficient": 1,
+      "uncertain": 2
+    }
+  },
+  "by_supporting_documents": {
+    "one": {
+      "insufficient": 15,
+      "n": 42,
+      "small_cell": false,
+      "sufficient": 24,
+      "uncertain": 3
+    },
+    "several": {
+      "insufficient": 5,
+      "n": 8,
+      "small_cell": false,
+      "sufficient": 1,
+      "uncertain": 2
+    }
+  },
+  "confidence": {
+    "high": 35,
+    "low": 4,
+    "medium": 11
+  },
+  "conflicting_information": {
+    "no": 45,
+    "yes": 5
+  },
+  "evidence_complete": {
+    "complete": 23,
+    "incomplete": 17,
+    "partially_complete": 10
+  },
+  "mapping_opened_only_after_final_labels": true,
+  "methods": "AI-assisted evidence-sufficiency annotations reviewed and accepted at the workflow/result level by the research owner.",
+  "n_cards": 50,
+  "oracle_decision": "FAIL",
+  "oracle_reason": "Fewer than 60 percent of cards were labeled sufficient, and poor span boundaries were common.",
+  "outside_clinical_knowledge": {
+    "no": 47,
+    "yes": 3
+  },
+  "pass_agreement": {
+    "agreed_fields": 420,
+    "cards_with_any_disagreement": 10,
+    "disagreed_fields": 30,
+    "disagreements_by_field": {
+      "candidate_evidence_sufficient": 10,
+      "confidence": 7,
+      "contains_competing_or_conflicting_information": 1,
+      "evidence_complete": 0,
+      "evidence_structure": 0,
+      "gold_answer_supported": 10,
+      "requires_outside_clinical_knowledge": 0,
+      "requires_temporal_ordering": 1,
+      "span_boundary_quality": 1
+    },
+    "field_agreement_rate": 0.9333,
+    "fields_compared": 450
+  },
+  "passes": 2,
+  "patient_coverage": {
+    "max_items": 3,
+    "min_items": 2,
+    "n_patients": 20
+  },
+  "small_strata": 28,
+  "span_boundary": {
+    "good": 24,
+    "poor": 16,
+    "usable_but_imperfect": 10
+  },
+  "status": "evidence_sufficiency_ai_annotation_complete_pending_owner_decision",
+  "strata_used": 28,
+  "sufficiency": {
+    "insufficient": 20,
+    "insufficient_percent": 40.0,
+    "sufficient": 25,
+    "sufficient_percent": 50.0,
+    "uncertain": 5,
+    "uncertain_percent": 10.0
+  },
+  "temporal_ordering": {
+    "no": 43,
+    "uncertain": 1,
+    "yes": 6
+  },
+  "usable_explicit_subset": {
+    "definition": "sufficient, good span boundary, and complete evidence",
+    "n": 20
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "algorithm": "seeded_sha256_rank_within_level_by_note_count_largest_remainder",
+  "confirmation_membership_sha256": "075aadf0ca26abdbe15b4087f4941f5a880e7e2472f25533abb785c38f4df8b0",
+  "development_membership_sha256": "45685901772d64a23f591077b629a4d1aecdab2fd310395971043c464e95e963",
+  "labels_used": false,
+  "mapping_sha256": "5eeeddf359f3886ee1e8b07ff15da406e7310a52b35fbec1b7e87ff9a1b7d5f9",
+  "n_confirmation": 770,
+  "n_development": 192,
+  "n_population": 962,
+  "outcomes_used": false,
+  "overlap_items": 0,
+  "overlap_patients": 0,
+  "protocol_id": "ehrnoteqa_context_amount_v1",
+  "seed": 20261016,
+  "strata": {
+    "level1|1": {
+      "confirmation": 212,
+      "development": 52,
+      "population": 264
+    },
+    "level1|2": {
+      "confirmation": 212,
+      "development": 53,
+      "population": 265
+    },
+    "level2|1": {
+      "confirmation": 116,
+      "development": 29,
+      "population": 145
+    },
+    "level2|2": {
+      "confirmation": 115,
+      "development": 29,
+      "population": 144
+    },
+    "level2|3": {
+      "confirmation": 115,
+      "development": 29,
+      "population": 144
+    }
+  },
+  "text_used": false
+}

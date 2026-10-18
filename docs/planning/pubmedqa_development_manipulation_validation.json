@@ -1,0 +1,34 @@
+{
+  "adjudication_count": 216,
+  "amendment_sha256": "33d342895815d02ab8a6fcab4dcba747b40fc0d08bfd95150a1558fe945df7c4",
+  "attempted": 500,
+  "confirmation_identity_sha256": "406e3b89eff577ed38571eca5a5819734a6f49ac0437d171b6c64e5c3cd195f8",
+  "confirmation_records_written": 0,
+  "cross_tokenizer_compatible": true,
+  "decision": "PASS",
+  "development_identity_sha256": "e972a379009869e03bfce9c7b57d8acd319daa902b9f492d0b7d2e76642cb878",
+  "failure_reasons": {
+    "no identifiable question-relevant source claim": 94,
+    "token-count failure": 5
+  },
+  "inference_authorized": false,
+  "inference_ran": false,
+  "invalid": 99,
+  "model_weights_loaded": false,
+  "neutral_block_sha256": "c3959e0bf9175b048adca14f044182b50fed380324ca6dbf911035113ebb2c6f",
+  "protocol_sha256": "69b417b529fab5cacac745e3b2d6a193f697d5b817ad53d96a5bb56e54c1cf03",
+  "uncertain": 0,
+  "valid": 401,
+  "valid_by_label": {
+    "maybe": 45,
+    "no": 139,
+    "yes": 217
+  },
+  "valid_by_length": {
+    "long": 102,
+    "middle": 212,
+    "short": 87
+  },
+  "validation": "AI-assisted development validation. Not clinician-validated.",
+  "validation_agreement": 0.568
+}

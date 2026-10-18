@@ -1,0 +1,18 @@
+{
+  "protocol_id": "candidate_evidence_sufficiency_review_v1",
+  "status": "candidate_span_oracle_fail_closed",
+  "seed": 20260928,
+  "packet_size": 50,
+  "algorithm": "two_per_patient_then_rarest_stratum",
+  "inference_authorized": false,
+  "scientific_execution_authorized": false,
+  "corruption_authorized": false,
+  "retrieval_authorized": false,
+  "longhealth_general_access_authorized": false,
+  "packet_generation_authorized": false,
+  "open_task2": false,
+  "open_task3": false,
+  "external_inference_authorized": false,
+  "ehrnoteqa_access_authorized": false,
+  "ai_labels_authorized": false
+}

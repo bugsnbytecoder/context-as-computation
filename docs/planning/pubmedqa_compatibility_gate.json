@@ -1,0 +1,247 @@
+{
+  "budget_frozen_as_4k_or_8k": false,
+  "decision": "CONDITIONAL_PASS",
+  "inference_performed": false,
+  "population": {
+    "character_lengths": {
+      "max": 2725,
+      "mean": 1341.26,
+      "median": 1336,
+      "min": 293,
+      "n": 1000,
+      "p25": 1131,
+      "p75": 1528,
+      "p90": 1764,
+      "p95": 1933
+    },
+    "context_sections": {
+      "max": 9,
+      "mean": 3.36,
+      "median": 3,
+      "min": 1,
+      "n": 1000,
+      "p25": 3,
+      "p75": 3,
+      "p90": 5,
+      "p95": 6
+    },
+    "evidence_spans": false,
+    "items_with_temporal_language": 771,
+    "label_counts": {
+      "maybe": 110,
+      "no": 338,
+      "yes": 552
+    },
+    "long_answer_present": 1000,
+    "n_items": 1000,
+    "n_unique_identifiers": 1000,
+    "natural_contradiction_labels": false,
+    "natural_staleness_labels": false,
+    "original_context_excludes_conclusion": true,
+    "publication_year_present": true,
+    "section_headings_are_not_evidence_spans": true,
+    "staleness_included": false
+  },
+  "reason": "PQA-L can host a fixed-length contradiction test. Abstracts are too short for a natural 4K or 8K budget curve. Staleness has no label and is excluded.",
+  "software": {
+    "python": "3.13.2",
+    "transformers": "5.17.0"
+  },
+  "source": {
+    "download_date": "2026-10-02",
+    "files": [
+      "data/ori_pqal.json",
+      "data/test_ground_truth.json"
+    ],
+    "license": "MIT",
+    "pqa_l_sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d",
+    "repository": "https://github.com/pubmedqa/pubmedqa",
+    "revision": "1cbae8e92f72f20c8d3747cbb3bf5bc53554d997",
+    "test_identity_file_sha256": "939fe566f09017d13b1ca64d2ddfee0bc2374b366048152997669cccedc44d51"
+  },
+  "split": {
+    "confirmation_identity_sha256": "406e3b89eff577ed38571eca5a5819734a6f49ac0437d171b6c64e5c3cd195f8",
+    "confirmation_n": 500,
+    "development_identity_sha256": "e972a379009869e03bfce9c7b57d8acd319daa902b9f492d0b7d2e76642cb878",
+    "development_n": 500,
+    "disjoint": true,
+    "paper": "500 PQA-L items for 10-fold cross-validation and 500 for the test set",
+    "rule": "official published test identities; remainder is the 10-fold development pool"
+  },
+  "staleness_included": false,
+  "tokenization": {
+    "added_block_tokens": 128,
+    "document_token_ids_equal_across_models": true,
+    "long_context_budget_supported": false,
+    "models": {
+      "llama31_8b": {
+        "document_tokens": {
+          "max": 702,
+          "mean": 299.54,
+          "median": 296,
+          "min": 56,
+          "n": 1000,
+          "p25": 237,
+          "p75": 351,
+          "p90": 410,
+          "p95": 452,
+          "share_reaching": {
+            "1024": 0.0,
+            "2048": 0.0,
+            "4096": 0.0,
+            "512": 0.019,
+            "8192": 0.0
+          }
+        },
+        "frozen_date_present": true,
+        "question_tokens": {
+          "max": 53,
+          "mean": 18.67,
+          "median": 18,
+          "min": 6,
+          "n": 1000,
+          "p25": 14,
+          "p75": 22,
+          "p90": 28,
+          "p95": 30
+        },
+        "template_overhead_tokens": {
+          "max": 160,
+          "mean": 125.69,
+          "median": 125,
+          "min": 113,
+          "n": 1000,
+          "p25": 121,
+          "p75": 129,
+          "p90": 135,
+          "p95": 137
+        },
+        "total_prompt_tokens": {
+          "max": 838,
+          "mean": 425.23,
+          "median": 422,
+          "min": 177,
+          "n": 1000,
+          "p25": 363,
+          "p75": 479,
+          "p90": 537,
+          "p95": 579
+        }
+      },
+      "llama32_1b": {
+        "document_tokens": {
+          "max": 702,
+          "mean": 299.54,
+          "median": 296,
+          "min": 56,
+          "n": 1000,
+          "p25": 237,
+          "p75": 351,
+          "p90": 410,
+          "p95": 452,
+          "share_reaching": {
+            "1024": 0.0,
+            "2048": 0.0,
+            "4096": 0.0,
+            "512": 0.019,
+            "8192": 0.0
+          }
+        },
+        "frozen_date_present": true,
+        "question_tokens": {
+          "max": 53,
+          "mean": 18.67,
+          "median": 18,
+          "min": 6,
+          "n": 1000,
+          "p25": 14,
+          "p75": 22,
+          "p90": 28,
+          "p95": 30
+        },
+        "template_overhead_tokens": {
+          "max": 160,
+          "mean": 125.69,
+          "median": 125,
+          "min": 113,
+          "n": 1000,
+          "p25": 121,
+          "p75": 129,
+          "p90": 135,
+          "p95": 137
+        },
+        "total_prompt_tokens": {
+          "max": 838,
+          "mean": 425.23,
+          "median": 422,
+          "min": 177,
+          "n": 1000,
+          "p25": 363,
+          "p75": 479,
+          "p90": 537,
+          "p95": 579
+        }
+      },
+      "llama32_3b": {
+        "document_tokens": {
+          "max": 702,
+          "mean": 299.54,
+          "median": 296,
+          "min": 56,
+          "n": 1000,
+          "p25": 237,
+          "p75": 351,
+          "p90": 410,
+          "p95": 452,
+          "share_reaching": {
+            "1024": 0.0,
+            "2048": 0.0,
+            "4096": 0.0,
+            "512": 0.019,
+            "8192": 0.0
+          }
+        },
+        "frozen_date_present": true,
+        "question_tokens": {
+          "max": 53,
+          "mean": 18.67,
+          "median": 18,
+          "min": 6,
+          "n": 1000,
+          "p25": 14,
+          "p75": 22,
+          "p90": 28,
+          "p95": 30
+        },
+        "template_overhead_tokens": {
+          "max": 160,
+          "mean": 125.69,
+          "median": 125,
+          "min": 113,
+          "n": 1000,
+          "p25": 121,
+          "p75": 129,
+          "p90": 135,
+          "p95": 137
+        },
+        "total_prompt_tokens": {
+          "max": 838,
+          "mean": 425.23,
+          "median": 422,
+          "min": 177,
+          "n": 1000,
+          "p25": 363,
+          "p75": 479,
+          "p90": 537,
+          "p95": 579
+        }
+      }
+    }
+  },
+  "tokenizer_sha256": {
+    "llama31_8b": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+    "llama32_1b": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+    "llama32_3b": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  "weights_loaded": false
+}

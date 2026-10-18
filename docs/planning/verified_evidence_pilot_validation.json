@@ -1,0 +1,38 @@
+{
+  "blocked_families": [
+    "staleness",
+    "contradiction"
+  ],
+  "budget": 4096,
+  "config_sha256_before_inference": "cd61099982c469a262aa98efb407494e4fe9953f80827f4253d354a12dcd6c6e",
+  "document_token_ids_equal": true,
+  "exclusions": {
+    "dispersion": {
+      "distribution_not_isolated": 4
+    },
+    "evidence_focused_control": {},
+    "irrelevance": {
+      "not_isolated": 1,
+      "prompt_span_failed": 5
+    },
+    "lexical_lure": {
+      "lure_not_isolated": 14,
+      "prompt_span_failed": 2
+    },
+    "position_late": {},
+    "redundancy": {
+      "prompt_span_failed": 2
+    }
+  },
+  "identity_sha256": "4b73fca574b7eda13e5c7be887eb644a8f823febbb72fba61133c88b420c1940",
+  "n_items": 20,
+  "protocol_sha256": "a4fb62b06771619f4f4b5040977b7a65b8735e1e3560bbbbd714ba73da6004dd",
+  "validated": {
+    "dispersion": 16,
+    "evidence_focused_control": 20,
+    "irrelevance": 14,
+    "lexical_lure": 4,
+    "position_late": 20,
+    "redundancy": 18
+  }
+}

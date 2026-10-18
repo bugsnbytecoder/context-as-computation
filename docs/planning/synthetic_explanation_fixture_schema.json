@@ -1,0 +1,30 @@
+{
+  "schema": "synthetic_explanation_condition_v1",
+  "seed": 20260928,
+  "question": "fixed across every condition",
+  "choices": ["A", "B", "C", "D", "E"],
+  "gold": "A",
+  "prompt_id": "llama32_3b_mcq_v1",
+  "decoding": {"temperature": 0, "sampling": false, "max_tokens": 64, "thinking": false},
+  "fields": [
+    "condition_id",
+    "manipulation",
+    "role",
+    "requested_document_tokens",
+    "document_token_ids",
+    "document_text",
+    "evidence_span",
+    "evidence_spans"
+  ],
+  "manipulations": {
+    "context_length": [1024, 4096, 8192],
+    "irrelevance": ["control", "modified"],
+    "redundancy": ["control", "modified"],
+    "staleness": ["control", "modified"],
+    "contradiction": ["control", "modified"],
+    "evidence_position": ["beginning", "middle", "end"],
+    "evidence_dispersion": ["concentrated", "distributed"],
+    "lexical_lure": ["control", "modified"]
+  },
+  "content": "fictional nonclinical town-garden examples only"
+}

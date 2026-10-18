@@ -1,0 +1,53 @@
+{
+  "accuracy_calculation_authorized": false,
+  "authorized_by": null,
+  "confirmation_access": false,
+  "confirmation_access_authorized": false,
+  "execute_inference": false,
+  "external_inference": false,
+  "external_network_authorized": false,
+  "history": [
+    {
+      "authorized_by": "Nirman Khadka",
+      "authorized_scope": "ehrnoteqa_stage_e1_development_192_only",
+      "config_sha256": "fa3b07bc536b8135e4a973fd466426e6e277fda3a50e6bf349749e30c0a3b14f",
+      "mapping_sha256": "5eeeddf359f3886ee1e8b07ff15da406e7310a52b35fbec1b7e87ff9a1b7d5f9",
+      "opened_at": "2026-10-16T05:05:34Z",
+      "protocol_sha256": "afddefb8f4a149db3d05e4db485ddf8b027c2feab6196543e891da913ddf2211",
+      "starting_commit": "ea95d9d51700b89600239feb86352ce35dd458c1"
+    },
+    {
+      "closed_at": "2026-10-16T16:41:02Z",
+      "status": "ehrnoteqa_stage_e1_complete_execution_closed"
+    },
+    {
+      "authorized_by": "Nirman Khadka",
+      "authorized_scope": "ehrnoteqa_stage_e2_confirmation_770_only",
+      "config_sha256": "fa3b07bc536b8135e4a973fd466426e6e277fda3a50e6bf349749e30c0a3b14f",
+      "mapping_sha256": "5eeeddf359f3886ee1e8b07ff15da406e7310a52b35fbec1b7e87ff9a1b7d5f9",
+      "opened_at": "2026-10-17T01:38:54Z",
+      "protocol_sha256": "afddefb8f4a149db3d05e4db485ddf8b027c2feab6196543e891da913ddf2211",
+      "starting_commit": "06cc7348db1eceba27847cbba7809cbc7a23faf5"
+    },
+    {
+      "closed_at": "2026-10-18T15:23:01Z",
+      "status": "ehrnoteqa_stage_e2_complete_execution_closed"
+    }
+  ],
+  "inference_performed": true,
+  "load_model": false,
+  "model_inference_authorized": false,
+  "model_loading_authorized": false,
+  "open_unrelated_mimic_data": false,
+  "protocol_id": "ehrnoteqa_context_amount_v1",
+  "real_prompt_execution_authorized": false,
+  "retrieval_authorized": false,
+  "scientific_execution_authorized": false,
+  "stage_e1_authorized": false,
+  "stage_e1_status": "completed_pending_human_review",
+  "stage_e2_authorized": false,
+  "stage_e2_status": "completed_pending_human_review",
+  "status": "ehrnoteqa_stage_e2_complete_execution_closed",
+  "timing_inference_authorized": false,
+  "weights_loaded": false
+}

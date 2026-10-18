@@ -1,0 +1,18 @@
+{
+  "status": "conditional_pass",
+  "purpose": "operational_validation_only",
+  "scientific_execution_authorized": false,
+  "clinical_access_authorized": false,
+  "longhealth_authorized": false,
+  "ehrnoteqa_authorized": false,
+  "mimic_authorized": false,
+  "synthetic_execution_authorized": false,
+  "llama31_8b_included": true,
+  "llama31_8b_feasibility": "CONDITIONAL_PASS",
+  "tokenizer_class": "token_ids_compatible_but_files_differ",
+  "context_token_ids_match": true,
+  "models": ["llama32_1b", "llama32_3b", "llama31_8b"],
+  "preserved_calls": {"llama32_1b": 18, "llama32_3b": 18},
+  "llama31_8b_calls": 18,
+  "seed": 20260928
+}

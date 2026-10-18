@@ -1,0 +1,20 @@
+{
+  "algorithm": "two_per_patient_then_rarest_stratum",
+  "card_audit": {
+    "card_count": 50,
+    "exact_span_blocks": 1,
+    "issue_counts": {},
+    "padded_span_blocks": 102,
+    "structurally_incomplete_cards": 0
+  },
+  "coverage": {
+    "min_items_per_patient": 2,
+    "n_items": 50,
+    "n_patients": 20,
+    "n_strata_used": 28
+  },
+  "order_sha256": "d2e29ef7787a5c5255b3ea8989d978de825365e8f82dc63561cbf0cc9e79b62b",
+  "seed": 20260928,
+  "selection_sha256": "cc446a0bb1af0d1921eac0ad26f353c19e5ddcee08295b8116a89b38a9e1dce5",
+  "status": "evidence_sufficiency_packet_ready_pending_nirman_review"
+}

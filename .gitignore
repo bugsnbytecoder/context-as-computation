@@ -20,11 +20,18 @@ artifacts/stage_c/
 artifacts/performance_drop/
 artifacts/quality_aware_bm25/
 artifacts/rq3_model_scale/
+artifacts/oracle_evidence_review/
+artifacts/verified_evidence_pilot/
+artifacts/synthetic_mechanism/
+artifacts/pubmedqa_mechanism/
 
 # OS
 .DS_Store
 
 # Generated / restricted data
+# Anchored: ignore the entire credentialed PhysioNet tree and never track it.
+/physionet-protected/
+
 data/external/**
 data/processed/**
 !data/external/.gitkeep

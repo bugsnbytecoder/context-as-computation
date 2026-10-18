@@ -1,0 +1,10 @@
+{
+  "model_id": "llama31_8b_instruct",
+  "official_repository": "meta-llama/Llama-3.1-8B-Instruct",
+  "exact_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "approval_status": "synthetic_feasibility_conditional_pass",
+  "scientific_execution_approved": false,
+  "feasibility_decision": "CONDITIONAL_PASS",
+  "tokenizer_class": "token_ids_compatible_but_files_differ",
+  "note": "Official weights were converted locally to MLX 4-bit affine group 64. Synthetic feasibility is a conditional pass because the chat template differs from Llama 3.2 while context token IDs match. This is not scientific approval."
+}

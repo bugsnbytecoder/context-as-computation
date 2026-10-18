@@ -1,0 +1,423 @@
+{
+  "adaptive_policy": {
+    "frozen_before_stage_e2": false,
+    "label": "post_hoc_exploratory",
+    "models": {
+      "llama31_8b": {
+        "always_2048": {
+          "accuracy": 0.7532467532467533,
+          "correct": 580,
+          "mean_document_tokens": 1916.0987012987014,
+          "mean_end_to_end_s": 26.391498477874073
+        },
+        "always_full": {
+          "accuracy": 0.8181818181818182,
+          "correct": 630,
+          "mean_document_tokens": 2975.0012987012988,
+          "mean_end_to_end_s": 37.70699573998527
+        },
+        "contrasts": {
+          "full_minus_2048_accuracy_all_items": {
+            "ci95": {
+              "high": 0.09090909090909094,
+              "low": 0.038961038961038974
+            },
+            "difference": 0.06493506493506496,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "policy_minus_always_2048_accuracy": {
+            "ci95": {
+              "high": 0.08571428571428574,
+              "low": 0.036363636363636376
+            },
+            "difference": 0.061038961038961004,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "policy_minus_always_full_accuracy": {
+            "ci95": {
+              "high": 0.003896103896103953,
+              "low": -0.012987012987012991
+            },
+            "difference": -0.003896103896103953,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "time_savings_versus_always_full": {
+            "baseline_mean": 37.70699573998527,
+            "ci95": {
+              "high": 0.02003971130365764,
+              "low": 0.009439937590987428
+            },
+            "policy_mean": 37.15739191275993,
+            "replicates": 10000,
+            "savings_fraction": 0.01457564614840235,
+            "seed": 20261016
+          },
+          "token_savings_versus_always_full": {
+            "baseline_mean": 2975.0012987012988,
+            "ci95": {
+              "high": 0.021531472224817078,
+              "low": 0.015973409010311922
+            },
+            "policy_mean": 2919.412987012987,
+            "replicates": 10000,
+            "savings_fraction": 0.018685138629209456,
+            "seed": 20261016
+          }
+        },
+        "identical_stream_items": 223,
+        "level1_items": 424,
+        "level2_items": 346,
+        "level_policy": {
+          "accuracy": 0.8142857142857143,
+          "correct": 627,
+          "mean_document_tokens": 2919.412987012987,
+          "mean_end_to_end_s": 37.15739191275993,
+          "rule": "Level 1 uses P_2048; Level 2 uses P_full; full length at or below 2048 reuses the identical stream"
+        },
+        "n": 770
+      },
+      "llama32_1b": {
+        "always_2048": {
+          "accuracy": 0.43116883116883115,
+          "correct": 332,
+          "mean_document_tokens": 1916.0987012987014,
+          "mean_end_to_end_s": 3.2060681149224424
+        },
+        "always_full": {
+          "accuracy": 0.43376623376623374,
+          "correct": 334,
+          "mean_document_tokens": 2975.0012987012988,
+          "mean_end_to_end_s": 4.54171024404947
+        },
+        "contrasts": {
+          "full_minus_2048_accuracy_all_items": {
+            "ci95": {
+              "high": 0.03116883116883118,
+              "low": -0.027272727272727282
+            },
+            "difference": 0.0025974025974025983,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "policy_minus_always_2048_accuracy": {
+            "ci95": {
+              "high": 0.024675324675324628,
+              "low": -0.025974025974025983
+            },
+            "difference": -0.0012987012987012991,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "policy_minus_always_full_accuracy": {
+            "ci95": {
+              "high": 0.010389610389610393,
+              "low": -0.018181818181818188
+            },
+            "difference": -0.0038961038961038974,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "time_savings_versus_always_full": {
+            "baseline_mean": 4.54171024404947,
+            "ci95": {
+              "high": 0.018830090894563285,
+              "low": 0.012257402195094113
+            },
+            "policy_mean": 4.47167571341247,
+            "replicates": 10000,
+            "savings_fraction": 0.015420299154654083,
+            "seed": 20261016
+          },
+          "token_savings_versus_always_full": {
+            "baseline_mean": 2975.0012987012988,
+            "ci95": {
+              "high": 0.021531472224817078,
+              "low": 0.015973409010311922
+            },
+            "policy_mean": 2919.412987012987,
+            "replicates": 10000,
+            "savings_fraction": 0.018685138629209456,
+            "seed": 20261016
+          }
+        },
+        "identical_stream_items": 223,
+        "level1_items": 424,
+        "level2_items": 346,
+        "level_policy": {
+          "accuracy": 0.42987012987012985,
+          "correct": 331,
+          "mean_document_tokens": 2919.412987012987,
+          "mean_end_to_end_s": 4.47167571341247,
+          "rule": "Level 1 uses P_2048; Level 2 uses P_full; full length at or below 2048 reuses the identical stream"
+        },
+        "n": 770
+      },
+      "llama32_3b": {
+        "always_2048": {
+          "accuracy": 0.6922077922077922,
+          "correct": 533,
+          "mean_document_tokens": 1916.0987012987014,
+          "mean_end_to_end_s": 10.564198691949745
+        },
+        "always_full": {
+          "accuracy": 0.7727272727272727,
+          "correct": 595,
+          "mean_document_tokens": 2975.0012987012988,
+          "mean_end_to_end_s": 15.124666311579164
+        },
+        "contrasts": {
+          "full_minus_2048_accuracy_all_items": {
+            "ci95": {
+              "high": 0.10779220779220777,
+              "low": 0.051948051948051965
+            },
+            "difference": 0.08051948051948055,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "policy_minus_always_2048_accuracy": {
+            "ci95": {
+              "high": 0.09870129870129873,
+              "low": 0.04675324675324677
+            },
+            "difference": 0.07272727272727275,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "policy_minus_always_full_accuracy": {
+            "ci95": {
+              "high": 0.0012987012987013546,
+              "low": -0.018181818181818188
+            },
+            "difference": -0.007792207792207795,
+            "n": 770,
+            "replicates": 10000,
+            "seed": 20261016
+          },
+          "time_savings_versus_always_full": {
+            "baseline_mean": 15.124666311579164,
+            "ci95": {
+              "high": 0.018638492291851296,
+              "low": 0.013019864078404214
+            },
+            "policy_mean": 14.885877786796728,
+            "replicates": 10000,
+            "savings_fraction": 0.015788019375979467,
+            "seed": 20261016
+          },
+          "token_savings_versus_always_full": {
+            "baseline_mean": 2975.0012987012988,
+            "ci95": {
+              "high": 0.021531472224817078,
+              "low": 0.015973409010311922
+            },
+            "policy_mean": 2919.412987012987,
+            "replicates": 10000,
+            "savings_fraction": 0.018685138629209456,
+            "seed": 20261016
+          }
+        },
+        "identical_stream_items": 223,
+        "level1_items": 424,
+        "level2_items": 346,
+        "level_policy": {
+          "accuracy": 0.7649350649350649,
+          "correct": 589,
+          "mean_document_tokens": 2919.412987012987,
+          "mean_end_to_end_s": 14.885877786796728,
+          "rule": "Level 1 uses P_2048; Level 2 uses P_full; full length at or below 2048 reuses the identical stream"
+        },
+        "n": 770
+      }
+    },
+    "not_a_validated_deployment_policy": true,
+    "not_an_optimized_selector": true,
+    "not_confirmation": true
+  },
+  "analysis_class": "existing_results_only",
+  "central_hypothesis_status": "not_supported",
+  "central_hypothesis_wording": "Compact high-utility context has not been shown to make the 1B model comparable to a larger model on unfiltered context.",
+  "checkpoint_safe_field_sha256": "dcfa3ecaa4ca7a4d5c2eae8a0e5732986d493b79b48a7c12930d1044dc50dda8",
+  "claim_separation": {
+    "confirmed_within_ehrnoteqa": "3B and 8B full-minus-2048 common benefit on 547 confirmation items",
+    "contradicted": "quality-aware reranker did not beat BM25; context does not substitute for scale",
+    "different_across_datasets": "LongHealth 3B maximum versus 2048 point difference is zero; EHRNoteQA 3B and 8B effects are positive",
+    "exploratory": "Level 1 uses 2048 and Level 2 uses full context, computed after E2",
+    "replicated_between_development_and_confirmation": "positive direction for 3B and 8B inside EHRNoteQA",
+    "unsupported": "central hypothesis; clinical validation; a cause for the dataset difference; a deployment policy"
+  },
+  "ehrnoteqa_confirmation": {
+    "all_item_accuracy": {
+      "llama31_8b": {
+        "P_2048": 0.7532467532467533,
+        "P_full": 0.8181818181818182
+      },
+      "llama32_1b": {
+        "P_2048": 0.43116883116883115,
+        "P_full": 0.43376623376623374
+      },
+      "llama32_3b": {
+        "P_2048": 0.6922077922077922,
+        "P_full": 0.7727272727272727
+      }
+    },
+    "decision": "common_long_context_benefit",
+    "effects": {
+      "llama31_8b": {
+        "ci95": {
+          "high": 0.12797074954296161,
+          "low": 0.054844606946983565
+        },
+        "difference": 0.09140767824497265,
+        "holm_corrected_interval": {
+          "high": 0.12797074954296161,
+          "holm_alpha": 0.05,
+          "low": 0.054844606946983565
+        }
+      },
+      "llama32_1b": {
+        "ci95": {
+          "high": 0.04570383912248627,
+          "low": -0.036563071297989025
+        },
+        "difference": 0.0036563071297988636,
+        "holm_corrected_interval": null
+      },
+      "llama32_3b": {
+        "ci95": {
+          "high": 0.15356489945155394,
+          "low": 0.07312614259597816
+        },
+        "difference": 0.11334552102376594,
+        "holm_corrected_interval": {
+          "high": 0.15904936014625226,
+          "holm_alpha": 0.025,
+          "low": 0.06946983546617913
+        }
+      }
+    },
+    "level1": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.8514150943396226,
+          "correct": 361,
+          "total": 424
+        },
+        "P_full": {
+          "accuracy": 0.8584905660377359,
+          "correct": 364,
+          "total": 424
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.45990566037735847,
+          "correct": 195,
+          "total": 424
+        },
+        "P_full": {
+          "accuracy": 0.4669811320754717,
+          "correct": 198,
+          "total": 424
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.7924528301886793,
+          "correct": 336,
+          "total": 424
+        },
+        "P_full": {
+          "accuracy": 0.8066037735849056,
+          "correct": 342,
+          "total": 424
+        }
+      }
+    },
+    "level2": {
+      "llama31_8b": {
+        "P_2048": {
+          "accuracy": 0.6329479768786127,
+          "correct": 219,
+          "total": 346
+        },
+        "P_full": {
+          "accuracy": 0.7687861271676301,
+          "correct": 266,
+          "total": 346
+        }
+      },
+      "llama32_1b": {
+        "P_2048": {
+          "accuracy": 0.3959537572254335,
+          "correct": 137,
+          "total": 346
+        },
+        "P_full": {
+          "accuracy": 0.3930635838150289,
+          "correct": 136,
+          "total": 346
+        }
+      },
+      "llama32_3b": {
+        "P_2048": {
+          "accuracy": 0.569364161849711,
+          "correct": 197,
+          "total": 346
+        },
+        "P_full": {
+          "accuracy": 0.7312138728323699,
+          "correct": 253,
+          "total": 346
+        }
+      }
+    },
+    "patients": 770,
+    "primary_n": 547
+  },
+  "ehrnoteqa_development_effects": {
+    "llama31_8b": 0.19259259259259254,
+    "llama32_3b": 0.15555555555555556
+  },
+  "future_experiment_authorized": false,
+  "longhealth_stage_c_3b": {
+    "accuracy": {
+      "16384": 0.70625,
+      "2048": 0.70625,
+      "4096": 0.70625,
+      "8192": 0.675
+    },
+    "max_minus_2048_point_difference": 0.0,
+    "mean_effective_tokens_at_requested_maximum": 11346.5875,
+    "n": 160
+  },
+  "narrower_supported_statement": "Inside the EHRNoteQA confirmation set, full discharge context improved 3B and 8B accuracy relative to 2,048 tokens. The 1B effect was near zero. The LongHealth 3B maximum-context point estimate matched 2,048 tokens.",
+  "new_dataset": false,
+  "new_inference": false,
+  "observations_pooled_across_datasets": false,
+  "protocol_changed": false,
+  "recommended_next_focus": "manuscript_completion",
+  "source_sha256": {
+    "configs/ehrnoteqa_context_amount_protocol_v1.json": "fa3b07bc536b8135e4a973fd466426e6e277fda3a50e6bf349749e30c0a3b14f",
+    "docs/planning/ehrnoteqa_context_amount_protocol_manifest.json": "608f4a4a7e136db4077f171453b90f992a85e5ce7dd27ac2379c4078206166b8",
+    "docs/planning/ehrnoteqa_stage_e1_aggregates.json": "a4239e7ef54bacb3f7b46f56cc3f0e1975e6418228136238debd3307c6ef5b2a",
+    "docs/planning/ehrnoteqa_stage_e2_aggregates.json": "3bc69dab94aaa59679dec53cee3ddd894c084c296dea20bbcc9e4616a521a628",
+    "docs/planning/pubmedqa_closeout.json": "7b8200f2aab592ae618c9c2b35272de35e2e511df39d197a841403f933b670b5",
+    "docs/planning/quality_aware_bm25_sanitized_aggregates.json": "c68299af9808bf2b9d5a17758fff6207dd047fe4bc22774ff870f45266e563f2",
+    "docs/planning/rq3_model_scale_sanitized_aggregates.json": "535f3c84a658bb87cca66f53cf7d208528574bba449b1b36a9bfada16f68e06e",
+    "docs/planning/stage_c_sanitized_aggregates.json": "86b0bc153250a975efdc93079183c768f53a5d835df0d083d90af369c028fd95",
+    "docs/planning/synthetic_mechanism_results.json": "33d6464b84963d2e98ed4d6ef06387cd5842b30b7e0e469d2e93ba0a678ac108",
+    "docs/protocols/EHRNOTEQA_CONTEXT_AMOUNT_PROTOCOL_v1.md": "afddefb8f4a149db3d05e4db485ddf8b027c2feab6196543e891da913ddf2211"
+  }
+}
