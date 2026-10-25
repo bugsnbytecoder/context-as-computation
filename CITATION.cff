@@ -10,8 +10,8 @@ authors:
     given-names: Yunhe
     affiliation: "Responsible AI Lab, University of North Texas"
 date-released: "2026-10-19"
-url: "https://github.com/bugsnbytecoder/ResponsibleAILabs"
-repository-code: "https://github.com/bugsnbytecoder/ResponsibleAILabs"
+url: "https://github.com/bugsnbytecoder/context-as-computation"
+repository-code: "https://github.com/bugsnbytecoder/context-as-computation"
 abstract: "A comparison of context amount, model scale, and local computational cost on LongHealth and EHRNoteQA. Full question-linked discharge context improved held-out accuracy for 3B and 8B local readers. The same benefit did not appear reliably for a 1B reader or for the longest BM25-selected LongHealth context."
 keywords:
   - clinical question answering

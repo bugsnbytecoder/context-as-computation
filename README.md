@@ -7,7 +7,7 @@ Responsible AI Lab, University of North Texas
 
 A longer clinical record is not free for a model that runs on one machine. Extra text can supply the answer, or it can add material the model does not use. This repository contains the code, protocols, sanitized results, figures, and manuscript for a comparison of context amount, model scale, and local computational cost.
 
-Repository: [https://github.com/bugsnbytecoder/ResponsibleAILabs](https://github.com/bugsnbytecoder/ResponsibleAILabs)
+Repository: [https://github.com/bugsnbytecoder/context-as-computation](https://github.com/bugsnbytecoder/context-as-computation)
 
 ## Research questions
 
@@ -125,7 +125,7 @@ Khadka, Nirman, and Yunhe Feng. *When Does More Clinical Context Help? Task- and
 
 ## Contact
 
-Questions about the repository can be reported as issues at [https://github.com/bugsnbytecoder/ResponsibleAILabs/issues](https://github.com/bugsnbytecoder/ResponsibleAILabs/issues).
+Questions about the repository can be reported as issues at [https://github.com/bugsnbytecoder/context-as-computation/issues](https://github.com/bugsnbytecoder/context-as-computation/issues).
 
 Responsible AI Lab, University of North Texas.
 

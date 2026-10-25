@@ -1,6 +1,6 @@
 # Unresolved manuscript decisions
 
-The code link in the abstract is `https://github.com/bugsnbytecoder/ResponsibleAILabs`. That repository is private. It must be made public, and kept accessible, before the paper is submitted to a conference or journal.
+The code link in the abstract is `https://github.com/bugsnbytecoder/context-as-computation`. That repository is private. It must be made public, and kept accessible, before the paper is submitted to a conference or journal.
 
 Nirman or Dr. Feng still need to decide these.
 
