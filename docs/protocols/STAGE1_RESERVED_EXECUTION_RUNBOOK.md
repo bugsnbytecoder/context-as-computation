@@ -8,7 +8,7 @@ Default run ID: `stage1_task1_reserved_evaluation_v1_1`.
 
 ## Prerequisites
 
-- Branch `version1`, clean worktree, HEAD matches `origin/version1`.
+- Branch `main`, clean worktree, HEAD matches `origin/main`.
 - Protocol document SHA-256 `4967e4ee366d683164198fa6ba19845ad8759c8f41d0018230b32349ee999fec`.
 - Protocol configuration SHA-256 `1d9d57981674e616a6773075c7933c0fc21d1f54339f74e6314b67c7c436f6fb`.
 - Frozen MLX model revisions on disk.

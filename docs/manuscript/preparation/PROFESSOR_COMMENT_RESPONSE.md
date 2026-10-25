@@ -1,6 +1,6 @@
 # Professor comment response
 
-Revision of 24 October 2026 on `version1`. No Overleaf comment was replied to or marked resolved. Scientific values were not recalculated.
+Revision of 24 October 2026 on `main`. No Overleaf comment was replied to or marked resolved. Scientific values were not recalculated.
 
 The abstract links to `https://github.com/bugsnbytecoder/ResponsibleAILabs`. That repository is private. It must be made public before conference or journal submission. See `UNRESOLVED_DECISIONS.md`.
 
