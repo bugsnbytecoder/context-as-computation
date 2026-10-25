@@ -1,13 +1,15 @@
-# Paper package
+# Manuscript preparation notes
 
-The review draft is `docs/manuscript/MANUSCRIPT.md` and `docs/manuscript/manuscript.tex`. The compiled PDF is `docs/manuscript/manuscript.pdf`.
+Working notes for the paper in the parent directory. The public manuscript is [`../manuscript.tex`](../manuscript.tex), with the compiled PDF at [`../manuscript.pdf`](../manuscript.pdf) and the Markdown rendering at [`../MANUSCRIPT.md`](../MANUSCRIPT.md). The repository overview is in the [root README](../../../../README.md).
 
-| Piece | Path |
+| File | Contents |
 |---|---|
-| Research index | `docs/RESEARCH_INDEX.md` |
-| Claim register | `docs/manuscript/claim_register.json` |
-| Number-to-source manifest | `docs/results/NUMBER_SOURCES.json` |
-| Citation audit | `docs/manuscript/preparation/citation_audit.csv` |
-| Professor review memo | `docs/manuscript/preparation/PROFESSOR_REVIEW_MEMO.md` |
-| Reverse outline | `docs/manuscript/preparation/REVERSE_OUTLINE.md` |
-| Unresolved decisions | `docs/manuscript/preparation/UNRESOLVED_DECISIONS.md` |
+| [`FIGURE_DATA_MANIFEST.md`](FIGURE_DATA_MANIFEST.md) | Source file for each paper figure |
+| [`TABLE_DATA_MANIFEST.md`](TABLE_DATA_MANIFEST.md) | Source file for each paper table |
+| [`EVIDENCE_TABLE.md`](EVIDENCE_TABLE.md) | Claim-to-result notes |
+| [`citation_audit.csv`](citation_audit.csv) | Citation check against the bibliography |
+| [`../REPRODUCIBILITY.md`](../REPRODUCIBILITY.md) | Model revisions, seeds, and protocol hashes |
+| [`../../results/NUMBER_SOURCES.json`](../../results/NUMBER_SOURCES.json) | Machine-readable number sources |
+| [`../claim_register.json`](../claim_register.json) | Claim register used by the tests |
+
+The figure rebuild command is `python scripts/build_paper_figures.py`, run from `Context_as_Computation/`. It reads the sanitized JSON named in the figure manifest and writes `docs/manuscript/figures/`.
