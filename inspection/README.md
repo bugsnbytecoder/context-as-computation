@@ -11,4 +11,4 @@ git -C inspection/LongHealth checkout 479922279ce8fa528fe2cd87d854c6a2f8365d21
 
 Run these commands only if you are allowed to obtain the benchmark. Do not commit question text, note text, or examples, and do not use the benchmark as training data. The public test suite does not read this directory.
 
-See the [root README](../../README.md) for the study description.
+See the [root README](../README.md) for the study description.

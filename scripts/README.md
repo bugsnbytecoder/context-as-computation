@@ -1,12 +1,12 @@
 # Scripts
 
-Entry points for this package. The repository overview is in the [root README](../../README.md).
+Entry points for this package. The repository overview is in the [root README](../README.md).
 
 ## Safe to run without restricted data
 
 These commands read sanitized JSON or the local environment. They do not call a model and do not read LongHealth, EHRNoteQA, or MIMIC-IV-Note.
 
-From `Context_as_Computation/`:
+From the repository root:
 
 ```bash
 python scripts/build_paper_figures.py
@@ -21,7 +21,7 @@ python scripts/build_manuscript_figures.py
 - `docs/manuscript/tables/quality_aware.md`
 - `docs/manuscript/number_manifest.json`
 
-The tests are run with `pytest` from `Context_as_Computation/`, not from this directory.
+The tests are run with `pytest` from the repository root, not from this directory.
 
 ## Study entry points
 

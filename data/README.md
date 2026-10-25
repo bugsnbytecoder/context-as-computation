@@ -1,6 +1,6 @@
 # Data
 
-Split records for the research package. Clinical note text is not stored here. See the [root README](../../README.md) for the data-access statement.
+Split records for the research package. Clinical note text is not stored here. See the [root README](../README.md) for the data-access statement.
 
 | Path | Contents |
 |---|---|

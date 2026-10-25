@@ -1,6 +1,6 @@
 # Manuscript preparation notes
 
-Working notes for the paper in the parent directory. The public manuscript is [`../manuscript.tex`](../manuscript.tex), with the compiled PDF at [`../manuscript.pdf`](../manuscript.pdf) and the Markdown rendering at [`../MANUSCRIPT.md`](../MANUSCRIPT.md). The repository overview is in the [root README](../../../../README.md).
+Working notes for the paper in the parent directory. The public manuscript is [`../manuscript.tex`](../manuscript.tex), with the compiled PDF at [`../manuscript.pdf`](../manuscript.pdf) and the Markdown rendering at [`../MANUSCRIPT.md`](../MANUSCRIPT.md). The repository overview is in the [root README](../../../README.md).
 
 | File | Contents |
 |---|---|
@@ -12,4 +12,4 @@ Working notes for the paper in the parent directory. The public manuscript is [`
 | [`../../results/NUMBER_SOURCES.json`](../../results/NUMBER_SOURCES.json) | Machine-readable number sources |
 | [`../claim_register.json`](../claim_register.json) | Claim register used by the tests |
 
-The figure rebuild command is `python scripts/build_paper_figures.py`, run from `Context_as_Computation/`. It reads the sanitized JSON named in the figure manifest and writes `docs/manuscript/figures/`.
+The figure rebuild command is `python scripts/build_paper_figures.py`, run from the repository root. It reads the sanitized JSON named in the figure manifest and writes `docs/manuscript/figures/`.

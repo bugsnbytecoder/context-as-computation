@@ -7,6 +7,8 @@ HF_TOKEN
 
 # Python
 .venv/
+**/.venv/
+.hf_home/
 __pycache__/
 *.py[cod]
 *.egg-info/

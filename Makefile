@@ -1,9 +1,33 @@
 .DEFAULT_GOAL := reserved
 .PHONY: git reserved status
 
-# Delegate to the GitHub repo root (ResponsibleAILabs/).
+BRANCH ?= main
+REMOTE ?= origin
+MSG ?= chore: sync $(BRANCH)
+
+# Push the current tree to origin/main.
+# Usage: make git
+# Optional: make git MSG="describe the change"
 git:
-	@$(MAKE) -C .. git MSG="$(MSG)"
+	@root="$$(git rev-parse --show-toplevel)"; \
+	cd "$$root"; \
+	if git ls-files --error-unmatch '.env' '**/.env' >/dev/null 2>&1; then \
+		echo "REFUSING: .env is tracked. Untrack it before pushing."; \
+		exit 1; \
+	fi; \
+	git checkout "$(BRANCH)" 2>/dev/null || git checkout -b "$(BRANCH)"; \
+	git add -A; \
+	if git diff --cached --name-only | grep -E '(^|/)\.env$$|(^|/)\.venv/' >/dev/null; then \
+		echo "REFUSING: staged secrets or virtualenv paths."; \
+		git diff --cached --name-only; \
+		exit 1; \
+	fi; \
+	if git diff --cached --quiet; then \
+		echo "No staged changes to commit."; \
+	else \
+		git commit -m "$(MSG)"; \
+	fi; \
+	git push -u "$(REMOTE)" "$(BRANCH)"
 
 RUN_ID := stage1_task1_reserved_evaluation_v1_1
 PYTHON := $(CURDIR)/.venv/bin/python
@@ -12,8 +36,7 @@ LOG := artifacts/runs/$(RUN_ID).console.log
 RUN_DIR := artifacts/runs/$(RUN_ID)
 
 # Start, continue, or resume the Stage-1 reserved evaluation in this terminal.
-# Run this Makefile from Context_as_Computation/, not the lab root.
-# The lab-root `make` is git commit/push and will change HEAD.
+# Run this from the repository root. `make git` commits and pushes instead.
 # Completed checkpoints are skipped. Ctrl+C stops the job; run `make` again to resume.
 # If a copy is already running, this follows the live log (Ctrl+C detaches the viewer only).
 reserved:
