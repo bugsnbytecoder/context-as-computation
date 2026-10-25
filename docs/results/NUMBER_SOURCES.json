@@ -1,0 +1,88 @@
+{
+  "role": "number_to_source_manifest",
+  "paper_display": "The professor draft reports effects to one decimal place. The values in this file remain the authoritative frozen aggregates.",
+  "do_not_cite_rounded_snapshots": [
+    "docs/planning/CURRENT_EVIDENCE_MATRIX.md states Stage C 70.6% at 4,096 tokens. The authoritative value is 70.625% in docs/planning/stage_c_sanitized_aggregates.json. The snapshot was not rewritten."
+  ],
+  "hash_notes": [
+    "docs/protocols/SYNTHETIC_MECHANISM_BENCHMARK_v1.md current hash differs from the pre-inference hash stored in that file and in synthetic_mechanism_validation.json because the closeout sentence was added after inference.",
+    "docs/protocols/VERIFIED_EVIDENCE_EXPLANATION_PILOT_v1.md current hash differs from verified_evidence_pilot_validation.json for the same reason."
+  ],
+  "numbers": [
+    {
+      "id": "stage_c_2048",
+      "value": 0.70625,
+      "display": "70.625%",
+      "source": "docs/planning/stage_c_sanitized_aggregates.json",
+      "pointer": "analysis.accuracy_by_requested_budget.2048.accuracy"
+    },
+    {
+      "id": "stage_c_4096",
+      "value": 0.70625,
+      "display": "70.625%",
+      "source": "docs/planning/stage_c_sanitized_aggregates.json",
+      "pointer": "analysis.accuracy_by_requested_budget.4096.accuracy"
+    },
+    {
+      "id": "stage_c_8192",
+      "value": 0.675,
+      "display": "67.5%",
+      "source": "docs/planning/stage_c_sanitized_aggregates.json",
+      "pointer": "analysis.accuracy_by_requested_budget.8192.accuracy"
+    },
+    {
+      "id": "stage_c_maximum",
+      "value": 0.70625,
+      "display": "70.625%",
+      "source": "docs/planning/stage_c_sanitized_aggregates.json",
+      "pointer": "analysis.accuracy_by_requested_budget.16384.accuracy"
+    },
+    {
+      "id": "e2_3b_effect",
+      "value": 0.11334552102376594,
+      "display": "+11.3 points",
+      "holm_low": 0.06946983546617913,
+      "holm_high": 0.15904936014625226,
+      "source": "docs/planning/ehrnoteqa_stage_e2_aggregates.json",
+      "pointer": "decision.models.llama32_3b"
+    },
+    {
+      "id": "e2_8b_effect",
+      "value": 0.09140767824497265,
+      "display": "+9.1 points",
+      "holm_low": 0.054844606946983565,
+      "holm_high": 0.12797074954296161,
+      "source": "docs/planning/ehrnoteqa_stage_e2_aggregates.json",
+      "pointer": "decision.models.llama31_8b"
+    },
+    {
+      "id": "e2_1b_effect",
+      "value": 0.0036563071297988636,
+      "display": "+0.4 points",
+      "ci_low": -0.036563071297989025,
+      "ci_high": 0.04570383912248627,
+      "source": "docs/planning/ehrnoteqa_stage_e2_aggregates.json",
+      "pointer": "decision.models.llama32_1b"
+    },
+    {
+      "id": "policy_3b_correct",
+      "value": 589,
+      "source": "docs/planning/cross_dataset_synthesis_v1.json",
+      "pointer": "adaptive_policy.models.llama32_3b.level_policy.correct"
+    },
+    {
+      "id": "policy_8b_correct",
+      "value": 627,
+      "source": "docs/planning/cross_dataset_synthesis_v1.json",
+      "pointer": "adaptive_policy.models.llama31_8b.level_policy.correct"
+    },
+    {
+      "id": "policy_mean_tokens",
+      "value": 2919.412987012987,
+      "always_full_mean_tokens": 2975.0012987012988,
+      "savings_fraction": 0.018685138629209456,
+      "source": "docs/planning/cross_dataset_synthesis_v1.json",
+      "pointer": "adaptive_policy.models.llama32_3b"
+    }
+  ]
+}

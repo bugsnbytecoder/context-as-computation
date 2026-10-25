@@ -1,7 +1,7 @@
 # Qualitative coding results — 44-card packet
 
 **Cards:** 44/44 (17 correct→incorrect, 10 incorrect→correct, 17 stable-correct).  
-**Labels:** final reviewed labels.
+**Labels:** final reviewed labels. Initial qualitative labels were generated using an automated model-assisted workflow under the predefined codebook and subsequently reviewed. These labels are exploratory and were not clinician validated.
 
 Primary labels: correct→incorrect `irrelevant` 7, `lexical_lure` 5, `added_answer_relevant` 3, `ambiguous_multi_value` 1, `added_partially_relevant` 1. Incorrect→correct `added_answer_relevant` 5, `irrelevant` 2, and 1 each of `lexical_lure`, `ambiguous_multi_value`, `older_competing`. Stable-correct `irrelevant` 13, `lexical_lure` 2, `ambiguous_multi_value` 1, `added_answer_relevant` 1.
 

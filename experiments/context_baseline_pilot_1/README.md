@@ -9,7 +9,7 @@ Repository document order is `text_0, text_1, ...`. It is **not** labeled recent
 ## Reproduce
 
 ```bash
-cd ./experiments/context_baseline_pilot_1
+cd experiments/context_baseline_pilot_1
 ../oracle_gate_1_qwen25_1p5b/.venv/bin/python src/run_pilot.py
 ```
 

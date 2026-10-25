@@ -25,7 +25,7 @@
   "starting_commit": "e0a787a34a0178452045ffe372be8d431a496bd1",
   "construct_real_question_contexts": false,
   "scientific_execution_authorized": false,
-  "notes": "44-card qualitative coding complete. Initial annotations were produced using a frontier model and individually reviewed and approved by the author. Flags closed.",
+  "notes": "44-card qualitative coding complete. Initial qualitative labels were generated using an automated model-assisted workflow under the predefined codebook and subsequently reviewed. These labels are exploratory and were not clinician validated. Flags closed.",
   "authorization_history": {
     "authorized_by": "Nirman Khadka",
     "authorization_scope": "existing_stage_b_c_artifacts_only",

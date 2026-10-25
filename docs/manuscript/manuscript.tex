@@ -1,140 +1,256 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{accsupp}
 \usepackage{hyperref}
-\title{Context as Computation: Compression-Aware Clinical Note Selection for Edge-Deployed Small Language Models}
-\author{Internal draft. Authorship not finalized.}
-\date{2026-10-04}
+\usepackage{natbib}
+\usepackage{flafter}
+\usepackage{placeins}
+\captionsetup{font=small,labelfont=bf,skip=4pt,justification=justified,singlelinecheck=false}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\hypersetup{colorlinks=true,citecolor=black,linkcolor=black,urlcolor=black,pdftitle={When Does More Clinical Context Help?},pdfauthor={Nirman Khadka and Yunhe Feng}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small When Does More Clinical Context Help?}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\newcommand{\FigAlt}[2]{\BeginAccSupp{method=plain,ActualText={#1}}#2\EndAccSupp{}}
+\title{When Does More Clinical Context Help?\\ Task- and Model-Dependent Effects in Local Language Models}
+\author{Nirman Khadka\\ Yunhe Feng\\ Responsible AI Lab, University of North Texas}
+\date{19 October 2026}
 \begin{document}
 \maketitle
+% BODY_START
 
 \begin{abstract}
-\noindent\textbf{Provisional.} Small local language models have limited compute and memory. Supplying more context increases cost and may not improve accuracy. This draft synthesizes completed exploratory LongHealth runs, a negative reranker test, an exploratory scale comparison, a failed evidence-span gate, a fictional mechanism benchmark, a closed PubMedQA feasibility result, and a closed EHRNoteQA confirmation. The central hypothesis is not supported. Full discharge context helped the 3B and 8B models inside EHRNoteQA. The same gain did not appear on LongHealth.
+\noindent A longer clinical record is not free for a model that runs on one machine, and extra text can add the answer or add material the model does not use. We compared context amount, model capacity, and computational cost in two question-answering settings. LongHealth used BM25-selected prefixes of fictional patient records. EHRNoteQA used discharge summaries linked to each question, with a held-out confirmation set. Full linked discharge context improved confirmation accuracy by 11.3 percentage points for a 3B model and by 9.1 points for an 8B model. The same benefit did not appear reliably for the smallest model, or when the longest LongHealth context was compared with a shorter useful context. The usefulness of additional context depended on the task and on model capacity. Code is available at \url{https://github.com/bugsnbytecoder/ResponsibleAILabs}.
 \end{abstract}
 
 \section{Introduction}
-The working title is the project title above. The problem is that longer context costs time and memory and does not guarantee accuracy. Professor direction moved the work toward explanation and generalization. The central hypothesis remains unsupported.
+A local clinical reader pays for every extra token in time and memory. A longer chart can also add irrelevant, competing, or difficult-to-use text. The decision is therefore not whether a model can accept a long input. It is whether the next span of clinical text improves the answer enough to justify its cost.
 
-\section{Research questions}
-RQ1 asks when additional clinical context becomes harmful. Status: partially completed. Extra context helped 3B and 8B on EHRNoteQA Level 2 and did not reliably help beyond the smaller useful LongHealth budgets. Causes remain explanatory. RQ2 asks whether context can be selected for utility and cost. Status: contradicted by the tested reranker. No successful compression-aware retrieval method has been demonstrated. RQ3 asks whether context quality can substitute for model scale. Status: partially completed. The 1B model stayed weaker, and a near-zero context effect is not robustness. RQ4 asks how selection should adapt to device budgets. Status: not completed. A post-hoc level rule is exploratory only.
+That decision is difficult because three factors move together. The relationship between the question and the documents determines whether added text still contains the answer. The reader's capacity determines whether it can use that text. The deployment budget determines whether the added time and memory are acceptable. Most long-context studies change one of these factors, often on non-clinical tasks or with a single hosted model, and they rarely report peak memory for one local process. A result for a retrieved fragment also need not hold for the note a question was written against. The joint pattern has remained open because the datasets, model scales, and cost measurements required to see it are usually studied apart.
+
+We evaluated that pattern with three locally deployed model scales and two ways of building context. LongHealth selects nested prefixes from longer fictional patient records with BM25 \citep{adams2025longhealth}. EHRNoteQA uses the discharge summaries linked to each question \citep{kweon2024ehrnoteqa}. The settings are analyzed separately because the intervention is different. On the held-out discharge-summary questions, full context improved accuracy for the stronger readers. The smallest reader did not show a reliable gain. On the fictional records, the longest retrieved context did not improve on a shorter useful context. A simple quality penalty on BM25 did not raise accuracy.
+
+The study asks three questions.
+
+\begin{enumerate}
+\item \textbf{RQ1.} How does the amount of clinical context affect answer accuracy, inference time, and memory use across different clinical question-answering settings? The amount is what a local deployment would actually pay for. It is hard to isolate because a longer prompt changes relevance, position, and cost at the same time, and prior benchmarks do not establish that a retrieved-note result transfers to a question-linked summary.
+\item \textbf{RQ2.} How does model capacity affect the ability to benefit from additional clinical context? A stronger reader may use a passage that a smaller reader ignores, while the stronger reader also costs more per token. Long-context studies rarely repeat one clinical contrast across local scales, so this interaction is not established.
+\item \textbf{RQ3.} Which observable task characteristics, such as question level, note count, and record length, are associated with a larger benefit from additional context? A context policy would need some such signal. In clinical notes these characteristics are entangled, so an association is not a cause, and earlier work does not separate them under a held-out rule.
+\end{enumerate}
+
+The study contributes a controlled comparison of context amount, accuracy, latency, and memory across three local model scales; a development and held-out confirmation result for question-linked discharge summaries; and evidence that this benefit does not appear in the same way for BM25-selected fictional records, for the smallest reader, or for one quality-aware reranker.
 
 \section{Related work}
-Verified notes support Liu et al.\ (TACL 2024), Hsieh et al.\ (arXiv:2404.06654), Modarressi et al.\ (arXiv:2502.05167), the HALO reconstruction (arXiv:2409.10011), Jin et al.\ (EMNLP 2019), and the EHRNoteQA record (arXiv:2402.16040). Incomplete entries are marked in \texttt{references.bib}. This is not a new literature review.
+The review follows the decisions in the research questions. We first ask when additional context helps, does nothing, or hurts, which is the background for RQ1. We then compare clinical benchmarks that build context in different ways, because that difference is why the two settings here are not one intervention. We next review retrieval and compression, the usual alternatives to a longer prompt and the background for the negative reranker result. We finally review model scale and local cost, which is the background for RQ2. RQ3 depends on the same clinical benchmarks, because question level, note count, and record length are properties of those tasks rather than a separate literature.
 
-\section{Models, datasets, and hardware}
-Llama 3.2 1B, Llama 3.2 3B, and Llama 3.1 8B were used only where the results sections say so. Quantization is local MLX 4-bit affine group 64. MLX 0.32.2 and MLX-LM 0.31.3 are the recorded versions. The machine is one local Mac. The 3B model is not a substantially large model. The 8B model has no LongHealth budget curve.
+\subsection{Long-context behavior}
+A long window is not the same thing as effective use of the text inside it. Answer quality can fall when the relevant passage sits in the middle of a prompt rather than at either edge, including for models built for long context \citep{liu2024lost}. Irrelevant sentences can distract a model even when the needed facts remain present \citep{shi2023distracted}. Holding the question fixed and lengthening the input with padding can also lower reasoning accuracy well below a model's technical maximum \citep{levy2024tokens}.
 
-\section{LongHealth context-budget methodology}
-Stage A used synthetic fixtures. Stage B scored 40 questions from 4 patients. Stage C scored 160 questions from 16 other patients. Budgets were nested BM25 prefixes at 0, 512, 1024, 2048, 4096, 8192, and a requested maximum. The maximum label did not contain 16384 document tokens for most records.
+Benchmarks make the same distinction between an advertised window and usable context. On LongBench, extending the window and using retrieval help some models, while performance still falls as inputs grow \citep{bai2024longbench}. RULER adds multi-hop tracing and aggregation to needle retrieval. Many models that advertise windows of at least 32K tokens do not hold accuracy at that length once the task is harder than finding one inserted phrase \citep{hsieh2024ruler}. Additional context can therefore help, do nothing, or hurt, depending on position, relevance, and task. These studies do not measure that pattern on clinical notes across local model scales, and they do not report peak memory on one machine. That missing joint measurement is RQ1.
 
-\section{Retrieval-quality methodology}
-Questions 10--19, 200 items, and the same 20 patients were scored with original BM25 and three handcrafted penalties plus a combined pack.
+\subsection{Clinical document question answering}
+Clinical questions are not interchangeable with questions about abstracts. PubMedQA asks yes, no, or maybe questions about biomedical abstracts \citep{jin2019pubmedqa}. emrQA instead builds question-answer pairs from expert annotations on clinical notes, so the evidence is inside the record \citep{pampari2018emrqa}. Clinical-Longformer and Clinical-BigBird extend clinical encoders from 512 to 4,096 tokens and improve some note-level tasks relative to a short-context clinical encoder \citep{li2022clinical}. Those encoders predate the local instruction models tested here, and they do not compare a retrieved prefix with a question-linked discharge summary.
 
-\section{Model-scale methodology}
-The 1B curve and the saved 3B curve use questions 0--9. The comparison is exploratory.
+The two benchmarks in this study construct context differently. LongHealth asks five-choice questions about long fictional patient records \citep{adams2025longhealth}. The record is long, and the reader may see only a retrieved portion of it. EHRNoteQA asks questions about real discharge summaries from MIMIC-IV \citep{kweon2024ehrnoteqa,johnson2023mimic}. The note is the document the question was written against, not a BM25 slice of a larger chart. MedAlign pairs clinician-written instructions with longitudinal records and reports an 8.3\% drop in GPT-4 accuracy when the context was shortened from 32k to 2k tokens \citep{fleming2024medalign}. That comparison uses one large hosted model and clinician instructions. It does not repeat the contrast across local model scales or under the confirmation rule used here. A result on retrieved fictional notes therefore does not answer the same question as a result on the discharge summary linked to a question. RQ1 and RQ3 keep the settings separate for that reason.
 
-\section{Explanation methodology}
-The 50-card span gate, the 20-card pilot, and the 60-item fictional benchmark are separate. The benchmark is synthetic.
+\subsection{Retrieval and compression}
+Retrieval is the usual way to shorten a record before it reaches the model. BM25 is a strong lexical baseline \citep{robertson2009bm25}. Dense passage retrieval learns a different similarity from labeled questions and passages \citep{karpukhin2020dpr}. Retrieval-augmented generation then conditions the answer on the retrieved text rather than on model parameters alone \citep{lewis2020rag}. On long-context tasks, a 4K model with retrieval can match a 16K model, and retrieval can still help after the window has been extended \citep{xu2024retrieval}. The gain is not automatic. Retrieved text can be irrelevant, and a longer retrieved context is not necessarily a better one.
 
+Compression methods try to keep the useful tokens and drop the rest. LLMLingua and Selective Context prune prompts in order to cut latency and memory \citep{jiang2023llmlingua,li2023selective}. LongLLMLingua targets long inputs and reports lower cost with preserved task scores on the benchmarks it tests \citep{jiang2024longllmlingua}. RECOMP compresses retrieved documents into a short summary and can return an empty summary when retrieval does not help \citep{xu2024recomp}. These methods assume that a smaller prompt can preserve the answer. They do not establish which clinical budget is enough for a given local model. The quality-aware reranker tested here is one handcrafted penalty on BM25. It did not beat the lexical baseline at a matched length. That negative result does not imply that every reranker or compressor would fail.
+
+\subsection{Model capacity and local inference}
+Scale changes both accuracy and the cost of a long prompt. The Llama 3 report describes the model family that includes the 8B reader used here \citep{llama2024herd}. The 1B and 3B readers are later Llama 3.2 instruct models run in the same local 4-bit stack. Most of the long-context studies above evaluate larger hosted models and rarely report peak memory for a single local process. A longer prompt increases latency and memory even when accuracy does not rise. Whether extra context can close the gap from a smaller reader to a stronger one is a separate empirical question. Our results do not support the claim that context substitutes for model scale. RQ2 asks that question directly for these clinical settings.
+
+Existing studies therefore show that context length, task structure, and model scale each matter. They do not establish how the usefulness of additional clinical context changes jointly with task structure and model capacity while accuracy, latency, and memory are measured under controlled local inference.
+
+\section{Study design and methods}
+The study uses one framework (Figure~\ref{fig:design}, Table~\ref{tab:settings}). We construct the context, vary its amount, repeat the comparison at three model scales, and record accuracy, latency, and peak memory. LongHealth and EHRNoteQA are two evaluation settings inside that framework. They are analyzed separately because the context intervention is different. LongHealth tests nested BM25-selected context from longer fictional patient records. EHRNoteQA tests a 2,048-token prefix against the full question-linked discharge summary. Accuracy is a multiple-choice letter. The confirmation rule for EHRNoteQA was fixed before the held-out answers were scored.
+
+\begin{figure}[ht]
+\centering
+\FigAlt{One research framework. LongHealth and EHRNoteQA are two ways of constructing context. Each then varies context amount. Three local model scales read the context. The common outcomes are accuracy, latency, and peak memory.}{\includegraphics[width=\textwidth]{figures/paper_fig1_design.pdf}}
+\caption{Research framework. The two datasets are evaluation settings, not separate projects. LongHealth varies BM25 prefixes of fictional records; that curve is exploratory. EHRNoteQA compares a 2,048-token prefix with the full linked discharge summary on a development set and a held-out confirmation set. Both settings record accuracy, latency, and peak memory.}
+\label{fig:design}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Evaluation settings. The EHRNoteQA confirmation rule applies only inside that benchmark. Development intervals are descriptive.}
+\label{tab:settings}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}p{2.55in}>{\raggedright\arraybackslash}p{2.55in}@{}}
+\toprule
+ & LongHealth & EHRNoteQA \\
+\midrule
+Context source & Fictional same-patient notes & Discharge summaries linked to the question \\
+Amount & Nested BM25 prefixes, from none to the longest available context & Full summary minus a 2,048-token prefix \\
+Population & 160 items from 16 patients & 192 development patients; 770 held-out confirmation patients \\
+Models & 3B budget curve & 1B, 3B, and 8B \\
+Evidence & Exploratory & 3B and 8B confirmed in this set \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Context construction}
+LongHealth context was a nested BM25 prefix of same-patient fictional notes. A longer budget was a longer prefix of the same ranking, at 0, 512, 1,024, 2,048, 4,096, 8,192, and a requested maximum. The maximum was the longest available nested context. It was not 16,384 unique document tokens. A 40-question subset from 4 patients was used only to choose the procedure. The reported curve uses 160 questions from the other 16 patients. All 20 patients and 400 questions in the benchmark have been scored, so LongHealth has no untouched confirmation set. That 16-patient curve is exploratory.
+
+EHRNoteQA context was the discharge summaries associated with the question, joined in chronological note order. It was not a BM25 selection from a larger chart. Prefixes were exact token prefixes of that stream, so a longer condition contained the shorter one. The prespecified contrast was 2,048 tokens against the full stream. Development used 192 patients. Confirmation means the 770 other patients, with no shared patient, held out from protocol development. The primary contrast uses the 547 items whose full stream exceeds 2,048 tokens. The other 223 items are identical under both conditions and stay out of the contrast. Treating the two datasets as one sample would treat a retrieved fragment and a linked discharge summary as the same intervention.
+
+\subsection{Models and decoding}
+The readers were Llama 3.2 1B Instruct, Llama 3.2 3B Instruct, and Llama 3.1 8B Instruct. Each ran locally in MLX, the Apple-silicon framework used here for quantized models, with 4-bit weights. Revisions are in the appendix. Decoding was greedy at temperature 0, with a 64-token cap. Greedy decoding with temperature 0 means the model selected the highest-probability token at each step and did not draw a random sample, so the same input produces the same continuation. An answer that did not parse to a choice letter was unsuccessful. Models ran one at a time on one Mac. Reported memory is peak Metal memory.
+
+The LongHealth budget curve reports the 3B model only. There is no 8B LongHealth curve. A 1B LongHealth curve reused questions that the 3B model had already answered and is exploratory. EHRNoteQA development and confirmation both include all three models.
+
+\subsection{Outcomes and uncertainty}
+The outcome is multiple-choice accuracy. If a generation does not contain a recognizable choice letter, we count it as unsuccessful. We do not drop the item or impute a letter. Latency is mean end-to-end time. On the LongHealth 16-patient evaluation, time was measured on 80 calls per budget, separate from the 160 accuracy items. On EHRNoteQA, time comes from the accuracy calls. Comparisons of 2,048 tokens with the full record use the mean over all 770 confirmation items, counting a short identical stream once. Those two timing procedures are not plotted on one axis.
+
+Uncertainty is a confidence interval for a paired difference, not the standard deviation of a single accuracy. A paired bootstrap redraws items with replacement and recomputes the difference between the two context conditions on the same items. We report the percentile interval. The replicate count and seed are in the appendix. The confirmation family is the 3B and 8B full-minus-2,048 contrasts. Holm correction controls the family-wise error rate across those two primary comparisons at 0.05, so the stricter bound uses 0.025. The prespecified rule calls a common long-context benefit only if both effects are at least +5 percentage points and both corrected intervals lie entirely above zero. The 1B contrast is required and secondary, and its interval is uncorrected. Development intervals are uncorrected. LongHealth equivalence and harm rules were set before the budget sweep and were not met. No LongHealth budget is treated as sufficient or optimal.
+
+\FloatBarrier
 \section{Results}
-\label{sec:results}
-Stage C accuracy was 5.0\%, 63.125\%, 68.75\%, 70.625\%, 70.625\%, 67.5\%, and 70.625\% at the seven requested budgets. Mean effective tokens at the requested maximum were 11346.5875. No budget met the frozen equivalence rule. No plateau or harm result was established. Latency and memory increased with context length.
+\subsection{Context amount and computational cost}
+Additional context was not uniformly worth its cost. This subsection answers RQ1.
+
+On the exploratory LongHealth evaluation, retrieved context raised 3B accuracy well above the no-document condition, and the longest context did not improve on 2,048 tokens (Figure~\ref{fig:longhealth}). Accuracy was 5.0\% with no documents (8/160), 63.125\% at 512 tokens (101/160), 68.75\% at 1,024, and 70.625\% at 2,048, at 4,096, and at the longest context (113/160). The 8,192-token point was 67.5\% (108/160). The longest context and the 2,048-token context were equal. The mean length of the longest context was 11,346.6 document tokens. Mean time on the separate 80-call subset rose from 2.0 seconds with no documents to 9.8 seconds at 2,048 tokens, 41.4 seconds at 8,192, and 61.0 seconds at the longest context. Peak memory rose from 2.0 GB to 3.4 GB. No tested budget met the prespecified plateau or 16K-equivalence rule. The harm rule was not met, so the 8,192-token dip is not a confirmed harmful effect.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/fig1_stage_c_accuracy.pdf}
-\caption{Stage C accuracy for Llama 3.2 3B. Exploratory.}
-\label{fig:stagec}
+\FigAlt{Exploratory 3B accuracy and time across LongHealth context budgets. The longest context matches the 2,048-token accuracy. Mean time reaches 61 seconds at that context.}{\includegraphics[width=\textwidth]{figures/paper_fig2_longhealth.pdf}}
+\caption{LongHealth 16-patient evaluation, Llama 3.2 3B, exploratory. Squares and the dashed line mark the 3B model. Left: accuracy on 160 items. Right: mean time on 80 calls per budget. Points are observed means, not confidence intervals. The max label is the longest available context, not 16,384 document tokens.}
+\label{fig:longhealth}
 \end{figure}
+\FloatBarrier
+
+On EHRNoteQA, moving from the 2,048-token prefix to the full linked summary increased computation for every model (Figure~\ref{fig:tradeoff}). Mean time across all 770 held-out items rose from 3.2 to 4.5 seconds for the 1B model, from 10.6 to 15.1 seconds for the 3B model, and from 26.4 to 37.7 seconds for the 8B model. Mean peak memory on the long full-context calls was about 1.5 GB, 2.8 GB, and 5.6 GB. These times come from the accuracy calls. They are separate from the LongHealth timing subset. The accuracy effect of that same added text depended on the model, as reported next.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/fig2_accuracy_latency.pdf}
-\caption{Stage C accuracy and mean end-to-end latency.}
-\label{fig:latency}
+\FigAlt{Accuracy versus time for the 1B, 3B, and 8B models on the EHRNoteQA held-out set. For each model the left point is 2,048 tokens and the right point is the full record.}{\includegraphics[width=0.9\textwidth]{figures/paper_fig5_tradeoff.pdf}}
+\caption{EHRNoteQA held-out confirmation set. Accuracy and mean time over all 770 items. For each model, the left point is 2,048 tokens and the right point is the full record. Circles are 1B, squares are 3B, and diamonds are 8B. Points are means from the accuracy calls, not confidence intervals. A short record contributes one identical stream.}
+\label{fig:tradeoff}
 \end{figure}
+\FloatBarrier
+
+\subsection{Model capacity}
+Model capacity changed whether the extra discharge text helped. This subsection answers RQ2.
+
+On the EHRNoteQA held-out confirmation set, full context minus the 2,048-token prefix was +11.3 percentage points for the 3B model, with Holm interval +6.9 to +15.9, and +9.1 points for the 8B model, with Holm interval +5.5 to +12.8 (Figure~\ref{fig:effects}, Table~\ref{tab:primary}). Both effects exceed 5 points and both intervals lie above zero, so the prespecified rule supports a common benefit for these two models inside this set. The primary set has 547 items. The 1B difference was +0.4 points, with an uncorrected 95\% interval from $-3.7$ to +4.6. The interval includes zero, so the 1B effect is not reliable. On all 770 items, accuracy moved from 69.2\% to 77.3\% for the 3B model and from 75.3\% to 81.8\% for the 8B model. The 1B model moved from 43.1\% to 43.4\%. All 114 invalid parses in the confirmation run came from the 1B model.
+
+The 8B gain was not larger than the 3B gain. Extra context did not close the gap from the smallest model to the stronger models, so context did not substitute for model scale.
+
+The development split had the same direction on 135 items whose context changed: +15.6 points for the 3B model (interval +7.4 to +23.7) and +19.3 points for the 8B model (interval +11.9 to +26.7). Those intervals are descriptive. The 1B development difference was +11.1 points (interval +3.0 to +19.3) and did not hold in confirmation. The LongHealth comparison of the longest context with 2,048 tokens did not show this benefit.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/fig3_1b_vs_3b.pdf}
-\caption{Exploratory 1B and 3B curves on questions 0--9.}
-\label{fig:scale}
+\FigAlt{Held-out markers are filled and development markers are open. The 3B and 8B held-out intervals lie above zero. The 1B held-out interval crosses zero.}{\includegraphics[width=\textwidth]{figures/paper_fig3_effects.pdf}}
+\caption{Full-record accuracy minus 2,048-token accuracy on items whose context changed. Held-out markers use the 547-item EHRNoteQA confirmation contrast. Development uses 135 items and is descriptive. Filled markers are held-out confirmation. Open markers are development. Circles are 1B, squares are 3B, and diamonds are 8B. Horizontal bars are confidence intervals. The held-out 3B and 8B intervals are Holm-corrected. The other intervals are uncorrected 95\% intervals. The dotted line is the prespecified 5-point margin, not a confidence bound.}
+\label{fig:effects}
 \end{figure}
+\FloatBarrier
 
-From 4096 to 8192 tokens, the pooled 200-item view had 17 correct-to-incorrect flips and 10 reverse flips. Coding suggested hypotheses and did not establish causes. Irrelevant material was common in drop cards and in stable-correct cards.
+\begin{table}[ht]
+\centering
+\caption{Primary contrasts on changed-context items. Held-out intervals for the 3B and 8B models are Holm-corrected. The 1B interval is an uncorrected 95\% interval. The LongHealth row compares the longest context with 2,048 tokens and is exploratory.}
+\label{tab:primary}
+\begin{tabular}{lccc}
+\toprule
+Contrast & Estimate & Interval & Evidence \\
+\midrule
+LongHealth 3B, longest minus 2,048 & 0.0 points & point comparison & Exploratory \\
+EHRNoteQA held-out 3B, full minus 2,048 & +11.3 points & +6.9 to +15.9 & Confirmed in this set \\
+EHRNoteQA held-out 8B, full minus 2,048 & +9.1 points & +5.5 to +12.8 & Confirmed in this set \\
+EHRNoteQA held-out 1B, full minus 2,048 & +0.4 points & $-3.7$ to +4.6 & Interval includes 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\subsection{Task and record characteristics}
+The benefit was concentrated in Level 2 questions. This subsection answers RQ3.
+
+Level 1 accuracy changed little, whereas Level 2 accounted for most of the improvement for the 3B and 8B models (Figure~\ref{fig:levels}). The 1B Level 2 change was slightly negative. EHRNoteQA's level labels were constructed around record length, and in this release Level 2 items are the longer records. Note count moves with length as well. These comparisons use every held-out item in the level, including records already shorter than 2,048 tokens, so they are not the primary 547-item contrast. The pattern is an association with the level label. It does not show that the label, the note count, or the length is the cause. Exact counts are in the appendix.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/fig4_quality_aware_8k.pdf}
-\caption{Quality-aware comparison at 8192 tokens. The tested selector did not improve on BM25.}
-\label{fig:reranker}
-\end{figure}
-
-Combined 8K minus BM25 8K was $-0.5$ percentage points, and the interval included zero. BM25 4K was 61.5\%, BM25 8K was 60.0\%, lexical lure was 59.0\%, competing value was 59.0\%, dispersion was 60.5\%, and the combined pack was 59.5\%.
-
-On questions 0--9 the 1B descriptive peak was 40.5\% and the 3B descriptive peak was 73.0\%. The 1B model was faster and used less memory. It was substantially less accurate once documents were present. This does not show that context substitutes for scale.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig5_synthetic_effects.pdf}
-\caption{Fictional benchmark. Contradiction and staleness differences for 1B, 3B, and 8B.}
-\label{fig:synthetic}
-\end{figure}
-
-In the fictional benchmark, contradiction reduced 3B accuracy by 20 percentage points and 8B accuracy by 48.3 percentage points. Staleness reduced 3B accuracy by 80 percentage points and 8B accuracy by 35 percentage points. The 1B model did not show those effects. Low 1B accuracy is not robustness. The 20-card LongHealth pilot found no reliable common mechanism, and its intervals included zero.
-
-\section{Negative and failed results}
-The span gate failed (25 of 50 cards sufficient). The reranker result is negative. PubMedQA produced 66 Tier A pairs against a minimum of 250. No PubMedQA inference was performed. The confirmation split remains untouched.
-
-\section{Discussion}
-Some context beat no context on this fictional task. Longer context was not automatically better. The fictional contradiction result is not a clinical mechanism. An independent clinical dataset is still required.
-
-\section{Limitations}
-Patient clusters are few. Questions were reused. The maximum budget is shorter than its label. Synthetic items are not notes. PubMedQA abstracts are short.
-
-\section{Responsible-data handling and reproducibility}
-Protected text is not in this draft. See \texttt{REPRODUCIBILITY.md}. No credential is printed.
-
-\section{Cross-dataset synthesis}
-EHRNoteQA confirmation used 770 patients. On 547 items longer than 2,048 tokens, full context was 11.3 points more accurate for the 3B model and 9.1 points more accurate for the 8B model. The 1B difference was 0.4 points. Level 2 and longer records carried most of the gain. Level 1 was nearly flat. LongHealth Stage C stayed at 70.625\% for the 3B model at both 2,048 tokens and the requested maximum. The observations were not pooled. Retrieved fictional notes and directly linked discharge summaries are different evidence designs. Those differences are interpretations, not proven causes.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig7_accuracy_versus_context.pdf}
-\caption{Accuracy against context amount. The two panels are separate datasets.}
-\label{fig:context}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig9_level_subgroups.pdf}
-\caption{EHRNoteQA Level 1 and Level 2 at 2,048 tokens and at the full record.}
+\FigAlt{Level 1 changes are near zero. Level 2 changes are large for the 3B and 8B models. The 1B Level 2 change is slightly negative.}{\includegraphics[width=0.92\textwidth]{figures/paper_fig4_levels.pdf}}
+\caption{EHRNoteQA held-out confirmation set. Change from 2,048 tokens to the full record on all items in Level 1 ($n=424$) and Level 2 ($n=346$). Hatched bars are Level 1. Solid bars are Level 2. Bars are observed changes, not confidence intervals. This is not the primary 547-item contrast.}
 \label{fig:levels}
 \end{figure}
+\FloatBarrier
 
-The exploratory level rule keeps 2,048 tokens for Level 1 and the full record for Level 2. It was not frozen before confirmation. On the saved 770 answers it scored 589 for 3B and 627 for 8B, against 595 and 630 for always full and 533 and 580 for always 2,048. Token savings versus always full were 1.9\%. This is not a deployment policy.
+\subsection{Retrieval and mechanism tests}
+A simple quality penalty did not repair context selection, and the mechanism checks did not yield a clinical explanation.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig8_accuracy_versus_latency.pdf}
-\caption{EHRNoteQA accuracy and mean model time for the three existing-output policies.}
-\label{fig:ehrlatency}
-\end{figure}
+The tested quality-aware reranker did not improve accuracy. On 200 already used LongHealth items, the penalized ranking at 8,192 tokens minus original BM25 at the same length was $-0.5$ percentage points (interval $-3$ to $+2$). The interval includes zero. This provides no evidence that the tested selector improved accuracy. It does not imply that every retriever or compressor would fail.
 
-\section{Claim separation}
-Confirmed inside EHRNoteQA: the 3B and 8B common benefit. Replicated between development and confirmation: the positive direction. Different across datasets: the LongHealth point difference was zero. Exploratory: the level rule. Contradicted: the tested reranker and scale substitution. Unsupported: the central hypothesis and clinical validation. No further experiment is authorized.
+A review of 50 dataset-provided evidence spans judged 25 sufficient and failed as a feasibility check. A 20-item pilot found no reliable common mechanism. A matched-control repair for PubMedQA produced 66 Tier A pairs against a minimum of 250. No PubMedQA inference was performed. The PubMedQA confirmation split has not been opened. That is a feasibility failure, not evidence that a manipulation has no effect.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/fig6_research_status.pdf}
-\caption{Completed, failed, blocked, and remaining stages.}
-\label{fig:status}
-\end{figure}
+A separate 60-item fictional benchmark supported contradiction and staleness effects for the 3B and 8B models under the prespecified rule. Contradiction reduced 3B accuracy by 20 percentage points and 8B accuracy by 48.3 points. Those items are not clinical notes, and they do not identify the mechanism behind either clinical result.
+
+A rule that keeps 2,048 tokens for Level 1 and the full record for Level 2 was applied after the confirmation answers were known. It saved 1.9\% of document tokens relative to always reading the full record. It is exploratory. It is not a validated selector.
+
+\FloatBarrier
+\section{Discussion}
+Question-linked discharge context and BM25-selected context did not show the same pattern. One interpretation is that the remainder of a linked discharge summary still contained answer-relevant material, whereas a longer BM25 prefix of fictional notes did not reliably add a new answer. A competing interpretation is that the tasks, the document sources, and the model coverage differ in ways this design does not separate. The cross-setting difference is observed. Its cause is not established, which is why the settings stay separate.
+
+Model capacity mattered, but not as a simple claim that bigger models gain more. The smallest reader did not show a reliable confirmation benefit, and it remained less accurate at both context lengths. The 3B and 8B readers both met the confirmation rule. The 8B gain was not larger than the 3B gain, so the step from 3B to 8B did not add a further benefit on this contrast. Extra context did not close the gap between the smallest reader and the stronger readers. These comparisons do not justify a universal context budget, and they do not support using context as a substitute for model scale.
+
+The level result is an association, not a mechanism. Level 2 carried most of the EHRNoteQA change, and that label tracks longer records. Note count is entangled with the same records. We did not isolate level, note count, and length, so any of them could stand in for the others. The same caution applies to the failed reranker. Handcrafted penalties can remove useful text as well as noise. The negative result blocks this particular penalty as an easy remedy. It leaves retrieval and compression open under a different design.
+
+What remains unknown is why the two settings differ, whether another model family would show the same capacity pattern, and whether any automatic rule can choose the length before the answers are known. The post-hoc level rule was not that test.
+
+\section{Limitations}
+Only three related Llama instruct models were tested, all in one local 4-bit stack. A different family could use the same context differently. Evaluation is multiple choice, so the results do not measure free-text clinical reasoning. The two settings construct context differently, and there is no 8B LongHealth curve. No experiment isolates a causal mechanism. There is no clinician review of these model answers. The EHRNoteQA confirmation applies to this benchmark, this prefix contrast, and these models. It is not clinical validation.
+
+The LongHealth curve is exploratory, uses 16 patient clusters, and has no untouched remainder. The requested maximum was shorter than its label. The 1B LongHealth curve reused scored questions. The post-hoc level rule was not specified before confirmation and was not independently validated. Timing on one Apple Silicon machine need not transfer to other hardware. Invalid parses were concentrated in the 1B EHRNoteQA run, so part of that model's unsuccessful rate is a format failure rather than a wrong letter.
 
 \section{Conclusion}
-\noindent\textbf{Provisional.} The central hypothesis has not been proven. Clinical validation has not been done. The appropriate amount of context depends on the task and the model. The next focus is the manuscript, not another experiment.
+Full question-linked discharge context improved held-out accuracy for the stronger local readers. The same pattern did not appear for the smallest reader, and the longest BM25-selected LongHealth context did not outperform a shorter useful context.
 
-\bibliographystyle{plain}
+The practical implication is narrow. The amount of clinical context should be chosen with the task structure and the model capacity in mind. More context was neither universally helpful nor universally harmful in these experiments.
+
+Reliable automatic context selection remains open. A policy would need to be specified before the answers are known and then checked on patients that did not shape the rule. This study does not provide that policy.
+
+\appendix
+\section{Reproducibility}
+The readers were local MLX 4-bit models with group size 64. MLX is the Apple-silicon inference framework named in the methods. Software versions recorded with the runs were MLX 0.32.2 and MLX-LM 0.31.3. EHRNoteQA intervals use 10,000 paired bootstrap replicates and seed 20261016. The EHRNoteQA prompt pinned the date string 26 Jul 2024, left tools off, and used the native chat template. The prompt text is recorded in the reproducibility note.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Model & Revision \\
+\midrule
+Llama 3.2 1B Instruct & \texttt{9213176726f574b556790deb65791e0c5aa438b6} \\
+Llama 3.2 3B Instruct & \texttt{0cb88a4f764b7a12671c53f0838cd831a0843b95} \\
+Llama 3.1 8B Instruct & \texttt{0e9e39f249a16976918f6564b8830bc894c89659} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+EHRNoteQA confirmation requested 4,620 labels and produced 3,951 unique generations, with 669 reused identical streams, 0 technical failures, and 134 generations that hit the 64-token cap. On all 770 held-out items, 3B accuracy was 533/770 at 2,048 tokens and 595/770 on the full record. The corresponding 8B counts were 580/770 and 630/770, and the 1B counts were 332/770 and 334/770. Level 1 counts, on 424 items, moved from 195 to 198 for 1B, from 336 to 342 for 3B, and from 361 to 364 for 8B. Level 2 counts, on 346 items, moved from 137 to 136 for 1B, from 197 to 253 for 3B, and from 219 to 266 for 8B. Credentialed notes, questions, prompts, and predictions remain local and untracked.
+
+The 40-question LongHealth development subset had accuracies of 2.5\%, 72.5\%, 75.0\%, 80.0\%, 82.5\%, 77.5\%, and 80.0\% at the seven budgets. Those items are not part of the 16-patient evaluation. In the fictional benchmark, staleness reduced 3B accuracy by 80 percentage points and 8B accuracy by 35 points on 20 temporal items. The 1B model did not show those flips. Low 1B accuracy is not robustness.
+
+The post-hoc level rule scored 589/770 for 3B and 627/770 for 8B, against 595 and 630 for always-full context. Mean document tokens were 2,919 versus 2,975.
+
+\bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}

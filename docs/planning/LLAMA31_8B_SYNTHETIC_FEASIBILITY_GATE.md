@@ -4,7 +4,7 @@
 **Status:** `conditional_pass`  
 **Starting commit:** `36b06191d1bed4140bd9019f2277b69bca4fd6c1`
 
-Earlier the same day, official file access returned HTTP 403. After Nirman accepted the Llama 3.1 Community License on the the licensed account, a later weight-file check succeeded. This run used only `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659`.
+Earlier the same day, official file access returned HTTP 403. After the Llama 3.1 Community License was accepted, a later weight-file check succeeded. This run used only `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659`.
 
 ## Snapshot
 

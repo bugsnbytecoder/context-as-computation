@@ -1,5 +1,7 @@
 # Current evidence matrix
 
+**Archived status, 2026-10-19.** This is the 2026-09-30 snapshot. It is not the project index. Use `docs/RESEARCH_INDEX.md` and `docs/results/RESULTS_MANIFEST.json`. Rounded percentages in this note are not a second source of truth.
+
 **Date:** 2026-09-30. Counts below are taken from the closed project records. No run was repeated.
 
 All 20 LongHealth patients and all 400 questions have been scored. LongHealth can remain development and exploratory evidence. It cannot provide an untouched confirmation set. Official Tasks 2 and 3 reuse those questions and stay closed.

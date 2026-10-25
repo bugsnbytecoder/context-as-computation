@@ -1,68 +1,69 @@
-# Context as Computation
+# When Does More Clinical Context Help?
 
-Compression-aware clinical note selection for edge-deployed small language models.
+Task- and model-dependent effects in local language models.
 
-This directory is the Python research package for this snapshot.
+**Nirman Khadka and Yunhe Feng**  
+Responsible AI Lab, University of North Texas
+
+This directory is the research package. The repository overview, citation, and data-access statement are in the parent `README.md`.
+
+## Research questions
+
+1. How does the amount of clinical context affect answer accuracy, inference time, and memory use across different clinical question-answering settings?
+2. How does model capacity affect the ability to benefit from additional clinical context?
+3. Which observable task characteristics, such as question level, note count, and record length, are associated with a larger benefit from additional context?
+
+## What was evaluated
+
+LongHealth development evaluation used 40 fictional items. The LongHealth expanded evaluation used 160 items from 16 other patients and BM25-selected nested prefixes. EHRNoteQA development used 192 patients. The EHRNoteQA held-out evaluation used 770 other patients and compared a 2,048-token prefix with the full linked discharge summary.
+
+Readers for the reported comparisons were Llama 3.2 1B Instruct (`9213176726f574b556790deb65791e0c5aa438b6`), Llama 3.2 3B Instruct (`0cb88a4f764b7a12671c53f0838cd831a0843b95`), and Llama 3.1 8B Instruct (`0e9e39f249a16976918f6564b8830bc894c89659`), run locally in MLX 4-bit with greedy decoding.
+
+Full linked discharge context improved held-out accuracy by 11.3 percentage points for the 3B model and by 9.1 points for the 8B model. The 1B model did not show a reliable gain. The longest LongHealth context did not improve on a shorter useful context.
+
+Initial qualitative labels were generated using an automated model-assisted workflow under the predefined codebook and subsequently reviewed. That review covered the 44 performance-drop cards. The 50-card evidence-sufficiency labels were accepted at the workflow level and were not reviewed card by card. Neither set was clinician validated. Provenance: `docs/protocols/PERFORMANCE_DROP_AI_ANNOTATION_MODEL_GOVERNANCE.md`.
+
+LongHealth text, EHRNoteQA questions, and MIMIC-IV-Note text are not in this package. Obtain them independently. Do not download or upload credentialed text with these scripts.
 
 ## Layout
 
 ```text
-Context_as_Computation/
-  cac/                          # Python package (short name; not a second project folder)
-  configs/                      # experiment and resource configs
-  tests/                        # pytest + synthetic fixtures
-  experiments/                  # original MLX execution workspaces (recorded runs)
-  artifacts/                    # registry + canonical run directories
-  data/manifests/               # split files, no clinical note text
-  inspection/LongHealth/        # local dataset clone (benchmark JSON gitignored)
-  docs/                         # architecture, governance, planning, frozen protocols
-  scripts/validate_environment.py
+cac/                  Python package
+configs/              experiment and resource configs
+tests/                pytest and synthetic fixtures
+scripts/              closed runners and the public figure builder
+experiments/          original local execution workspaces
+artifacts/runs/       completed run records, without item-level predictions
+docs/protocols/       frozen protocols
+docs/results/         result index
+docs/planning/        sanitized aggregates
+docs/manuscript/      paper, figures, tables, reproducibility
 ```
 
-Package modules: `data`, `chunking`, `bm25`, `context`, `dense`, `neighborhood`, `anchor_preserving`, `capped_neighbor`, `protocol`, `prompts`, `parse`, `evaluate`, `models`, `measure`, `run`, `cli`, `annotations`, `coverage`, `attribution`, `span_oracle`, `authorization`, `reserved_reader`, `csv_span_oracle`, `timing_execute`, `execute_reserved`.
-
-## Commands
+## Setup and tests
 
 ```bash
-cd Context_as_Computation
+python -m venv .venv
 source .venv/bin/activate
+pip install -e ".[dev]"
+pip install matplotlib numpy pillow
 pytest
-make
-make status
-python -m cac list-runs
-python -m cac validate-config --config configs/dummy_validate.json
-python -m cac reserved-readiness --execution-config configs/stage1_task1_reserved_execution.json
-python -m cac execute-reserved --dry-run --execution-config configs/stage1_task1_reserved_execution.json
+python scripts/build_paper_figures.py
 ```
 
-## Completed runs
-
-Canonical records (do not overwrite):
-
-- `artifacts/runs/oracle_gate_1_qwen25_1p5b` — 23/40
-- `artifacts/runs/context_baseline_pilot_1` — local MLX only
-- `artifacts/runs/failure_attribution_1_qwen25_1p5b` — span coverage + BM25 attribution; optional span-oracle
-- `artifacts/runs/dense_retrieval_pilot_1_qwen25_1p5b` — BGE-small-en-v1.5 vs BM25, 2,048-token budget
-- `artifacts/runs/bm25_neighborhood_pilot_1_qwen25_1p5b` — BM25 distance-1 neighborhood expansion, 2,048-token budget
-- `artifacts/runs/qwen25_3b_reader_comparison_pilot_1` — Qwen2.5-3B reader on frozen 1.5B BM25, neighborhood, and span-oracle contexts
-- `artifacts/runs/bm25_anchor_preserving_neighbor_pilot_1_qwen25_3b` — offline diagnostic only; supporting-document inclusion 85.0% failed the 92.5% inference precondition; reader not run
-- `artifacts/runs/capped_neighbor_bm25_pilot_1` — final development-set selector attempt; 1.5B 25/40, 3B 26/40; retrieval pass, not a practical accuracy pass
+Manuscript compilation, from `docs/manuscript/`:
 
 ```bash
-python -m cac list-runs
-python -m cac verify-run --run-id oracle_gate_1_qwen25_1p5b
+pdflatex manuscript
+bibtex manuscript
+pdflatex manuscript
+pdflatex manuscript
 ```
 
-Dev patients: `patient_02`, `patient_04`, `patient_07`, `patient_14`. Reserved 16 unused. Stage-1 Task-1 reserved protocol v1.1 is frozen. The production reserved executor is implemented but unauthorized (`ready_but_unauthorized`); see `docs/protocols/STAGE1_RESERVED_EXECUTION_RUNBOOK.md`. Do not open reserved data until the execution file is explicitly authorized in a separate step.
+Revisions, seeds, and protocol hashes: `docs/manuscript/REPRODUCIBILITY.md`.
 
-## Docs
+Completed run records are immutable. Scientific execution flags in `configs/` stay closed. `pytest` must not be aimed at a local benchmark file.
 
-- `AGENTS.md` — rules for every agent
-- `docs/ARCHITECTURE.md`
-- `docs/DATA_GOVERNANCE.md`
-- `docs/GROQ_USAGE_POLICY.md`
-- `docs/RESEARCH_DECISIONS.md`
-- `docs/protocols/STAGE1_TASK1_RESERVED_PROTOCOL.md`
-- `docs/protocols/STAGE1_RESERVED_EXECUTION_RUNBOOK.md`
-- `docs/TESTING.md`
-- `docs/planning/` — journey plan, protocol, handoff (moved from the lab root)
+## Citation and contact
+
+Parent `CITATION.cff`. Responsible AI Lab, University of North Texas. License: `LICENSE`.

@@ -70,3 +70,13 @@ inspection/LongHealth/
 experiments/**/*predictions.jsonl
 experiments/**/*selections.jsonl
 .venv/
+
+# Internal working notes kept on this machine and omitted from the public tree
+AGENTS.md
+docs/archive/Agent_Handoff.txt
+docs/archive/Continuation_Prompt.txt
+docs/archive/END_OF_DAY_HANDOFF.md
+docs/planning/Human_Agent_Working_Protocol.md
+docs/planning/Research_Journey_Plan.txt
+docs/manuscript/Context_as_Computation_Overleaf/
+docs/manuscript/Context_as_Computation_Overleaf.zip

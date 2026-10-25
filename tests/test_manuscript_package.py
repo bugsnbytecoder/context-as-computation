@@ -43,6 +43,7 @@ def test_numbers_match_sanitized_sources():
     assert acc["4096"]["accuracy"] == 0.70625
     assert acc["8192"]["accuracy"] == 0.675
     assert acc["16384"]["mean_effective_document_tokens"] == 11346.5875
+    assert manifest["stage_c_mean_effective_at_16384"] == 11346.5875
     assert manifest["stage_c_accuracy"]["4096"] == acc["4096"]["accuracy"]
     assert quality["primary_combined_minus_bm25_8192"]["estimate"] == -0.005
     assert manifest["quality_primary_estimate"] == -0.005
@@ -57,8 +58,9 @@ def test_numbers_match_sanitized_sources():
     assert pubmed["tier_a_minimum"] == 250
     assert pubmed["inference_performed"] is False
     body = (MANUSCRIPT / "MANUSCRIPT.md").read_text(encoding="utf-8")
-    for snippet in ("63.125%", "70.625%", "67.5%", "11,346.5875", "−0.5", "48.3", "66 reliable"):
+    for snippet in ("63.125%", "70.625%", "67.5%", "11,346.6", "−0.5", "48.3", "66 reliable"):
         assert snippet in body
+    assert "11,346.5875" not in body
     tex = (MANUSCRIPT / "manuscript.tex").read_text(encoding="utf-8")
     assert "70.625" in tex
     assert "66 Tier A" in tex
@@ -91,7 +93,17 @@ def test_latex_structure_without_a_compiler():
         assert (MANUSCRIPT / match).is_file()
     assert r"\bibliography{references}" in tex
     assert (MANUSCRIPT / "references.bib").is_file()
-    assert "Citation incomplete" in (MANUSCRIPT / "references.bib").read_text(encoding="utf-8")
+    bibliography = (MANUSCRIPT / "references.bib").read_text(encoding="utf-8")
+    assert "Citation incomplete" not in bibliography
+    for key in (
+        "liu2024lost",
+        "adams2025longhealth",
+        "jin2019pubmedqa",
+        "kweon2024ehrnoteqa",
+        "llama2024herd",
+        "robertson2009bm25",
+    ):
+        assert key in bibliography
 
 
 def test_package_does_not_load_models_or_name_protected_files():

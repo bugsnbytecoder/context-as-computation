@@ -1,0 +1,22 @@
+citation_key,claim_supported,official_source,verification_status,doi_or_url
+liu2024lost,Relevant evidence in the middle of a prompt can be underused,TACL DOI page,verified,https://doi.org/10.1162/tacl_a_00638
+hsieh2024ruler,Advertised context windows can fail tasks beyond needle retrieval,arXiv 2404.06654 and COLM 2024 note,verified,https://arxiv.org/abs/2404.06654
+bai2024longbench,Long-context QA still degrades as inputs grow; retrieval helps some models,ACL Anthology 2024.acl-long.172,verified,https://doi.org/10.18653/v1/2024.acl-long.172
+levy2024tokens,Lengthening a fixed reasoning item can lower accuracy below the technical maximum,ACL Anthology 2024.acl-long.818,verified,https://doi.org/10.18653/v1/2024.acl-long.818
+shi2023distracted,Irrelevant context can distract a model when the needed facts remain present,PMLR v202 shi23a,verified,https://proceedings.mlr.press/v202/shi23a.html
+adams2025longhealth,LongHealth is a fictional long-document clinical QA benchmark,Springer JHIR article page,verified,https://doi.org/10.1007/s41666-025-00204-w
+kweon2024ehrnoteqa,EHRNoteQA links questions to MIMIC-IV discharge summaries,NeurIPS 2024 Datasets and Benchmarks Track; Crossref 10.52202/079017-3958 pages 124575-124611; dataset doi 10.13026/acga-ht95,verified,https://proceedings.neurips.cc/paper_files/paper/2024/hash/e15c4afff22f12c4986c1fcb4e941e03-Abstract-Datasets_and_Benchmarks_Track.html
+pampari2018emrqa,emrQA builds clinical-note QA from existing expert annotations,ACL Anthology D18-1258,verified,https://doi.org/10.18653/v1/D18-1258
+fleming2024medalign,Shortening GPT-4 EHR context from 32k to 2k reduced accuracy by 8.3 percent on clinician instructions,AAAI 2024 proceedings volume 38 number 20 pages 22021-22030; Crossref author list,verified,https://doi.org/10.1609/aaai.v38i20.30205
+li2022clinical,Long clinical encoders extend note context from 512 to 4096 tokens,arXiv 2201.11838,verified,https://arxiv.org/abs/2201.11838
+johnson2023mimic,MIMIC-IV is the EHR database that supplies the discharge-summary source,Scientific Data DOI page; HTML byline truncates coauthors so the bib entry uses Johnson and others,verified_with_author_list_limitation,https://doi.org/10.1038/s41597-022-01899-x
+jin2019pubmedqa,PubMedQA is abstract-based biomedical QA,ACL Anthology D19-1259,verified,https://doi.org/10.18653/v1/D19-1259
+robertson2009bm25,BM25 is the lexical retrieval baseline,Foundations and Trends in Information Retrieval DOI,verified,https://doi.org/10.1561/1500000019
+lewis2020rag,Retrieval-augmented generation conditions answers on retrieved text,NeurIPS 2020 abstract page,verified,https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+karpukhin2020dpr,Dense retrieval is a learned alternative to lexical overlap,ACL Anthology 2020.emnlp-main.550,verified,https://doi.org/10.18653/v1/2020.emnlp-main.550
+xu2024retrieval,A shorter window plus retrieval can match a longer window and retrieval can still help after extension,ICLR 2024 and arXiv 2310.03025,verified,https://arxiv.org/abs/2310.03025
+jiang2023llmlingua,Prompt compression can cut inference cost,ACL Anthology 2023.emnlp-main.825,verified,https://doi.org/10.18653/v1/2023.emnlp-main.825
+jiang2024longllmlingua,Long-prompt compression can lower cost while preserving reported task scores,ACL Anthology 2024.acl-long.91,verified,https://doi.org/10.18653/v1/2024.acl-long.91
+li2023selective,Selective pruning of redundant context can reduce memory and latency,ACL Anthology 2023.emnlp-main.391,verified,https://doi.org/10.18653/v1/2023.emnlp-main.391
+xu2024recomp,Retrieved documents can be compressed and augmentation can be skipped when retrieval does not help,ICLR 2024 and arXiv 2310.04408,verified,https://arxiv.org/abs/2310.04408
+llama2024herd,Llama 3 is the model family that includes the 8B reader,arXiv 2407.21783,verified,https://arxiv.org/abs/2407.21783

@@ -1,73 +1,227 @@
-@misc{liu2024lost,
-  author = {Liu and others},
-  title = {Lost in the Middle},
+@article{liu2024lost,
+  author = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  title = {Lost in the Middle: How Language Models Use Long Contexts},
+  journal = {Transactions of the Association for Computational Linguistics},
+  volume = {12},
+  pages = {157--173},
   year = {2024},
-  howpublished = {Transactions of the Association for Computational Linguistics, 12:157--173},
-  url = {https://aclanthology.org/2024.tacl-1.9/},
-  note = {Project notes say Liu et al. Given names were not recorded.}
+  doi = {10.1162/tacl_a_00638},
+  url = {https://doi.org/10.1162/tacl_a_00638}
 }
 
 @misc{hsieh2024ruler,
-  author = {Hsieh and others},
-  title = {RULER},
+  author = {Hsieh, Cheng-Ping and Sun, Simeng and Kriman, Samuel and Acharya, Shantanu and Rekesh, Dima and Jia, Fei and Zhang, Yang and Ginsburg, Boris},
+  title = {{RULER}: What's the Real Context Size of Your Long-Context Language Models?},
   year = {2024},
-  howpublished = {arXiv:2404.06654},
+  eprint = {2404.06654},
+  archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2404.06654},
-  note = {Project notes say Hsieh et al. Given names were not recorded.}
+  note = {Published at COLM 2024}
 }
 
-@misc{modarressi2025nolima,
-  author = {Modarressi and others},
-  title = {NoLiMa},
-  year = {2025},
-  howpublished = {arXiv:2502.05167},
-  url = {https://arxiv.org/abs/2502.05167},
-  note = {Project notes say Modarressi et al. Given names were not recorded.}
-}
-
-@misc{halo2024,
-  title = {HALO},
+@inproceedings{bai2024longbench,
+  author = {Bai, Yushi and Lv, Xin and Zhang, Jiajie and Lyu, Hongchang and Tang, Jiankai and Huang, Zhidian and Du, Zhengxiao and Liu, Xiao and Zeng, Aohan and Hou, Lei and Dong, Yuxiao and Tang, Jie and Li, Juanzi},
+  title = {{LongBench}: A Bilingual, Multitask Benchmark for Long Context Understanding},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages = {3119--3137},
   year = {2024},
-  howpublished = {arXiv:2409.10011},
-  url = {https://arxiv.org/abs/2409.10011},
-  note = {DOI named in the project notes: 10.1145/3721201.3721385. The ACM copy was not downloaded. Author list was not recorded.}
+  address = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2024.acl-long.172},
+  url = {https://doi.org/10.18653/v1/2024.acl-long.172}
+}
+
+@inproceedings{levy2024tokens,
+  author = {Levy, Mosh and Jacoby, Alon and Goldberg, Yoav},
+  title = {Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages = {15339--15353},
+  year = {2024},
+  address = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2024.acl-long.818},
+  url = {https://doi.org/10.18653/v1/2024.acl-long.818}
+}
+
+@inproceedings{shi2023distracted,
+  author = {Shi, Freda and Chen, Xinyun and Misra, Kanishka and Scales, Nathan and Dohan, David and Chi, Ed H. and Sch{\"a}rli, Nathanael and Zhou, Denny},
+  title = {Large Language Models Can Be Easily Distracted by Irrelevant Context},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning},
+  series = {Proceedings of Machine Learning Research},
+  volume = {202},
+  pages = {31210--31227},
+  year = {2023},
+  publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v202/shi23a.html}
+}
+
+@article{adams2025longhealth,
+  author = {Adams, Lisa and Busch, Felix and Han, Tianyu and Excoffier, Jean-Baptiste and Ortala, Matthieu and L{\"o}ser, Alexander and Aerts, Hugo J. W. L. and Kather, Jakob Nikolas and Truhn, Daniel and Bressem, Keno},
+  title = {{LongHealth}: A Question Answering Benchmark with Long Clinical Documents},
+  journal = {Journal of Healthcare Informatics Research},
+  year = {2025},
+  doi = {10.1007/s41666-025-00204-w},
+  url = {https://doi.org/10.1007/s41666-025-00204-w}
+}
+
+@inproceedings{kweon2024ehrnoteqa,
+  author = {Kweon, Sunjun and Kim, Jiyoun and Kwak, Heeyoung and Cha, Dongchul and Yoon, Hangyul and Kim, Kwanghyun and Yang, Jeewon and Won, Seunghyun and Choi, Edward},
+  title = {{EHRNoteQA}: An {LLM} Benchmark for Real-World Clinical Practice Using Discharge Summaries},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {37},
+  pages = {124575--124611},
+  year = {2024},
+  publisher = {Neural Information Processing Systems Foundation},
+  doi = {10.52202/079017-3958},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/e15c4afff22f12c4986c1fcb4e941e03-Abstract-Datasets_and_Benchmarks_Track.html},
+  note = {Datasets and Benchmarks Track, NeurIPS 2024. Dataset doi:10.13026/acga-ht95.}
+}
+
+@inproceedings{pampari2018emrqa,
+  author = {Pampari, Anusri and Raghavan, Preethi and Liang, Jennifer and Peng, Jian},
+  title = {emr{QA}: A Large Corpus for Question Answering on Electronic Medical Records},
+  booktitle = {Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing},
+  pages = {2357--2368},
+  year = {2018},
+  address = {Brussels, Belgium},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/D18-1258},
+  url = {https://doi.org/10.18653/v1/D18-1258}
+}
+
+@inproceedings{fleming2024medalign,
+  author = {Fleming, Scott L. and Lozano, Alejandro and Haberkorn, William J. and Jindal, Jenelle A. and Reis, Eduardo and Thapa, Rahul and Blankemeier, Louis and Genkins, Julian Z. and Steinberg, Ethan and Nayak, Ashwin and Patel, Birju and Chiang, Chia-Chun and Callahan, Alison and Huo, Zepeng and Gatidis, Sergios and Adams, Scott and Fayanju, Oluseyi and Shah, Shreya J. and Savage, Thomas and Goh, Ethan and Chaudhari, Akshay S. and Aghaeepour, Nima and Sharp, Christopher and Pfeffer, Michael A. and Liang, Percy and Chen, Jonathan H. and Morse, Keith E. and Brunskill, Emma P. and Fries, Jason A. and Shah, Nigam H.},
+  title = {{MedAlign}: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume = {38},
+  number = {20},
+  pages = {22021--22030},
+  year = {2024},
+  doi = {10.1609/aaai.v38i20.30205},
+  url = {https://doi.org/10.1609/aaai.v38i20.30205}
+}
+
+@misc{li2022clinical,
+  author = {Li, Yikuan and Wehbe, Ramsey M. and Ahmad, Faraz S. and Wang, Hanyin and Luo, Yuan},
+  title = {Clinical-Longformer and Clinical-BigBird: Transformers for Long Clinical Sequences},
+  year = {2022},
+  eprint = {2201.11838},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2201.11838}
+}
+
+@article{johnson2023mimic,
+  author = {Johnson, Alistair E. W. and others},
+  title = {{MIMIC-IV}, a Freely Accessible Electronic Health Record Dataset},
+  journal = {Scientific Data},
+  year = {2023},
+  doi = {10.1038/s41597-022-01899-x},
+  url = {https://doi.org/10.1038/s41597-022-01899-x}
 }
 
 @inproceedings{jin2019pubmedqa,
-  author = {Jin and others},
-  title = {PubMedQA},
-  booktitle = {EMNLP},
+  author = {Jin, Qiao and Dhingra, Bhuwan and Liu, Zhengping and Cohen, William and Lu, Xinghua},
+  title = {{PubMedQA}: A Dataset for Biomedical Research Question Answering},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  pages = {2567--2577},
   year = {2019},
-  url = {https://aclanthology.org/D19-1259/},
-  note = {Project notes say Jin et al. Given names were not recorded.}
+  address = {Hong Kong, China},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/D19-1259},
+  url = {https://doi.org/10.18653/v1/D19-1259}
 }
 
-@misc{ehrnoteqa2024,
-  title = {EHRNoteQA},
+@article{robertson2009bm25,
+  author = {Robertson, Stephen and Zaragoza, Hugo},
+  title = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  journal = {Foundations and Trends in Information Retrieval},
+  volume = {3},
+  number = {4},
+  pages = {333--389},
+  year = {2009},
+  doi = {10.1561/1500000019},
+  url = {https://doi.org/10.1561/1500000019}
+}
+
+@inproceedings{lewis2020rag,
+  author = {Lewis, Patrick and Perez, Ethan and Piktus, Aleksandra and Petroni, Fabio and Karpukhin, Vladimir and Goyal, Naman and K{\"u}ttler, Heinrich and Lewis, Mike and Yih, Wen-tau and Rockt{\"a}schel, Tim and Riedel, Sebastian and Kiela, Douwe},
+  title = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2020},
+  url = {https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}
+}
+
+@inproceedings{karpukhin2020dpr,
+  author = {Karpukhin, Vladimir and Oguz, Barlas and Min, Sewon and Lewis, Patrick and Wu, Ledell and Edunov, Sergey and Chen, Danqi and Yih, Wen-tau},
+  title = {Dense Passage Retrieval for Open-Domain Question Answering},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages = {6769--6781},
+  year = {2020},
+  address = {Online},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2020.emnlp-main.550},
+  url = {https://doi.org/10.18653/v1/2020.emnlp-main.550}
+}
+
+@inproceedings{xu2024retrieval,
+  author = {Xu, Peng and Ping, Wei and Wu, Xianchao and McAfee, Lawrence and Zhu, Chen and Liu, Zihan and Subramanian, Sandeep and Bakhturina, Evelina and Shoeybi, Mohammad and Catanzaro, Bryan},
+  title = {Retrieval Meets Long Context Large Language Models},
+  booktitle = {International Conference on Learning Representations},
   year = {2024},
-  howpublished = {arXiv:2402.16040},
-  url = {https://arxiv.org/abs/2402.16040},
-  note = {PhysioNet DOI 10.13026/acga-ht95. Dataset not opened. Author list was not recorded.}
+  url = {https://arxiv.org/abs/2310.03025}
 }
 
-@misc{longhealth_incomplete,
-  title = {Citation incomplete: LongHealth},
-  note = {The project notes do not record a bibliographic entry.}
+@inproceedings{jiang2023llmlingua,
+  author = {Jiang, Huiqiang and Wu, Qianhui and Lin, Chin-Yew and Yang, Yuqing and Qiu, Lili},
+  title = {{LLMLingua}: Compressing Prompts for Accelerated Inference of Large Language Models},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages = {13358--13376},
+  year = {2023},
+  address = {Singapore},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2023.emnlp-main.825},
+  url = {https://doi.org/10.18653/v1/2023.emnlp-main.825}
 }
 
-@misc{medmcqa_incomplete,
-  author = {Pal and Umapathi and Sankarasubbu},
-  title = {Citation incomplete: MedMCQA},
-  year = {2022},
-  note = {Surnames and year come from the HALO reconstruction. No DOI was recorded.}
+@inproceedings{jiang2024longllmlingua,
+  author = {Jiang, Huiqiang and Wu, Qianhui and Luo, Xufang and Li, Dongsheng and Lin, Chin-Yew and Yang, Yuqing and Qiu, Lili},
+  title = {{LongLLMLingua}: Accelerating and Enhancing {LLMs} in Long Context Scenarios via Prompt Compression},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages = {1658--1677},
+  year = {2024},
+  address = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2024.acl-long.91},
+  url = {https://doi.org/10.18653/v1/2024.acl-long.91}
 }
 
-@misc{bm25_incomplete,
-  title = {Citation incomplete: BM25},
-  note = {Nested BM25 was used. A bibliographic entry was not recorded.}
+@inproceedings{li2023selective,
+  author = {Li, Yucheng and Dong, Bo and Guerin, Frank and Lin, Chenghua},
+  title = {Compressing Context to Enhance Inference Efficiency of Large Language Models},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages = {6342--6353},
+  year = {2023},
+  address = {Singapore},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2023.emnlp-main.391},
+  url = {https://doi.org/10.18653/v1/2023.emnlp-main.391}
 }
 
-@misc{llama3_incomplete,
-  title = {Citation incomplete: Llama 3 model card},
-  note = {Revisions are in the reproducibility appendix. A bibliographic entry was not recorded.}
+@inproceedings{xu2024recomp,
+  author = {Xu, Fangyuan and Shi, Weijia and Choi, Eunsol},
+  title = {{RECOMP}: Improving Retrieval-Augmented {LMs} with Context Compression and Selective Augmentation},
+  booktitle = {International Conference on Learning Representations},
+  year = {2024},
+  eprint = {2310.04408},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2310.04408}
+}
+
+@misc{llama2024herd,
+  author = {{Llama Team, AI at Meta}},
+  title = {The {Llama} 3 Herd of Models},
+  year = {2024},
+  eprint = {2407.21783},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2407.21783}
 }

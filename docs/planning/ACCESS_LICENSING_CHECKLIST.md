@@ -4,7 +4,7 @@
 
 ## EHRNoteQA and MIMIC-IV-Note
 
-Nirman must do these steps personally. A shared login or a copied data directory does not meet the PhysioNet rule that each user obtains access.
+Each user completes these steps under that user's own PhysioNet account. A shared login or a copied data directory does not meet the PhysioNet rule that each user obtains access.
 
 1. Create or use a PhysioNet account and submit identity details on the credentialing page.
 2. Complete CITI “Data or Specimens Only Research” and submit the completion report on the PhysioNet training page.

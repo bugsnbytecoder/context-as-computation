@@ -48,7 +48,7 @@ PhysioNet credentialing is still pending. A fail-closed metadata gate now runs o
 
 ## 2026-09-30 — Generalization audit, design only
 
-No inference and no download. HALO’s published evaluation used three answer models on one dataset, MedMCQA, with 21 subject groups inside that dataset. This project has no effective selector. The quality-aware reranker remains a negative result. Contradiction and staleness are supported only on the closed synthetic benchmark, for the 3B and 8B models. The recommended next human step is PhysioNet credentialing for EHRNoteQA and MIMIC-IV-Note. PubMedQA is the public transfer set. Neither study was started. Live Zotero API not retried (HTTP 401).
+No inference and no download. HALO’s published evaluation used three answer models on one dataset, MedMCQA, with 21 subject groups inside that dataset. This project has no effective selector. The quality-aware reranker remains a negative result. Contradiction and staleness are supported only on the closed synthetic benchmark, for the 3B and 8B models. PhysioNet credentialing for EHRNoteQA and MIMIC-IV-Note was still open. PubMedQA was the public transfer set. Neither study was started in this decision. Live Zotero API not retried (HTTP 401).
 
 ## 2026-09-30 — Synthetic mechanism benchmark closed
 
@@ -68,7 +68,7 @@ Llama 3.2 1B, Llama 3.2 3B, and Llama 3.1 8B will each use their official chat t
 
 ## 2026-09-28 — Llama 3.1 8B synthetic feasibility conditional pass
 
-Official `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659` was downloaded after license acceptance on the licensed account and converted locally to MLX 4-bit affine group 64. Synthetic 1K, 4K, and 8K calls completed. Peak Metal memory at 8K was 5.7072 GB. No silent truncation. Tokenizer class `token_ids_compatible_but_files_differ`. Optional 16K smoke completed at 6.6838 GB peak. Status `conditional_pass`. The 18 missing synthetic explanation calls were then run. The earlier 36 Llama 3.2 calls were kept. Three-model runner status remains `conditional_pass` because the chat template differs. No scientific conclusion. Clinical access remains false. Live Zotero API not retried (HTTP 401).
+Official `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659` was downloaded after the Llama 3.1 Community License was accepted and converted locally to MLX 4-bit affine group 64. Synthetic 1K, 4K, and 8K calls completed. Peak Metal memory at 8K was 5.7072 GB. No silent truncation. Tokenizer class `token_ids_compatible_but_files_differ`. Optional 16K smoke completed at 6.6838 GB peak. Status `conditional_pass`. The 18 missing synthetic explanation calls were then run. The earlier 36 Llama 3.2 calls were kept. Three-model runner status remains `conditional_pass` because the chat template differs. No scientific conclusion. Clinical access remains false. Live Zotero API not retried (HTTP 401).
 
 ## 2026-09-28 — Synthetic explanation runner conditional pass
 
@@ -76,7 +76,7 @@ The Llama 3.1 8B gate is `fail_terminal` for unattended continuation: a retry of
 
 ## 2026-09-28 — Llama 3.1 8B file download refused
 
-Battery power is no longer a stop for this gate. A resumed download of `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659` was refused with HTTP 403 gated-repository access. Metadata for the revision remains readable. Weights were not downloaded. Conversion and synthetic runs were not started. Status `stopped_file_access_denied`. Nirman must accept the Llama 3.1 Community License on the official model page. Token not logged. No fallback model was used.
+Battery power is no longer a stop for this gate. A resumed download of `meta-llama/Llama-3.1-8B-Instruct` revision `0e9e39f249a16976918f6564b8830bc894c89659` was refused with HTTP 403 gated-repository access. Metadata for the revision remains readable. Weights were not downloaded. Conversion and synthetic runs were not started. Status `stopped_file_access_denied`. The Llama 3.1 Community License had not been accepted on the official model page. Token not logged. No fallback model was used.
 
 ## 2026-09-27 — Llama 3.1 8B synthetic feasibility stopped before download
 
@@ -104,11 +104,11 @@ Saved held-out predictions only. Original BM25 8192 minus 4096: −0.015 (95% in
 
 ## 2026-09-21 — 44-card qualitative coding complete
 
-Initial annotations were produced using a frontier model and individually reviewed and approved by the author. 44/44 final reviewed labels. Status `performance_drop_ai_annotation_approved_exploratory_use_closed`. Counts: `docs/planning/performance_drop_ai_annotation_sanitized_aggregates.json`. Method: Amendment 2. Live Zotero API not retried (HTTP 401).
+Initial qualitative labels were generated using an automated model-assisted workflow under the predefined codebook and subsequently reviewed. These labels are exploratory and were not clinician validated. 44/44 final reviewed labels. Status `performance_drop_ai_annotation_approved_exploratory_use_closed`. Counts: `docs/planning/performance_drop_ai_annotation_sanitized_aggregates.json`. Method: Amendment 2. Live Zotero API not retried (HTTP 401).
 
 ## 2026-09-16 — Local interactive blinded annotation interface
 
-Human-review authorization by Nirman Khadka for the 44-card blinded packet only. A local `127.0.0.1` interface displays cards and autosaves Nirman’s selections; it does not generate or prefill labels. Ingestion remains unauthorized. Development used synthetic fixtures only; the real packet was not opened by the agent. Accidental blinded HTML upload recorded as a deviation: no hidden identity file, group identities, model answers, gold answers, or completed labels were uploaded; ChatGPT did not provide labels; Nirman remains blinded. Status `performance_drop_human_annotation_authorized_pending_nirman`. Live Zotero API not retried (HTTP 401). Launch: `python scripts/run_performance_drop_review.py`.
+Human-review authorization by Nirman Khadka for the 44-card blinded packet only. A local `127.0.0.1` interface displays cards and autosaves Nirman’s selections; it does not generate or prefill labels. Ingestion remains unauthorized. Development used synthetic fixtures only. The real packet was not opened during interface development. An accidental upload of the blinded review packet is recorded as a deviation: no hidden identity file, group identities, model answers, gold answers, or completed labels were included. ChatGPT did not provide labels. The reviewer remained blinded. Status `performance_drop_human_annotation_authorized_pending_nirman`. Live Zotero API not retried (HTTP 401). Launch: `python scripts/run_performance_drop_review.py`.
 
 ## 2026-09-16 — Bounded performance-drop 44-card packet generation
 

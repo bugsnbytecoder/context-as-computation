@@ -14,6 +14,7 @@
   "cross_dataset_synthesis": "existing_results_only_2026-10-18",
   "recommended_next_focus": "manuscript_completion",
   "models_loaded_for_this_package": false,
-  "latex_compiler": "unavailable",
-  "latex_structure_checked": true
+  "latex_compiler": "tectonic",
+  "latex_structure_checked": true,
+  "pdf_compiled": true
 }

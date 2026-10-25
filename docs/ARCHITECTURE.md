@@ -37,10 +37,10 @@ Completed runs live in `artifacts/runs/<run_id>/` and are listed in `artifacts/r
 
 **Timing.** Four mandatory conditions: 3B neighborhood-1 2048, 3B BM25 2048, 3B long 16K, and 1.5B neighborhood-1 2048. Question index 0; three excluded nonclinical warm-ups; five measured repeats; identical context per patient-condition; balanced 3B order; 1.5B in a separate block. Checkpoints are per repeat and resume without silently overwriting completed records. Energy is not claimed.
 
-**Authorization sequence.** Validate the frozen hashes and matrix; require both authorization flags and identity; require AC power and free disk; issue the sealed context; only then open payloads and construct the reader. Resume repeats unlock. Conflicting fingerprints fail. A completed run is immutable.
+**Authorization sequence.** Validate the frozen hashes and matrix; require the closed execution settings in the configuration and a matching identity; require AC power and free disk; issue the sealed context; only then open payloads and construct the reader. Resume repeats unlock. Conflicting fingerprints fail. A completed run is immutable.
 
 Configs live under `configs/` and `configs/experiments/`.
 
 Zotero = papers and short research notes. Workbook = human summary. JSON/JSONL = canonical results.
 
-Groq is optional and unused until Nirman approves a specific proposal (`docs/GROQ_USAGE_POLICY.md`).
+Remote generation is unused. Any exception requires a written approval (`docs/GROQ_USAGE_POLICY.md`).

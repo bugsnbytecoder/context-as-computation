@@ -139,8 +139,8 @@ def phase_access(payload: dict) -> dict:
         payload["access"] = {"succeeded": False, "reason": "gated_or_license_not_accepted"}
         _write_config(payload)
         raise FeasibilityError(
-            "Official access is blocked. Nirman must accept the Llama 3.1 Community License "
-            "on the official Hugging Face repository."
+            "Official access is blocked. Accept the Llama 3.1 Community License "
+            "on the official model page before requesting weights."
         )
     except HfHubHTTPError as exc:
         code = getattr(getattr(exc, "response", None), "status_code", None)
@@ -148,8 +148,8 @@ def phase_access(payload: dict) -> dict:
         _write_config(payload)
         if code in {401, 403}:
             raise FeasibilityError(
-                "Official access was refused. Nirman must accept the Llama 3.1 Community License "
-                "or refresh authorized Hugging Face access."
+                "Official access was refused. Accept the Llama 3.1 Community License "
+                "on the official model page, or refresh local access."
             ) from None
         raise FeasibilityError("Official metadata request failed. The error was sanitized.") from None
     revision = assert_revision_pinned(info.sha)
@@ -220,8 +220,8 @@ def phase_download(payload: dict) -> dict:
             payload["download_authorized"] = False
             _write_config(payload)
             raise FeasibilityError(
-                "Official file download was refused. Nirman must open the official Llama 3.1 8B Instruct "
-                "page and accept the Llama 3.1 Community License so this account is authorized."
+                "Official file download was refused. Accept the Llama 3.1 Community License "
+                "on the official Llama 3.1 8B Instruct page before downloading weights."
             ) from None
         raise FeasibilityError("Official snapshot download failed. The error was sanitized.") from None
     names = [

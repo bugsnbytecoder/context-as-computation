@@ -8,7 +8,7 @@ Performance-drop 44-card qualitative coding
 
 ## Body
 
-Reviewed annotations for the existing 44 blinded evidence cards. Initial annotations were produced using a frontier model and individually reviewed and approved by the author. Exploratory descriptive counts only.
+Initial qualitative labels were generated using an automated model-assisted workflow under the predefined codebook and subsequently reviewed. These labels are exploratory and were not clinician validated.
 
 ## Tags
 

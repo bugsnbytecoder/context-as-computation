@@ -1,4 +1,3 @@
 # Experiment protocol (canonical path)
 
-The living working protocol is `docs/planning/Human_Agent_Working_Protocol.md`.
-The journey plan is `docs/planning/Research_Journey_Plan.txt`.
+Frozen study protocols are in `docs/protocols/`. The decision record is `docs/RESEARCH_DECISIONS.md`. The result map is `docs/results/RESULTS_MANIFEST.json`.

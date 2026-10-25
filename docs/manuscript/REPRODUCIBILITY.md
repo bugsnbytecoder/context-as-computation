@@ -14,12 +14,13 @@ Quantization for the scientific runs: local MLX 4-bit, affine, group size 64. ML
 
 ## Decoding where a model was run
 
-LongHealth budget sweeps and the scale comparison used the frozen native template, tools off, and greedy decoding. The synthetic benchmark used temperature 0, greedy decoding, and a 64-token generation cap. The PubMedQA protocol, which was not executed, had frozen a 16-token cap and the date string 26 Jul 2024. Exact prompt text is not copied here.
+LongHealth budget sweeps and the scale comparison used the frozen native template, tools off, and greedy decoding. The synthetic benchmark used temperature 0, greedy decoding, and a 64-token generation cap. The PubMedQA protocol, which was not executed, had frozen a 16-token cap and the date string 26 Jul 2024. The frozen EHRNoteQA prompt is `docs/protocols/prompts/ehrnoteqa_context_amount_v1.txt`.
 
 ## Protocol hashes that stay unchanged
 
 | Record | Hash |
 |---|---|
+| EHRNoteQA context-amount protocol | `afddefb8f4a149db3d05e4db485ddf8b027c2feab6196543e891da913ddf2211` |
 | PubMedQA protocol v1 | `69b417b529fab5cacac745e3b2d6a193f697d5b817ad53d96a5bb56e54c1cf03` |
 | Amendment 1 | `33d342895815d02ab8a6fcab4dcba747b40fc0d08bfd95150a1558fe945df7c4` |
 | Amendment 2 | `8abd2fc9ed902274e90b6db026ac29bc323291082abf8d19a52ce5d7e78430bc` |
