@@ -30,6 +30,12 @@ artifacts/pubmedqa_mechanism/
 # OS
 .DS_Store
 
+# Figure tooling
+figures/node_modules/
+figures/dist/
+figures/.cache/
+figures/public/fonts/
+
 # Generated / restricted data
 # Anchored: ignore the entire credentialed PhysioNet tree and never track it.
 /physionet-protected/

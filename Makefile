@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := reserved
-.PHONY: git reserved status
+.PHONY: git reserved status figures figure figures-preview figures-validate
 
 BRANCH ?= main
 REMOTE ?= origin
@@ -63,3 +63,17 @@ print('accuracy_item_completed', len(list(ck.rglob('completed.json'))) if ck.exi
 print('timing_completed', len(list(tc.rglob('completed.json'))) if tc.exists() else 0, '/ ~320 measured repeats'); \
 [print(' ', p.name, len(list(p.rglob('completed.json')))) for p in sorted(tc.iterdir()) if p.is_dir()] if tc.exists() else None; \
 print('metrics.json', (root/'metrics.json').exists())"
+
+# Manuscript figures. These targets do not run experiments.
+figures:
+	cd figures && npm install && npm run export
+
+figure:
+	@test -n "$(FIGURE)" || (echo "Usage: make figure FIGURE=figure1" >&2; exit 1)
+	cd figures && npm install && npm run export -- --figure "$(FIGURE)"
+
+figures-preview:
+	cd figures && npm install && npm run preview
+
+figures-validate:
+	cd figures && npm install && npm run validate && npm run typecheck && npm test && npm run build

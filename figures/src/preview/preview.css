@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "TeXGyreTermesX";
+  src: url("/fonts/TeXGyreTermesX-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TeXGyreTermesX";
+  src: url("/fonts/TeXGyreTermesX-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "TeXGyreTermesX";
+  src: url("/fonts/TeXGyreTermesX-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+body {
+  margin: 0;
+  background: #d0d0d0;
+  color: #1a1a1a;
+  font-family: "TeXGyreTermesX", "Times New Roman", Times, serif;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.toolbar button {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 10px;
+  background: #ffffff;
+  border: 1px solid #1a1a1a;
+}
+
+.page {
+  width: 8.5in;
+  margin: 16px auto 32px;
+  background: #ffffff;
+  box-sizing: border-box;
+  padding: 1in 1in 0.6in;
+}
+
+.meta {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.slot {
+  width: 6.5in;
+}
+
+.slot svg {
+  width: 6.5in;
+  height: auto;
+  display: block;
+}
+
+.grayscale {
+  filter: grayscale(1);
+}

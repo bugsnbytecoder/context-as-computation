@@ -84,8 +84,8 @@ The study uses one framework (Figure~\ref{fig:design}, Table~\ref{tab:settings})
 
 \begin{figure}[ht]
 \centering
-\FigAlt{One research framework. LongHealth and EHRNoteQA are two ways of constructing context. Each then varies context amount. Three local model scales read the context. The common outcomes are accuracy, latency, and peak memory.}{\includegraphics[width=\textwidth]{figures/paper_fig1_design.pdf}}
-\caption{Research framework. The two datasets are evaluation settings, not separate projects. LongHealth varies BM25 prefixes of fictional records; that curve is exploratory. EHRNoteQA compares a 2,048-token prefix with the full linked discharge summary on a development set and a held-out confirmation set. Both settings record accuracy, latency, and peak memory.}
+\FigAlt{Experimental framework. LongHealth uses nested BM25 prefixes of fictional records and an exploratory 3B budget curve. EHRNoteQA compares a 2,048-token prefix with the full discharge summary across 1B, 3B, and 8B readers. Both settings use local inference and are analyzed separately.}{\includegraphics[width=\textwidth]{figures/paper_fig1_design.pdf}}
+\caption{Experimental framework. LongHealth uses BM25-ranked, nested prefixes of same-patient fictional records and evaluates the 3B reader across context budgets. EHRNoteQA compares an exact 2,048-token prefix with the full question-linked discharge-summary stream across 1B, 3B, and 8B readers. Both settings use controlled local inference and measure accuracy, latency, and peak memory. The settings are analyzed separately because their context interventions differ.}
 \label{fig:design}
 \end{figure}
 
@@ -124,7 +124,7 @@ The outcome is multiple-choice accuracy. If a generation does not contain a reco
 Uncertainty is a confidence interval for a paired difference, not the standard deviation of a single accuracy. A paired bootstrap redraws items with replacement and recomputes the difference between the two context conditions on the same items. We report the percentile interval. The replicate count and seed are in the appendix. The confirmation family is the 3B and 8B full-minus-2,048 contrasts. Holm correction controls the family-wise error rate across those two primary comparisons at 0.05, so the stricter bound uses 0.025. The prespecified rule calls a common long-context benefit only if both effects are at least +5 percentage points and both corrected intervals lie entirely above zero. The 1B contrast is required and secondary, and its interval is uncorrected. Development intervals are uncorrected. LongHealth equivalence and harm rules were set before the budget sweep and were not met. No LongHealth budget is treated as sufficient or optimal.
 
 \FloatBarrier
-\section{Results}
+\section{Experimental Results}
 \subsection{Context amount and computational cost}
 Additional context was not uniformly worth its cost. This subsection answers RQ1.
 

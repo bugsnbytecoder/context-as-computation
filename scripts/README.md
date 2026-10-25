@@ -13,7 +13,7 @@ python scripts/build_paper_figures.py
 python scripts/build_manuscript_figures.py
 ```
 
-`build_paper_figures.py` writes `paper_fig1_design` through `paper_fig5_tradeoff` as PDF, SVG, and grayscale PNG files in `docs/manuscript/figures/`.
+`build_paper_figures.py` writes `paper_fig2_longhealth` through `paper_fig5_tradeoff` as PDF, SVG, and grayscale PNG files in `docs/manuscript/figures/`. `paper_fig1_design` is produced by `make figure FIGURE=figure1` and is left unchanged.
 
 `build_manuscript_figures.py` writes `fig1` through `fig9` in that same figures directory, plus:
 

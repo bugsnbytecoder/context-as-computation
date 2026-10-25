@@ -115,46 +115,8 @@ def build() -> None:
     _tradeoff(synthesis)
 
 
-def _box(ax, x: float, y: float, w: float, h: float, text: str, size: float = 7.4) -> None:
-    ax.add_patch(plt.Rectangle((x, y), w, h, fill=False, edgecolor=INK, linewidth=0.7))
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size, linespacing=1.25, color=INK)
-
-
-def _down(ax, x: float, y_top: float, y_bot: float) -> None:
-    ax.annotate(
-        "",
-        xy=(x, y_bot),
-        xytext=(x, y_top),
-        arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 0.7, "mutation_scale": 7, "shrinkA": 0, "shrinkB": 0},
-    )
-
-
 def _design() -> None:
-    fig, ax = plt.subplots(figsize=(6.7, 3.55))
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 100)
-    ax.axis("off")
-    left, width, gap = 24.0, 36.0, 4.0
-    right = left + width + gap
-    c1, c2 = left + width / 2, right + width / 2
-    ax.text(1, 78, "Construction", ha="left", va="center", fontsize=8)
-    _box(ax, left, 64, width, 28, "LongHealth\nFictional patient records\nBM25 nested prefixes\nExploratory 3B curve\n160 items, 16 patients", 7.2)
-    _box(ax, right, 64, width, 28, "EHRNoteQA\nLinked discharge summaries\nPrefix versus full note\n192-patient development\n770-patient confirmation", 7.2)
-    _down(ax, c1, 64, 58)
-    _down(ax, c2, 64, 58)
-    ax.text(1, 50, "Amount", ha="left", va="center", fontsize=8)
-    _box(ax, left, 40, width, 16, "None to the longest\navailable context", 7.3)
-    _box(ax, right, 40, width, 16, "2,048-token prefix\nversus the full summary", 7.3)
-    _down(ax, c1, 40, 34)
-    _down(ax, c2, 40, 34)
-    ax.plot([c1, c2], [34, 34], color=INK, lw=0.7)
-    _down(ax, 50, 34, 30)
-    ax.text(1, 22, "Capacity", ha="left", va="center", fontsize=8)
-    _box(ax, left, 14, width * 2 + gap, 14, "Three local scales: 1B, 3B, and 8B", 7.6)
-    _down(ax, 50, 14, 10)
-    ax.text(1, 5.5, "Outcomes", ha="left", va="center", fontsize=8)
-    _box(ax, left, 1.2, width * 2 + gap, 8, "Accuracy, latency, and peak memory", 7.6)
-    _save(fig, "paper_fig1_design")
+    print("paper_fig1_design is produced by `make figure FIGURE=figure1`; leaving it unchanged.")
 
 
 def _longhealth(stage_c: dict) -> None:

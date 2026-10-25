@@ -91,9 +91,8 @@ pytest
 python scripts/build_paper_figures.py
 ```
 
-`pytest` is the test command. `scripts/build_paper_figures.py` rewrites these files under `docs/manuscript/figures/`:
+`pytest` is the test command. `make figure FIGURE=figure1` writes `paper_fig1_design`. `scripts/build_paper_figures.py` rewrites the result figures under `docs/manuscript/figures/`:
 
-- `paper_fig1_design.pdf`
 - `paper_fig2_longhealth.pdf`
 - `paper_fig3_effects.pdf`
 - `paper_fig4_levels.pdf`
