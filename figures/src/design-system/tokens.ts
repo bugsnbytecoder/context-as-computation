@@ -14,6 +14,13 @@ export const color = {
   blue: "#0072B2",
   vermillion: "#D55E00",
   green: "#009E73",
+  lhHeader: "#0C5C96",
+  ehrHeader: "#A33E00",
+  lhWash: "#D4E7F4",
+  ehrWash: "#F6E4D2",
+  stage: "#12263A",
+  sharedHeader: "#12263A",
+  white: "#FFFFFF",
 } as const;
 
 export const type = {

@@ -32,9 +32,11 @@ describe("figure 1 claims", () => {
   });
 
   it("keeps the LongHealth lane on the 3B budget curve", () => {
-    const match = svg.match(/id="longhealth"[\s\S]*?<\/g>\s*<g id="ehrnoteqa"/);
-    expect(match).toBeTruthy();
-    const lane = match?.[0].toLowerCase() ?? "";
+    const start = svg.indexOf('id="longhealth"');
+    const end = svg.indexOf('id="ehrnoteqa"');
+    expect(start).toBeGreaterThan(0);
+    expect(end).toBeGreaterThan(start);
+    const lane = svg.slice(start, end).toLowerCase();
     expect(lane).toContain("llama 3.2 3b");
     expect(lane).not.toContain("8b");
     expect(lane).not.toContain("1b");

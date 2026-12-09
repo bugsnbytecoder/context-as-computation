@@ -44,13 +44,20 @@ export function Arrow({
   y1,
   x2,
   y2,
+  tone = color.ink,
+  weight = stroke.rule,
+  head = 4.5,
+  dashed = false,
 }: {
   x1: number;
   y1: number;
   x2: number;
   y2: number;
+  tone?: string;
+  weight?: number;
+  head?: number;
+  dashed?: boolean;
 }) {
-  const head = 4.5;
   const angle = Math.atan2(y2 - y1, x2 - x1);
   const spread = 0.42;
   const neck = head * 0.72;
@@ -66,11 +73,12 @@ export function Arrow({
         y1={y1}
         x2={baseX}
         y2={baseY}
-        stroke={color.ink}
-        strokeWidth={stroke.rule}
+        stroke={tone}
+        strokeWidth={weight}
+        strokeDasharray={dashed ? "4 2.4" : undefined}
         fill="none"
       />
-      <polygon points={points} fill={color.ink} stroke="none" />
+      <polygon points={points} fill={tone} stroke="none" />
     </g>
   );
 }
@@ -79,8 +87,21 @@ export function HRule({ x1, x2, y, weight = stroke.rule }: { x1: number; x2: num
   return <line x1={x1} y1={y} x2={x2} y2={y} stroke={color.rule} strokeWidth={weight} fill="none" />;
 }
 
-export function DocumentStack({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  const step = 2.4;
+export function DocumentStack({
+  x,
+  y,
+  w,
+  h,
+  accent = color.ink,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  accent?: string;
+}) {
+  const step = 2.6;
+  const frontY = y + 2 * step;
   return (
     <g>
       {[2, 1, 0].map((layer) => (
@@ -90,20 +111,21 @@ export function DocumentStack({ x, y, w, h }: { x: number; y: number; w: number;
           y={y + (2 - layer) * step}
           width={w}
           height={h}
-          fill={color.paper}
+          fill={layer === 0 ? color.paper : "#F3F3F3"}
           stroke={color.ink}
-          strokeWidth={stroke.hairline}
+          strokeWidth={0.7}
         />
       ))}
-      {[0.32, 0.5, 0.68].map((fraction) => (
+      <rect x={x + 4} y={frontY + 4} width={w * 0.42} height={2.4} fill={accent} stroke="none" />
+      {[0.38, 0.54, 0.7].map((fraction) => (
         <line
           key={fraction}
           x1={x + 4}
-          x2={x + w - 4}
-          y1={y + 2 * step + h * fraction}
-          y2={y + 2 * step + h * fraction}
+          x2={x + w - 5}
+          y1={frontY + h * fraction}
+          y2={frontY + h * fraction}
           stroke={color.hairline}
-          strokeWidth={0.6}
+          strokeWidth={0.7}
           fill="none"
         />
       ))}
@@ -112,21 +134,23 @@ export function DocumentStack({ x, y, w, h }: { x: number; y: number; w: number;
 }
 
 export function RankedNotes({ x, y, w, row }: { x: number; y: number; w: number; row: number }) {
-  const fractions = [1, 0.78, 0.56, 0.38];
+  const fractions = [1, 0.74, 0.52, 0.34];
+  const badge = 9;
   return (
     <g>
       {fractions.map((fraction, index) => {
         const top = y + index * row;
         return (
           <g key={fraction}>
-            <Label x={x} y={top + 6.2} size={7} weight={700}>
+            <rect x={x} y={top} width={badge} height={badge} fill={color.stage} stroke="none" />
+            <Label x={x + badge / 2} y={top + 6.8} size={7} weight={700} anchor="middle" fill={color.white}>
               {String(index + 1)}
             </Label>
             <rect
-              x={x + 10}
-              y={top}
-              width={(w - 10) * fraction}
-              height={5.2}
+              x={x + badge + 4}
+              y={top + 1.8}
+              width={(w - badge - 4) * fraction}
+              height={5.4}
               fill={color.barStrong}
               stroke="none"
             />
@@ -170,13 +194,12 @@ export function NestedBudgets({
               {label}
             </Label>
             <rect
-              x={x + labelWidth + 4}
+              x={x + labelWidth + 5}
               y={baseline - 5.4}
-              width={Math.max(3, barWidth * fraction)}
-              height={4.6}
-              fill={color.bar}
-              stroke={color.ink}
-              strokeWidth={0.45}
+              width={8 + (barWidth - 8) * fraction}
+              height={5}
+              fill={color.barStrong}
+              stroke="none"
             />
           </g>
         );
@@ -185,10 +208,19 @@ export function NestedBudgets({
   );
 }
 
-export function ChronologicalNotes({ x, y }: { x: number; y: number }) {
-  const width = 22;
-  const height = 26;
-  const gap = 14;
+export function ChronologicalNotes({
+  x,
+  y,
+  noteWidth = 22,
+  gap = 14,
+}: {
+  x: number;
+  y: number;
+  noteWidth?: number;
+  gap?: number;
+}) {
+  const width = noteWidth;
+  const height = 28;
   return (
     <g>
       {[0, 1, 2].map((index) => {
@@ -202,9 +234,12 @@ export function ChronologicalNotes({ x, y }: { x: number; y: number }) {
               height={height}
               fill={color.paper}
               stroke={color.ink}
-              strokeWidth={stroke.hairline}
+              strokeWidth={0.7}
             />
-            {[0.34, 0.52, 0.7].map((fraction) => (
+            <Label x={left + width / 2} y={y + 9} size={7} weight={700} anchor="middle">
+              {String(index + 1)}
+            </Label>
+            {[0.5, 0.68, 0.84].map((fraction) => (
               <line
                 key={fraction}
                 x1={left + 3}
@@ -212,7 +247,7 @@ export function ChronologicalNotes({ x, y }: { x: number; y: number }) {
                 y1={y + height * fraction}
                 y2={y + height * fraction}
                 stroke={color.hairline}
-                strokeWidth={0.55}
+                strokeWidth={0.6}
                 fill="none"
               />
             ))}
@@ -252,26 +287,30 @@ export function PatientSplit({ x, y, w }: { x: number; y: number; w: number }) {
 }
 
 export function PrefixComparison({ x, y, w }: { x: number; y: number; w: number }) {
-  const prefix = w * 0.42;
+  const prefix = w * 0.46;
+  const bar = 11;
   return (
     <g>
       <Label x={x} y={y} size={7}>
         Full summary
       </Label>
-      <rect x={x} y={y + 3} width={w} height={8} fill={color.paper} stroke={color.ink} strokeWidth={stroke.hairline} />
-      <Label x={x} y={y + 24} size={7}>
-        2,048-token prefix
+      <Label x={x + prefix} y={y} size={7} weight={700} anchor="middle" fill={color.ehrHeader}>
+        2,048
       </Label>
-      <rect x={x} y={y + 27} width={prefix} height={8} fill={color.prefix} stroke={color.ink} strokeWidth={stroke.hairline} />
+      <rect x={x} y={y + 4} width={w} height={bar} fill={color.paper} stroke={color.ink} strokeWidth={0.7} />
       <line
         x1={x + prefix}
-        y1={y + 3}
+        y1={y + 2}
         x2={x + prefix}
-        y2={y + 11}
-        stroke={color.vermillion}
-        strokeWidth={stroke.strong}
+        y2={y + 4 + bar + 2}
+        stroke={color.ehrHeader}
+        strokeWidth={1.6}
         fill="none"
       />
+      <Label x={x} y={y + 30} size={7}>
+        2,048-token prefix
+      </Label>
+      <rect x={x} y={y + 34} width={prefix} height={bar} fill={color.prefix} stroke={color.ink} strokeWidth={0.7} />
     </g>
   );
 }

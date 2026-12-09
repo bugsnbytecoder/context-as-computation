@@ -160,6 +160,18 @@ final class ShapeDrawer: NSObject, XMLParserDelegate {
     if let stroke {
       ctx.setStrokeColor(stroke)
       ctx.setLineWidth(weight)
+      ctx.setLineJoin(.round)
+    }
+    let dash = (attributes["stroke-dasharray"] ?? "")
+      .split(whereSeparator: { $0 == " " || $0 == "," })
+      .compactMap { Double($0) }
+      .map { CGFloat($0) }
+      .filter { $0 > 0 }
+    if !dash.isEmpty {
+      ctx.setLineDash(phase: 0, lengths: dash)
+      ctx.setLineCap(.butt)
+    } else if tag == "line" {
+      ctx.setLineCap(.round)
     }
     if tag == "rect" {
       let rect = CGRect(x: num("x"), y: num("y"), width: num("width"), height: num("height"))
